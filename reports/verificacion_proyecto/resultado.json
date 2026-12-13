@@ -1,0 +1,39 @@
+{
+  "fecha": "2026-12-13",
+  "alcance": "Organización del proyecto académico en VS Code; limpieza sin borrar bases ni registros",
+  "pruebas": {
+    "aprobadas": 160,
+    "advertencias": 0,
+    "comando": ".venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider"
+  },
+  "dependencias": "pip check: sin incompatibilidades",
+  "sintaxis": "Python, JSON de VS Code y script PowerShell válidos",
+  "enlaces_locales_rotos": [],
+  "archivos_datos_protegidos": 114,
+  "datos_modificados": [],
+  "control_datos": "Existencia, tamaño y fecha de modificación sin cambios; no se abrieron para escritura",
+  "prueba_navegador": "Inicio de sesión, ejemplo COP y reporte mensual; pestaña temporal cerrada sin tocar sesión personal",
+  "vscode": [
+    ".vscode/settings.json",
+    ".vscode/tasks.json"
+  ],
+  "investigacion": "Conservada; sin reentrenar ni consultar prueba o 1998",
+  "limpieza": "Ver limpieza.json",
+  "limitaciones": [
+    "No se ejecutaron notebooks ni entrenamiento; se conservaron sus resultados.",
+    "No se ejecutó GitHub Actions remotamente; sí la suite local.",
+    "No se publicó ni se hizo commit/push."
+  ],
+  "copia_candidata_git": {
+    "archivos": 238,
+    "aprobadas": 159,
+    "omitidas": 1,
+    "motivo_omision": "Artefacto local del clasificador excluido de Git",
+    "entorno": "Intérprete .venv existente; no instalación limpia",
+    "bases_privadas_incluidas": false,
+    "modelos_locales_incluidos": false,
+    "deteccion_basica_claves_privadas_tokens": [],
+    "archivos_mayores_50_MB": [],
+    "publicado": false
+  }
+}

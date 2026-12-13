@@ -1,0 +1,23 @@
+{
+  "eliminados": [
+    "docs/eda_inicial.md (copia exacta de reports/eda/LEEME_resultados.md)",
+    "scripts/cargar_demo.py (CLI anterior; la app usa ejemplos temporales)"
+  ],
+  "caches_eliminadas": [
+    "core\\importadores\\__pycache__",
+    "core\\__pycache__",
+    "interfaz\\__pycache__",
+    "investigacion\\__pycache__",
+    "scripts\\__pycache__",
+    "tests\\__pycache__",
+    ".pytest_cache"
+  ],
+  "documentos_movidos_a_historico": [
+    "asistente_futuro.md",
+    "plan_cierre.md",
+    "diseno_interfaz.md",
+    "asistente_implementado.md",
+    "verificacion_asistente.json"
+  ],
+  "datos_protegidos": 114
+}

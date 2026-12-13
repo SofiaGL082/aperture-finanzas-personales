@@ -16,7 +16,7 @@ repo, hoy = estado.repo(), estado.hoy()
 df = reportes.tabla(repo.listar_movimientos(usuario.id))
 metas = repo.listar_metas(usuario.id)
 
-ui.encabezado("Metas de ahorro", "Estimación basada en los movimientos registrados, no en un saldo bancario verificado.")
+ui.encabezado("Metas de ahorro", "Define cuánto quieres ahorrar y consulta una estimación del tiempo necesario según tus registros.")
 st.caption("Tener registros en un mes no garantiza que esté completo. Revisa ingresos y gastos omitidos. "
            "Cada meta se evalúa por separado: no se reparte automáticamente el ahorro entre varias metas.")
 if aviso := st.session_state.pop("_metas_aviso", None):
@@ -111,16 +111,16 @@ with izq, st.container(border=True):
     if e.estado is EstadoMeta.CUMPLIDA:
         ui.resultado("¡Meta cumplida!", "Ya tienes todo el dinero que necesitabas.")
     elif e.estado is EstadoMeta.SIN_HISTORIAL:
-        ui.resultado("Aún no podemos estimarla", "Registra más meses o escribe tu ahorro aproximado arriba.")
+        ui.resultado("Faltan datos para calcular el tiempo", "Registra más meses o escribe tu ahorro aproximado arriba.")
     elif e.estado is EstadoMeta.SIN_CAPACIDAD:
         ui.resultado(
-            "A este ritmo no llegas",
-            f"Normalmente gastas igual o más de lo que ganas (ahorro típico: "
+            "El ahorro registrado no es suficiente",
+            f"En los meses registrados gastaste tanto o más de lo que ingresaste (ahorro habitual: "
             f"{ui.dinero(e.ahorro_tipico, usuario)} al mes). Revisa las recomendaciones.",
         )
     else:
         ui.resultado(
-            f"Llegas en {formato.duracion(e.meses)}",
+            f"Tiempo estimado: {formato.duracion(e.meses)}",
             f"Hacia {formato.mes_largo(e.fecha_estimada)}, ahorrando {ui.dinero(e.ahorro_tipico, usuario)} "
             f"al mes. " + ("Aporte declarado por ti; no es una predicción." if e.orientativa else "Basado en el historial registrado."),
         )
@@ -133,9 +133,9 @@ with izq, st.container(border=True):
             st.caption("Estimación orientativa: se basa en el ahorro que escribiste, no en tus registros.")
 
 with der, st.container(border=True):
-    st.markdown("#### ¿De dónde sale?")
+    st.markdown("#### Cómo se calcula")
     if e.ahorro_tipico is not None and not e.orientativa:
-        st.write(f"Tu ahorro típico es la mediana de tus últimos {e.meses_usados} meses anteriores con registros: "
+        st.write(f"Se usa el valor intermedio del ahorro de tus últimos {e.meses_usados} meses con registros: "
                  f"**{ui.dinero(e.ahorro_tipico, usuario)}** al mes.")
     st.write(f"Te faltan **{ui.dinero(e.faltante, usuario)}**.")
     if e.tiene_plazo:
@@ -177,9 +177,9 @@ if e.tiene_plazo and e.estado is not EstadoMeta.CUMPLIDA:
                 pd.DataFrame(
                     {
                         "Categoría": [categorias.nombre(r.categoria_id) for r in plan.recortes],
-                        "Gastas normalmente": [ui.dinero(r.gasto_tipico, usuario) for r in plan.recortes],
+                        "Gasto habitual": [ui.dinero(r.gasto_tipico, usuario) for r in plan.recortes],
                         "Nuevo tope al mes": [ui.dinero(r.gasto_sugerido, usuario) for r in plan.recortes],
-                        "Ahorras": [ui.dinero(r.reduccion, usuario) for r in plan.recortes],
+                        "Reducción propuesta": [ui.dinero(r.reduccion, usuario) for r in plan.recortes],
                     }
                 ),
                 hide_index=True,
@@ -218,4 +218,4 @@ if e.ahorro_tipico and e.ahorro_tipico > 0 and e.meses:
                                  e.meses_disponibles, usuario.moneda, hoy),
         use_container_width=True, config={"displayModeBar": False},
     )
-    st.caption("Proyección lineal con tu ahorro típico. Los meses reales subirán y bajarán alrededor de esta línea.")
+    st.caption("Este ejemplo supone que ahorras la misma cantidad cada mes. Tu ahorro real puede variar.")

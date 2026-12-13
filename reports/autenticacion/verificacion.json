@@ -1,0 +1,17 @@
+{
+  "pruebas": 155,
+  "datos_conservados": {
+    "usuarios": true,
+    "movimientos": true,
+    "metas": true,
+    "presupuestos": true,
+    "obligaciones": true,
+    "tasas_cambio": true
+  },
+  "backup": "data\\backups\\antes_auth_20261213_131239.db",
+  "registro_y_login": "AppTest, cuentas sintéticas, USD/EUR",
+  "pantallas": "6 verificadas",
+  "navegador": "acceso, elección moneda, entrada/salida demo y protección URL directa",
+  "ejemplo": "base en memoria por sesión; no escribe en cuentas",
+  "alcance": "prototipo académico; sin despliegue público"
+}

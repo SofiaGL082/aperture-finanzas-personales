@@ -171,7 +171,7 @@ def comparar_mes(df: pd.DataFrame, mes: pd.Period) -> ComparacionMes:
     tabla_cat["diferencia"] = [
         a - m if m is not None else None for a, m in zip(tabla_cat["actual"], tabla_cat["mediana_3m"])
     ]
-    tabla_cat = tabla_cat[tabla_cat[["actual", "mediana_3m"]].fillna(0).sum(axis=1) > 0]
+    tabla_cat = tabla_cat[tabla_cat[["actual", "mediana_3m"]].apply(pd.to_numeric, errors="coerce").fillna(0).sum(axis=1) > 0]
     tabla_cat = tabla_cat.sort_values("actual", ascending=False)
 
     alertas: list[str] = []

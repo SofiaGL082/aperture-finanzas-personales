@@ -10,7 +10,7 @@ usuario = estado.requerir_usuario()
 repo, hoy = estado.repo(), estado.hoy()
 df = reportes.tabla(repo.listar_movimientos(usuario.id))
 
-ui.encabezado("Reporte mensual", "Compara tus registros por periodo y categoría. Los cambios no implican por sí solos un problema financiero.")
+ui.encabezado("Reporte mensual", "Consulta cuánto ingresaste, cuánto gastaste y en qué categorías, mes a mes.")
 
 resumen = reportes.resumen_mensual(df, hasta=reportes.mes_actual(hoy))
 if resumen.empty:
@@ -37,9 +37,9 @@ k1, k2, k3, k4 = st.columns(4)
 k1.metric("Ingresos", ui.dinero(c.ingresos, usuario), ui.delta(c.ingresos, c.ingresos_anterior, usuario))
 k2.metric("Gastos", ui.dinero(c.gastos, usuario), ui.delta(c.gastos, c.gastos_anterior, usuario),
           delta_color="inverse")
-k3.metric("Balance del periodo", ui.dinero(c.ahorro, usuario), ui.delta(c.ahorro, c.ahorro_anterior, usuario))
-k4.metric("Tasa de ahorro", "—" if c.tasa_ahorro is None else formato.porcentaje(c.tasa_ahorro),
-          help="De cada $100 que entraron este mes, cuánto quedó sin gastar.")
+k3.metric("Ingresos menos gastos", ui.dinero(c.ahorro, usuario), ui.delta(c.ahorro, c.ahorro_anterior, usuario))
+k4.metric("Porcentaje sin gastar", "—" if c.tasa_ahorro is None else formato.porcentaje(c.tasa_ahorro),
+          help="Porcentaje de los ingresos registrados que no gastaste. No significa que hayas separado ese dinero como ahorro.")
 
 # --- Alertas en lenguaje claro --------------------------------------------------------
 if c.alertas:

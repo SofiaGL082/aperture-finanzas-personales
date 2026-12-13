@@ -1,7 +1,7 @@
 [project]
 name = "fintwin"
 version = "0.1.0"
-description = "FinTwin AI: registro de ingresos y gastos, reportes mensuales y metas de ahorro"
+description = "FinTwin: cuentas personales, registro financiero, metas y escenarios de ahorro con asistente local de IA"
 requires-python = ">=3.11"
 
 [tool.pytest.ini_options]

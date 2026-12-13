@@ -1,0 +1,458 @@
+{
+  "data\\fintwin.db": {
+    "tamano": 135168,
+    "mtime_ns": 1797186228221190300
+  },
+  "data\\backups\\antes_auth_20261213_131239.db": {
+    "tamano": 81920,
+    "mtime_ns": 1797185559908218600
+  },
+  "data\\demo\\archive (8)\\expense_data_1.csv": {
+    "tamano": 22898,
+    "mtime_ns": 1794015365077153800
+  },
+  "data\\demo\\archive (8)\\personal_transactions_dashboard_ready.xlsx": {
+    "tamano": 31958,
+    "mtime_ns": 1794015274369930400
+  },
+  "data\\externos\\berka\\account.asc": {
+    "tamano": 155356,
+    "mtime_ns": 1797119202464979100
+  },
+  "data\\externos\\berka\\trans.asc": {
+    "tamano": 69406578,
+    "mtime_ns": 1797119207359383000
+  },
+  "data\\externos\\moneydata\\moneyvis_data.csv": {
+    "tamano": 420184,
+    "mtime_ns": 1797129147346527000
+  },
+  "data\\externos\\ttrs\\ttrs.csv.gz": {
+    "tamano": 125446605,
+    "mtime_ns": 1797129120790842000
+  },
+  "data\\processed\\clasificador_gastos.joblib": {
+    "tamano": 49483,
+    "mtime_ns": 1797150156150327800
+  },
+  "data\\processed\\berka\\mensual_desarrollo.parquet": {
+    "tamano": 1568848,
+    "mtime_ns": 1797130356835427300
+  },
+  "data\\processed\\berka\\variacion_por_cuenta.csv": {
+    "tamano": 185153,
+    "mtime_ns": 1797130357417287800
+  },
+  "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\calibracion_1_hgb_absoluto.parquet": {
+    "tamano": 155434,
+    "mtime_ns": 1797131981237193600
+  },
+  "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\calibracion_1_hgb_proporcion.parquet": {
+    "tamano": 155086,
+    "mtime_ns": 1797132005165499000
+  },
+  "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\calibracion_3_hgb_absoluto.parquet": {
+    "tamano": 127097,
+    "mtime_ns": 1797132024222078800
+  },
+  "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\calibracion_3_hgb_proporcion.parquet": {
+    "tamano": 127646,
+    "mtime_ns": 1797132046470927800
+  },
+  "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\calibracion_6_hgb_absoluto.parquet": {
+    "tamano": 88472,
+    "mtime_ns": 1797132062365438800
+  },
+  "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\calibracion_6_hgb_proporcion.parquet": {
+    "tamano": 88766,
+    "mtime_ns": 1797132080534993200
+  },
+  "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\validacion_1_hgb_absoluto.parquet": {
+    "tamano": 360233,
+    "mtime_ns": 1797131981267539000
+  },
+  "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\validacion_1_hgb_proporcion.parquet": {
+    "tamano": 360233,
+    "mtime_ns": 1797132005201016700
+  },
+  "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\validacion_3_hgb_absoluto.parquet": {
+    "tamano": 290053,
+    "mtime_ns": 1797132024249225700
+  },
+  "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\validacion_3_hgb_proporcion.parquet": {
+    "tamano": 290053,
+    "mtime_ns": 1797132046497235800
+  },
+  "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\validacion_6_hgb_absoluto.parquet": {
+    "tamano": 192097,
+    "mtime_ns": 1797132062392749000
+  },
+  "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\validacion_6_hgb_proporcion.parquet": {
+    "tamano": 192097,
+    "mtime_ns": 1797132080562847500
+  },
+  "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\calibracion_1_hgb_absoluto.parquet": {
+    "tamano": 205182,
+    "mtime_ns": 1797131976976789800
+  },
+  "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\calibracion_1_hgb_proporcion.parquet": {
+    "tamano": 205642,
+    "mtime_ns": 1797132000361755500
+  },
+  "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\calibracion_3_hgb_absoluto.parquet": {
+    "tamano": 165025,
+    "mtime_ns": 1797132020449092300
+  },
+  "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\calibracion_3_hgb_proporcion.parquet": {
+    "tamano": 165064,
+    "mtime_ns": 1797132038217851100
+  },
+  "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\calibracion_6_hgb_absoluto.parquet": {
+    "tamano": 111097,
+    "mtime_ns": 1797132054320664000
+  },
+  "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\calibracion_6_hgb_proporcion.parquet": {
+    "tamano": 110643,
+    "mtime_ns": 1797132068092364500
+  },
+  "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\validacion_1_hgb_absoluto.parquet": {
+    "tamano": 476514,
+    "mtime_ns": 1797131977017648400
+  },
+  "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\validacion_1_hgb_proporcion.parquet": {
+    "tamano": 476642,
+    "mtime_ns": 1797132000407401000
+  },
+  "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\validacion_3_hgb_absoluto.parquet": {
+    "tamano": 387126,
+    "mtime_ns": 1797132020478604300
+  },
+  "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\validacion_3_hgb_proporcion.parquet": {
+    "tamano": 387190,
+    "mtime_ns": 1797132038248914900
+  },
+  "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\validacion_6_hgb_absoluto.parquet": {
+    "tamano": 267948,
+    "mtime_ns": 1797132054346921400
+  },
+  "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\validacion_6_hgb_proporcion.parquet": {
+    "tamano": 268012,
+    "mtime_ns": 1797132068117456500
+  },
+  "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\calibracion_1_hgb_absoluto.parquet": {
+    "tamano": 185100,
+    "mtime_ns": 1797131975873175100
+  },
+  "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\calibracion_1_hgb_proporcion.parquet": {
+    "tamano": 185554,
+    "mtime_ns": 1797132003305868400
+  },
+  "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\calibracion_3_hgb_absoluto.parquet": {
+    "tamano": 150636,
+    "mtime_ns": 1797132026025435900
+  },
+  "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\calibracion_3_hgb_proporcion.parquet": {
+    "tamano": 151086,
+    "mtime_ns": 1797132046892928100
+  },
+  "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\calibracion_6_hgb_absoluto.parquet": {
+    "tamano": 102454,
+    "mtime_ns": 1797132066209117000
+  },
+  "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\calibracion_6_hgb_proporcion.parquet": {
+    "tamano": 102223,
+    "mtime_ns": 1797132083133800100
+  },
+  "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\validacion_1_hgb_absoluto.parquet": {
+    "tamano": 446990,
+    "mtime_ns": 1797131975909921100
+  },
+  "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\validacion_1_hgb_proporcion.parquet": {
+    "tamano": 447198,
+    "mtime_ns": 1797132003361177100
+  },
+  "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\validacion_3_hgb_absoluto.parquet": {
+    "tamano": 361733,
+    "mtime_ns": 1797132026053663900
+  },
+  "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\validacion_3_hgb_proporcion.parquet": {
+    "tamano": 361749,
+    "mtime_ns": 1797132046924902800
+  },
+  "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\validacion_6_hgb_absoluto.parquet": {
+    "tamano": 247277,
+    "mtime_ns": 1797132066237221600
+  },
+  "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\validacion_6_hgb_proporcion.parquet": {
+    "tamano": 247277,
+    "mtime_ns": 1797132083153332900
+  },
+  "data\\processed\\berka\\diagnostico_20261213T032528325709Z\\historia_12.parquet": {
+    "tamano": 5322241,
+    "mtime_ns": 1797132390566174000
+  },
+  "data\\processed\\berka\\diagnostico_20261213T032528325709Z\\historia_3.parquet": {
+    "tamano": 3305319,
+    "mtime_ns": 1797132344567872500
+  },
+  "data\\processed\\berka\\diagnostico_20261213T032528325709Z\\historia_6.parquet": {
+    "tamano": 4521707,
+    "mtime_ns": 1797132365504906600
+  },
+  "data\\processed\\berka\\ejemplos_20261213T022018444428Z\\entrenamiento.parquet": {
+    "tamano": 3319153,
+    "mtime_ns": 1797128445207986000
+  },
+  "data\\processed\\berka\\ejemplos_20261213T022018444428Z\\entrenamiento_sin_etiqueta.parquet": {
+    "tamano": 50356,
+    "mtime_ns": 1797128445207986000
+  },
+  "data\\processed\\berka\\ejemplos_20261213T022018444428Z\\validacion.parquet": {
+    "tamano": 1210629,
+    "mtime_ns": 1797128456896510800
+  },
+  "data\\processed\\berka\\ejemplos_20261213T022018444428Z\\validacion_sin_etiqueta.parquet": {
+    "tamano": 38337,
+    "mtime_ns": 1797128456904118700
+  },
+  "data\\processed\\berka\\ejemplos_20261213T022141799353Z\\entrenamiento.parquet": {
+    "tamano": 3319153,
+    "mtime_ns": 1797128534258055300
+  },
+  "data\\processed\\berka\\ejemplos_20261213T022141799353Z\\entrenamiento_sin_etiqueta.parquet": {
+    "tamano": 50356,
+    "mtime_ns": 1797128534275981100
+  },
+  "data\\processed\\berka\\ejemplos_20261213T022141799353Z\\validacion.parquet": {
+    "tamano": 1210629,
+    "mtime_ns": 1797128548094957100
+  },
+  "data\\processed\\berka\\ejemplos_20261213T022141799353Z\\validacion_sin_etiqueta.parquet": {
+    "tamano": 38337,
+    "mtime_ns": 1797128548100080600
+  },
+  "data\\processed\\berka\\ejemplos_20261213T022301777315Z\\entrenamiento.parquet": {
+    "tamano": 3319153,
+    "mtime_ns": 1797128611988338300
+  },
+  "data\\processed\\berka\\ejemplos_20261213T022301777315Z\\entrenamiento_sin_etiqueta.parquet": {
+    "tamano": 50356,
+    "mtime_ns": 1797128612006964800
+  },
+  "data\\processed\\berka\\ejemplos_20261213T022301777315Z\\validacion.parquet": {
+    "tamano": 1210629,
+    "mtime_ns": 1797128627946548600
+  },
+  "data\\processed\\berka\\ejemplos_20261213T022301777315Z\\validacion_sin_etiqueta.parquet": {
+    "tamano": 38337,
+    "mtime_ns": 1797128627954851400
+  },
+  "data\\processed\\berka\\ejemplos_20261213T025056811300Z\\entrenamiento.parquet": {
+    "tamano": 3739601,
+    "mtime_ns": 1797130298158490400
+  },
+  "data\\processed\\berka\\ejemplos_20261213T025056811300Z\\entrenamiento_sin_etiqueta.parquet": {
+    "tamano": 53710,
+    "mtime_ns": 1797130298178458300
+  },
+  "data\\processed\\berka\\ejemplos_20261213T025056811300Z\\validacion.parquet": {
+    "tamano": 1346509,
+    "mtime_ns": 1797130315676531700
+  },
+  "data\\processed\\berka\\ejemplos_20261213T025056811300Z\\validacion_sin_etiqueta.parquet": {
+    "tamano": 41091,
+    "mtime_ns": 1797130315697404300
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\historia_12_entrenamiento.parquet": {
+    "tamano": 7588055,
+    "mtime_ns": 1797131207272229600
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\historia_12_validacion.parquet": {
+    "tamano": 2130699,
+    "mtime_ns": 1797131219039177600
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\historia_24_entrenamiento.parquet": {
+    "tamano": 3901092,
+    "mtime_ns": 1797131247564647100
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\historia_24_validacion.parquet": {
+    "tamano": 1399949,
+    "mtime_ns": 1797131261015659500
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\historia_3_entrenamiento.parquet": {
+    "tamano": 5389382,
+    "mtime_ns": 1797131140436764900
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\historia_3_validacion.parquet": {
+    "tamano": 1304402,
+    "mtime_ns": 1797131148415660300
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\historia_6_entrenamiento.parquet": {
+    "tamano": 7012144,
+    "mtime_ns": 1797131169723202600
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\historia_6_validacion.parquet": {
+    "tamano": 1818441,
+    "mtime_ns": 1797131179117469900
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_12_1_comun.parquet": {
+    "tamano": 435294,
+    "mtime_ns": 1797131392736075200
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_12_1_propia.parquet": {
+    "tamano": 676274,
+    "mtime_ns": 1797131381521184300
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_12_3_comun.parquet": {
+    "tamano": 347091,
+    "mtime_ns": 1797131442480317700
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_12_3_propia.parquet": {
+    "tamano": 542029,
+    "mtime_ns": 1797131434534607900
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_12_6_comun.parquet": {
+    "tamano": 238403,
+    "mtime_ns": 1797131477920266800
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_12_6_propia.parquet": {
+    "tamano": 358406,
+    "mtime_ns": 1797131474040617800
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_24_1_comun.parquet": {
+    "tamano": 435294,
+    "mtime_ns": 1797131380016734600
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_24_1_propia.parquet": {
+    "tamano": 436020,
+    "mtime_ns": 1797131368124034300
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_24_3_comun.parquet": {
+    "tamano": 347091,
+    "mtime_ns": 1797131420021479400
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_24_3_propia.parquet": {
+    "tamano": 347685,
+    "mtime_ns": 1797131411847276800
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_24_6_comun.parquet": {
+    "tamano": 238403,
+    "mtime_ns": 1797131446317400800
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_24_6_propia.parquet": {
+    "tamano": 238577,
+    "mtime_ns": 1797131441667745600
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_3_1_comun.parquet": {
+    "tamano": 296600,
+    "mtime_ns": 1797131300656242600
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_3_1_propia.parquet": {
+    "tamano": 607393,
+    "mtime_ns": 1797131295274551500
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_3_3_comun.parquet": {
+    "tamano": 237800,
+    "mtime_ns": 1797131339046776500
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_3_3_propia.parquet": {
+    "tamano": 492658,
+    "mtime_ns": 1797131333178433800
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_3_6_comun.parquet": {
+    "tamano": 163585,
+    "mtime_ns": 1797131373412002400
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_3_6_propia.parquet": {
+    "tamano": 340611,
+    "mtime_ns": 1797131370009251500
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_6_1_comun.parquet": {
+    "tamano": 352587,
+    "mtime_ns": 1797131311366251900
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_6_1_propia.parquet": {
+    "tamano": 674062,
+    "mtime_ns": 1797131304403609700
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_6_3_comun.parquet": {
+    "tamano": 282062,
+    "mtime_ns": 1797131359686518600
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_6_3_propia.parquet": {
+    "tamano": 543407,
+    "mtime_ns": 1797131351839280800
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_6_6_comun.parquet": {
+    "tamano": 193905,
+    "mtime_ns": 1797131395758105000
+  },
+  "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_6_6_propia.parquet": {
+    "tamano": 371596,
+    "mtime_ns": 1797131392443702100
+  },
+  "data\\processed\\berka\\normalizacion_20261213T025739277338Z\\predicciones_h1.parquet": {
+    "tamano": 346487,
+    "mtime_ns": 1797130693398544100
+  },
+  "data\\processed\\berka\\normalizacion_20261213T025739277338Z\\predicciones_h3.parquet": {
+    "tamano": 277307,
+    "mtime_ns": 1797130725025877900
+  },
+  "data\\processed\\berka\\normalizacion_20261213T025739277338Z\\predicciones_h6.parquet": {
+    "tamano": 190278,
+    "mtime_ns": 1797130752726853400
+  },
+  "data\\processed\\eda_20261107T015659992971Z\\my_expenses_preparado.csv": {
+    "tamano": 142651,
+    "mtime_ns": 1794016622576232200
+  },
+  "data\\processed\\eda_20261107T015659992971Z\\personal_finance_preparado.csv": {
+    "tamano": 312494,
+    "mtime_ns": 1794016622529002100
+  },
+  "data\\processed\\eda_20261107T020132123782Z\\my_expenses_preparado.csv": {
+    "tamano": 142651,
+    "mtime_ns": 1794016892826334400
+  },
+  "data\\processed\\eda_20261107T020132123782Z\\personal_finance_preparado.csv": {
+    "tamano": 312494,
+    "mtime_ns": 1794016892735828600
+  },
+  "data\\processed\\moneydata\\externo_20261213T051511634468Z\\historia_12_cargos_ampliados.parquet": {
+    "tamano": 78604,
+    "mtime_ns": 1797138912051766800
+  },
+  "data\\processed\\moneydata\\externo_20261213T051511634468Z\\historia_12_principal.parquet": {
+    "tamano": 76573,
+    "mtime_ns": 1797138912024075300
+  },
+  "data\\processed\\moneydata\\externo_20261213T051511634468Z\\historia_3_cargos_ampliados.parquet": {
+    "tamano": 41752,
+    "mtime_ns": 1797138911919306400
+  },
+  "data\\processed\\moneydata\\externo_20261213T051511634468Z\\historia_3_principal.parquet": {
+    "tamano": 40655,
+    "mtime_ns": 1797138911896987000
+  },
+  "data\\processed\\moneydata\\externo_20261213T051511634468Z\\historia_6_cargos_ampliados.parquet": {
+    "tamano": 59553,
+    "mtime_ns": 1797138911997220400
+  },
+  "data\\processed\\moneydata\\externo_20261213T051511634468Z\\historia_6_principal.parquet": {
+    "tamano": 57857,
+    "mtime_ns": 1797138911944168700
+  },
+  "data\\processed\\moneydata\\externo_20261213T051511634468Z\\predicciones_historia_12.parquet": {
+    "tamano": 32202,
+    "mtime_ns": 1797139090487902100
+  },
+  "data\\processed\\moneydata\\externo_20261213T051511634468Z\\predicciones_historia_3.parquet": {
+    "tamano": 23235,
+    "mtime_ns": 1797139061009377700
+  },
+  "data\\processed\\moneydata\\externo_20261213T051511634468Z\\predicciones_historia_6.parquet": {
+    "tamano": 27330,
+    "mtime_ns": 1797139090295967600
+  }
+}

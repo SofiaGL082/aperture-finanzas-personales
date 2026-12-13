@@ -1,0 +1,29 @@
+{
+  "fecha": "2026-12-13",
+  "estado": "implementado y probado localmente",
+  "pruebas_unitarias": 136,
+  "flujo_real_ia": {
+    "motor": "Ollama qwen2.5:7b, local",
+    "framework": "LangChain, interpretación estructurada y herramientas permitidas",
+    "registro_confirmado_streamlit": true,
+    "registros_qa_despues_confirmar": 2,
+    "base_qa_separada": true,
+    "consultas_reales": [
+      "Qué me falta pagar",
+      "febrero -> 2026-02",
+      "últimos tres meses -> 2026-09 a 2026-11"
+    ]
+  },
+  "paginas_sin_excepcion_en_navegacion": 6,
+  "fuentes_educativas": 9,
+  "limites": [
+    "No predictor personal Berka",
+    "Sin notificaciones externas",
+    "Sin autenticación para despliegue público",
+    "Interpretación puede equivocarse; revisión antes de guardar",
+    "Arranque del modelo puede tardar decenas de segundos",
+    "Sin simulación UVR, seguros ni comisiones"
+  ],
+  "datasets_originales_modificados": false,
+  "prueba_berka_1998_usada": false
+}
