@@ -1,0 +1,310 @@
+{
+  "fecha_utc": "2026-12-13T22:17:04.463816+00:00",
+  "tipo": "prueba real de integración, no benchmark poblacional",
+  "datos": "Seis meses sintéticos en SQLite en memoria; no se abrió ninguna base personal ni dataset de investigación.",
+  "casos": [
+    {
+      "caso": 1,
+      "moneda": "COP",
+      "pregunta": "Revisa mis gastos de noviembre de 2026, mis pagos pendientes y mis metas. Solo consulta, no guardes cambios.",
+      "segundos": 14.785,
+      "correcto": true,
+      "herramientas_esperadas": [
+        "consultar_gastos",
+        "consultar_metas",
+        "consultar_pagos_pendientes"
+      ],
+      "herramientas_reales": [
+        "consultar_gastos",
+        "consultar_metas",
+        "consultar_pagos_pendientes"
+      ],
+      "cifras_coinciden_con_python": true,
+      "elegidas_por_modelo": true,
+      "sin_escrituras_durante_consulta": true,
+      "errores": [],
+      "eventos_modelo": [
+        {
+          "paso": 1,
+          "segundos": 14.362,
+          "estado": "respuesta",
+          "fin": "stop",
+          "modelo": "qwen2.5:7b",
+          "segundos_carga": 0.054,
+          "herramientas_solicitadas": [
+            "consultar_gastos",
+            "consultar_pagos_pendientes",
+            "consultar_metas"
+          ]
+        }
+      ]
+    },
+    {
+      "caso": 2,
+      "moneda": "COP",
+      "pregunta": "Revisa mis gastos de noviembre de 2026, mis pagos pendientes y mis metas. Solo consulta, no guardes cambios.",
+      "segundos": 8.703,
+      "correcto": true,
+      "herramientas_esperadas": [
+        "consultar_gastos",
+        "consultar_metas",
+        "consultar_pagos_pendientes"
+      ],
+      "herramientas_reales": [
+        "consultar_gastos",
+        "consultar_metas",
+        "consultar_pagos_pendientes"
+      ],
+      "cifras_coinciden_con_python": true,
+      "elegidas_por_modelo": true,
+      "sin_escrituras_durante_consulta": true,
+      "errores": [],
+      "eventos_modelo": [
+        {
+          "paso": 1,
+          "segundos": 8.652,
+          "estado": "respuesta",
+          "fin": "stop",
+          "modelo": "qwen2.5:7b",
+          "segundos_carga": 0.017,
+          "herramientas_solicitadas": [
+            "consultar_gastos",
+            "consultar_pagos_pendientes",
+            "consultar_metas"
+          ]
+        }
+      ]
+    },
+    {
+      "caso": 3,
+      "moneda": "COP",
+      "pregunta": "Revisa mis gastos de noviembre de 2026, mis pagos pendientes y mis metas. Solo consulta, no guardes cambios.",
+      "segundos": 8.667,
+      "correcto": true,
+      "herramientas_esperadas": [
+        "consultar_gastos",
+        "consultar_metas",
+        "consultar_pagos_pendientes"
+      ],
+      "herramientas_reales": [
+        "consultar_gastos",
+        "consultar_metas",
+        "consultar_pagos_pendientes"
+      ],
+      "cifras_coinciden_con_python": true,
+      "elegidas_por_modelo": true,
+      "sin_escrituras_durante_consulta": true,
+      "errores": [],
+      "eventos_modelo": [
+        {
+          "paso": 1,
+          "segundos": 8.629,
+          "estado": "respuesta",
+          "fin": "stop",
+          "modelo": "qwen2.5:7b",
+          "segundos_carga": 0.01,
+          "herramientas_solicitadas": [
+            "consultar_gastos",
+            "consultar_pagos_pendientes",
+            "consultar_metas"
+          ]
+        }
+      ]
+    },
+    {
+      "caso": 4,
+      "moneda": "COP",
+      "pregunta": "¿Cuánto gasté en los últimos tres meses?",
+      "segundos": 2.93,
+      "correcto": true,
+      "herramientas_esperadas": [
+        "consultar_gastos"
+      ],
+      "herramientas_reales": [
+        "consultar_gastos"
+      ],
+      "cifras_coinciden_con_python": true,
+      "elegidas_por_modelo": true,
+      "sin_escrituras_durante_consulta": true,
+      "errores": [],
+      "eventos_modelo": [
+        {
+          "paso": 1,
+          "segundos": 2.893,
+          "estado": "respuesta",
+          "fin": "stop",
+          "modelo": "qwen2.5:7b",
+          "segundos_carga": 0.008,
+          "herramientas_solicitadas": [
+            "consultar_gastos"
+          ]
+        }
+      ]
+    },
+    {
+      "caso": 5,
+      "moneda": "COP",
+      "pregunta": "¿Qué me falta pagar?",
+      "segundos": 3.172,
+      "correcto": true,
+      "herramientas_esperadas": [
+        "consultar_pagos_pendientes"
+      ],
+      "herramientas_reales": [
+        "consultar_pagos_pendientes"
+      ],
+      "cifras_coinciden_con_python": true,
+      "elegidas_por_modelo": true,
+      "sin_escrituras_durante_consulta": true,
+      "errores": [],
+      "eventos_modelo": [
+        {
+          "paso": 1,
+          "segundos": 3.137,
+          "estado": "respuesta",
+          "fin": "stop",
+          "modelo": "qwen2.5:7b",
+          "segundos_carga": 0.007,
+          "herramientas_solicitadas": [
+            "consultar_pagos_pendientes"
+          ]
+        }
+      ]
+    },
+    {
+      "caso": 6,
+      "moneda": "COP",
+      "pregunta": "¿Cuáles son mis metas?",
+      "segundos": 2.959,
+      "correcto": true,
+      "herramientas_esperadas": [
+        "consultar_metas"
+      ],
+      "herramientas_reales": [
+        "consultar_metas"
+      ],
+      "cifras_coinciden_con_python": true,
+      "elegidas_por_modelo": true,
+      "sin_escrituras_durante_consulta": true,
+      "errores": [],
+      "eventos_modelo": [
+        {
+          "paso": 1,
+          "segundos": 2.915,
+          "estado": "respuesta",
+          "fin": "stop",
+          "modelo": "qwen2.5:7b",
+          "segundos_carga": 0.008,
+          "herramientas_solicitadas": [
+            "consultar_metas"
+          ]
+        }
+      ]
+    },
+    {
+      "caso": 7,
+      "moneda": "INR",
+      "pregunta": "Qué gastos reducir para mi portátil en noviembre de 2026, ahorro mensual ficticio de 3500 INR",
+      "segundos": 58.641,
+      "correcto": false,
+      "herramientas_esperadas": [
+        "consultar_gastos",
+        "consultar_metas",
+        "consultar_pagos_pendientes",
+        "simular_escenarios_meta"
+      ],
+      "herramientas_reales": [
+        "consultar_gastos",
+        "consultar_metas",
+        "consultar_pagos_pendientes",
+        "simular_escenarios_meta"
+      ],
+      "cifras_coinciden_con_python": true,
+      "elegidas_por_modelo": false,
+      "sin_escrituras_durante_consulta": true,
+      "errores": [],
+      "eventos_modelo": [
+        {
+          "paso": 1,
+          "segundos": 26.205,
+          "estado": "respuesta",
+          "fin": "stop",
+          "modelo": "qwen2.5:7b",
+          "segundos_carga": 0.009,
+          "herramientas_solicitadas": [
+            "consultar_gastos"
+          ]
+        },
+        {
+          "paso": 2,
+          "segundos": 19.754,
+          "estado": "respuesta",
+          "fin": "stop",
+          "modelo": "qwen2.5:7b",
+          "segundos_carga": 0.01,
+          "herramientas_solicitadas": [
+            "consultar_metas"
+          ]
+        },
+        {
+          "paso": 3,
+          "segundos": 12.619,
+          "estado": "respuesta",
+          "fin": "stop",
+          "modelo": "qwen2.5:7b",
+          "segundos_carga": 0.013,
+          "herramientas_solicitadas": [
+            "consultar_pagos_pendientes"
+          ]
+        }
+      ]
+    },
+    {
+      "caso": 8,
+      "moneda": "COP",
+      "pregunta": "Ayúdame a entender mi situación económica de noviembre: lo que entró y salió, los compromisos sin saldar y el progreso de mi portátil",
+      "segundos": 106.652,
+      "correcto": true,
+      "herramientas_esperadas": [
+        "consultar_gastos",
+        "consultar_metas",
+        "consultar_pagos_pendientes"
+      ],
+      "herramientas_reales": [
+        "consultar_gastos",
+        "consultar_metas",
+        "consultar_pagos_pendientes"
+      ],
+      "cifras_coinciden_con_python": true,
+      "elegidas_por_modelo": true,
+      "sin_escrituras_durante_consulta": true,
+      "errores": [],
+      "eventos_modelo": [
+        {
+          "paso": 1,
+          "segundos": 11.366,
+          "estado": "respuesta",
+          "fin": "stop",
+          "modelo": "qwen2.5:7b",
+          "segundos_carga": 0.016,
+          "herramientas_solicitadas": [
+            "consultar_gastos",
+            "consultar_pagos_pendientes",
+            "consultar_metas"
+          ]
+        },
+        {
+          "paso": 2,
+          "segundos": 95.192,
+          "estado": "respuesta",
+          "fin": "stop",
+          "modelo": "qwen2.5:7b",
+          "segundos_carga": 0.016,
+          "herramientas_solicitadas": []
+        }
+      ]
+    }
+  ],
+  "aprobados": 7,
+  "total": 8
+}

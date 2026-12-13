@@ -114,3 +114,17 @@ reglas conocidas. Para reproducirlo con los datasets de demostración:
 Ollama y Qwen se instalan aparte en cada equipo. No se incluyen en el repositorio.
 GitHub Actions ejecuta las pruebas al recibir un push o una solicitud de cambios.
 La revisión local no implica que los cambios ya estén publicados en GitHub.
+
+### Ejemplo Sara
+
+En **Explorar un ejemplo → Ejemplo → Sara · COP** se pueden consultar los cuatro movimientos y la meta compartidos para la demostración académica. La copia está en `data/ejemplos/sara.json`, conserva las fechas originales y no contiene credenciales. Cada sesión usa una copia temporal: los cambios no modifican los registros originales ni se conservan al salir.
+
+Para un gasto simple como «gasté 40k en Claro» (también Tigo, Somos y WOM), el chat pregunta si se trata de un servicio o un teléfono. Servicio sugiere **Vivienda y servicios**; teléfono, **Compras y tecnología**. Reconoce `k` como miles en estas frases y exige revisar y confirmar antes de guardar. Esta aclaración usa reglas de Python.
+
+Las consultas explícitas de recortes para una meta se resuelven directamente con herramientas de LangChain y cálculos Python, sin esperar una selección del modelo. El detalle «Cómo se obtuvo esta respuesta» identifica esta ruta. Si se declara ahorro mensual sin fecha límite, se calcula el número de meses necesario y se pide el plazo; no se modifica la meta.
+
+Consultas explícitas como «¿Cuánto gasté en noviembre?», «¿Qué me falta pagar?» y «¿Cuáles son mis metas?» también usan la ruta directa de herramientas LangChain, incluso combinadas. No requieren que el modelo seleccione herramientas; los periodos e identidad se fijan en Python. Otras solicitudes siguen utilizando el modelo local y pueden tardar.
+
+Para repetir las tres demostraciones y sus aclaraciones sin modificar registros, consulta [el guion de demostración](docs/demostracion_tres_flujos.md). Las consultas rápidas y aclaraciones admitidas funcionan incluso si el modelo local está apagado; las preguntas generales aún lo necesitan.
+
+Para demostrar la selección real de herramientas por el modelo: **Asistente → ¿Qué puedo pedir? → Usar IA para elegir las consultas**. Consulta gastos, pagos y metas y abre **Cómo se obtuvo esta respuesta**. La traza diferencia llamadas del modelo de las rutas directas de Python. No habilita escrituras.

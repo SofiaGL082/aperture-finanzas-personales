@@ -85,14 +85,15 @@ class IngresoGuia(BaseModel):
 
 def interpretar(texto,usuario,hoy,contexto=''):
     if not texto.strip() or len(texto)>2000:raise ValueError('Escribe una pregunta de hasta 2000 caracteres.')
-    from core.escenarios import es_consulta_escenario
-    if es_consulta_escenario(texto):return Decision(accion='analisis')
+    if fin.pregunta_definicion_ea(texto):return Decision(accion='guia')
+    from core.agente_consultas import consultas_directas
+    if consultas_directas(texto):return Decision(accion='analisis')
     from langchain_core.prompts import ChatPromptTemplate
     from langchain_core.messages import SystemMessage
     from langchain_ollama import ChatOllama
     url,modelo=configuracion()
     llm=ChatOllama(model=modelo,base_url=url,temperature=0,num_ctx=4096,num_predict=700,
-                   client_kwargs={'timeout':180},validate_model_on_init=False)
+                   keep_alive='30m',client_kwargs={'timeout':90,'trust_env':False},validate_model_on_init=False)
     def extraer(schema,instrucciones):
         prompt=ChatPromptTemplate.from_messages([SystemMessage(content=instrucciones),('human','{texto}')])
         return (prompt|llm.with_structured_output(schema,method='json_schema')).invoke({'texto':texto})
@@ -137,8 +138,8 @@ No interpretes el contexto anterior como un nuevo movimiento.""")
 
 
 class Servicio:
-    def __init__(self,repo,usuario,hoy):
-        self.repo=repo;self.usuario=usuario;self.hoy=hoy;self.borrador=None
+    def __init__(self,repo,usuario,hoy,usar_modelo=False):
+        self.repo=repo;self.usuario=usuario;self.hoy=hoy;self.borrador=None;self.usar_modelo=usar_modelo
 
     def ejecutar(self,decision,pregunta):
         from langchain_core.tools import StructuredTool
@@ -152,11 +153,11 @@ class Servicio:
         herramientas={f.__name__:StructuredTool.from_function(f) for f in (consultar_resumen,simular_recorte)}
         if decision.accion=='analisis':
             from core.agente_consultas import ejecutar_agente
-            return ejecutar_agente(self.repo,self.usuario,self.hoy,pregunta)
+            return ejecutar_agente(self.repo,self.usuario,self.hoy,pregunta,forzar_modelo=self.usar_modelo)
         if decision.accion=='registro':
             if not re.search(r'\d',pregunta):raise ValueError('Indica el monto con cifras para preparar el registro.')
             self.borrador=fin.preparar_movimientos([x.model_dump() for x in decision.movimientos],self.usuario,self.hoy)
-            return {'tipo':'borrador','texto':'Revisa montos, fechas y categorías. Nada se ha guardado todavía.'}
+            return {'tipo':'borrador','texto':'Revisa la propuesta y confirma abajo para guardarla. Nada se ha guardado todavía.','movimientos':[dict(f) for f in self.borrador.filas]}
         if decision.accion=='pendientes':return fin.pagos_pendientes(self.repo,self.usuario,self.hoy)
         if decision.accion=='resumen':
             desde,hasta=fin.resolver_periodos(pregunta,self.hoy,decision.periodo)

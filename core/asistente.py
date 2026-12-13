@@ -20,7 +20,7 @@ def normalizar(s):
 def sugerir_categoria(descripcion,tipo):
     s=normalizar(descripcion)
     reglas=(("entretenimiento",("netflix","cine","disney","hbo")),("suscripciones",("spotify","youtube premium")),
-            ("restaurantes",("almuerzo","restaurante","domicilio","cafe")),("alimentacion",("mercado","supermercado")),
+            ("restaurantes",("almuerzo","restaurante","domicilio","cafe","mcdonalds","mcdonald’s","mcdonald's","mc donalds","mconalds")),("alimentacion",("mercado","supermercado")),
             ("transporte",("uber","taxi","bus","metro")),("vivienda",("arriendo","alquiler","agua","energia")))
     if tipo=="ingreso":return ("salario" if any(w in s for w in ("salario","nomina","sueldo")) else "otros_ingresos")
     for cat,palabras in reglas:
@@ -115,13 +115,23 @@ def recorte(repo,usuario,hoy,categoria,porc,periodo=None):
             "parcial":r['parcial'],"nota":"Escenario aritmético sobre el periodo registrado; no es predicción ni garantía de ahorro futuro."}
 
 
+def pregunta_definicion_ea(texto):
+    q=normalizar(texto).strip(' ¿?¡!.,')
+    alias=re.search(r'\be\s*\.\s*a\b|\bea\b|\befectiv[ao]\s+anual\b',q)
+    return bool(alias and (re.match(r'^(?:que (?:es|significa)|explica(?:me)?|define|a que se refiere)\b',q) or re.fullmatch(r'e\s*\.?\s*a\.?',q)))
+
+
 def buscar_guias(pregunta):
     fichas=json.loads((Path(__file__).resolve().parents[1]/'data/conocimiento/guias.json').read_text(encoding='utf-8'))
-    q=normalizar(pregunta);tokens=set(re.findall(r'[a-z]{3,}',q)) - {'que','como','para','con','una','del','las','los','por','mis','sus','este','mes'}
+    q=normalizar(pregunta)
+    es_ea=bool(re.search(r'\be\s*\.\s*a\b|\bea\b|\befectiv[ao]\s+anual\b',q))
+    if es_ea:q+=' tasa efectiva anual'
+    tokens=set(re.findall(r'[a-z]{3,}',q)) - {'que','como','para','con','una','del','las','los','por','mis','sus','este','mes'}
     puntuadas=[]
     for f in fichas:
         s=normalizar(' '.join(f['etiquetas'])+' '+f['titulo'])
         score=sum(1 for t in tokens if t in s)
+        if f['id']=='tasas' and es_ea:score+=10
         if f['id']=='503020' and all(x in q for x in ('50','30','20')):score+=4
         if score:puntuadas.append((score,f))
     return [x[1] for x in sorted(puntuadas,key=lambda x:x[0],reverse=True)[:2]]
@@ -133,7 +143,7 @@ def mes_desplazado(hoy,delta):
 
 
 def resolver_periodos(texto,hoy,sugerido=None):
-    s=normalizar(texto)
+    s=re.sub(r'plazo simulado \d{4}-\d{2}-\d{2}', '',normalizar(texto))
     nombres=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']
     meses=[i+1 for i,n in enumerate(nombres) if re.search(r'\b'+n+r'\b',s)]
     anios=re.findall(r'\b(20\d{2})\b',s)
@@ -192,3 +202,21 @@ def pagos_pendientes(repo,usuario,hoy):
         filas.append({**f,'estado':'vencido' if vence<hoy else 'vence hoy' if vence==hoy else 'próximo' if vence<=hoy+timedelta(days=7) else 'programado'})
     return {'tipo':'pendientes','moneda':usuario.moneda,'filas':filas,
             'nota':'Pendientes según tu programación y pagos marcados. No verifica pagos bancarios. Marcar pagado no registra un gasto ni realiza un pago real.'}
+
+
+def gasto_telecomunicaciones(texto):
+    """Reconoce solo un gasto simple sin fecha; no adivina el producto comprado."""
+    q=normalizar(texto).strip(' .!')
+    m=re.fullmatch(r"(?:me\s+)?(?:gaste|pague)\s+\$?\s*(\d+(?:[.,]\d+)*)\s*(k|mil)?\s+(?:en|a)\s+(claro|tigo|somos|wom)",q)
+    if not m:return None
+    cantidad=m.group(1)
+    if m.group(2):
+        cantidad=str(Decimal(cantidad.replace(',','.'))*1000)
+    return {'descripcion':m.group(3).capitalize(),'monto':cantidad,'tipo':'gasto'}
+
+
+def resolver_telecomunicaciones(entrada,producto):
+    opciones={'servicio':('Plan de celular o internet','vivienda'),'telefono':('Compra de teléfono','compras')}
+    if producto not in opciones:raise ValueError('Elige si pagaste un servicio o compraste un teléfono.')
+    descripcion,categoria=opciones[producto]
+    return {**entrada,'descripcion':descripcion+' · '+entrada['descripcion'],'categoria':categoria}

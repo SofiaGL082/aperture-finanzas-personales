@@ -104,9 +104,12 @@
       "anual",
       "mensual",
       "convertir",
-      "interes"
+      "interes",
+      "ea",
+      "e.a.",
+      "efectivo anual"
     ],
-    "explicacion": "Una tasa efectiva debe indicar el periodo al que corresponde. Para comparar una tasa anual y una mensual se requiere convertirlas a periodos equivalentes. En el simulador: tasa mensual = (1 + tasa efectiva anual) elevada a 1/12, menos 1; no se divide la EA simplemente entre doce.",
+    "explicacion": "EA significa tasa efectiva anual: expresa el interés equivalente de un año teniendo en cuenta la capitalización. No es la cuota mensual ni se divide simplemente entre doce para obtener la tasa mensual equivalente. La conversión es: tasa mensual = (1 + EA en decimal) elevada a 1/12, menos 1. El costo total de un crédito también puede incluir seguros y comisiones.",
     "limites": "No confundas una tasa nominal con una efectiva. Esta ficha no ofrece tasas actuales ni incluye seguros o comisiones."
   },
   {

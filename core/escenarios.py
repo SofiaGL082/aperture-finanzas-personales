@@ -7,7 +7,7 @@ from core import asistente as fin,categorias
 
 def es_consulta_escenario(texto):
     s=fin.normalizar(texto)
-    return any(x in s for x in ('reduc','recort')) and any(x in s for x in ('meta','portatil','ahorr'))
+    return (any(x in s for x in ('reduc','recort')) and any(x in s for x in ('meta','portatil','ahorr'))) or ('ahorro mensual' in s and any(x in s for x in ('meta','portatil','alcanza')))
 
 def escenarios_meta(repo,usuario,hoy,pregunta):
     desde,hasta=fin.resolver_periodos(pregunta,hoy,None)
@@ -17,6 +17,14 @@ def escenarios_meta(repo,usuario,hoy,pregunta):
     metas=repo.listar_metas(usuario.id)
     coincidencias=[m for m in metas if fin.normalizar(m.nombre) in fin.normalizar(pregunta) or ('portatil' in fin.normalizar(m.nombre) and 'portatil' in fin.normalizar(pregunta))]
     meta=coincidencias[0] if len(coincidencias)==1 else metas[0] if len(metas)==1 else None
+    # Un plazo del chat es un supuesto temporal: no cambia la meta almacenada.
+    plazo=re.search(r'plazo simulado (\d{4}-\d{2}-\d{2})',pregunta)
+    if meta and plazo:
+        from dataclasses import replace
+        from datetime import date
+        limite=date.fromisoformat(plazo.group(1))
+        if limite<=hoy:raise ValueError('El plazo de la simulación debe ser posterior a hoy.')
+        meta=replace(meta,fecha_limite=limite)
     preguntas=[]
     if meta is None:preguntas.append('¿Qué meta quieres analizar? Crea una meta o indica cuál de las registradas.')
     if not resumen['ingresos']:preguntas.append('¿Cuáles son tus ingresos netos esperados y qué otros gastos obligatorios debes cubrir? No hay ingresos registrados en este periodo; eso no demuestra que tus ingresos sean cero.')
@@ -42,7 +50,10 @@ def escenarios_meta(repo,usuario,hoy,pregunta):
                 'nota':'Simulación con el ahorro mensual que escribiste, no una predicción. Los aportes se cuentan desde el próximo mes hasta el mes del plazo, sin intereses. Se supone que ese dinero queda después de pagar tus gastos y obligaciones. No se suman los recortes al ahorro declarado para evitar contarlo dos veces. No se guarda ningún aporte.'}
             preguntas=[p for p in preguntas if '¿Para qué fecha' not in p]
         elif meta:
-            preguntas.append('Añade una fecha límite a la meta para calcular si tu ahorro mensual alcanzaría.')
+            meses=meses_para_reunir(meta.faltante,ahorro)
+            plan={'ahorro_mensual':ahorro,'faltante':meta.faltante,'fecha_limite':None,
+                  'meses_necesarios':meses,'alcanza':None,
+                  'nota':'Simulación con el ahorro mensual que escribiste, sin intereses. Se supone que queda después de pagar gastos y obligaciones. Falta un plazo para comprobar si llegas a tiempo. No se guarda ningún aporte ni se suman los recortes a este ahorro.'}
     filas=[]
     for cat,monto in sorted(resumen['por_categoria'].items(),key=lambda x:-x[1]):
         if not cat or not categorias.por_id(cat).recortable or cat in protegidas or monto<=0:continue

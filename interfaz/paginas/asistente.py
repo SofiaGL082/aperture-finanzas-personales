@@ -1,10 +1,12 @@
 """Interfaz del asistente local: interpretar -> revisar -> confirmar."""
 from datetime import date
 from decimal import Decimal
-import json
+import json,re
+from core.agente_consultas import consultas_directas
 import pandas as pd
 import streamlit as st
 from core import asistente as fin,categorias,formato
+from core.conversacion import entrada_simple,respuesta_telecom,completar_consulta
 from core.dominio import TipoMovimiento
 from core.finanzas_asistente import importe,credito_fijo
 from core.monedas import exponente
@@ -46,13 +48,27 @@ def mostrar(r,clave="manual"):
         if r['limite_alcanzado']:st.caption('Se alcanzó el límite de pasos; se muestran las consultas realizadas.')
         st.caption('Solo se consultaron tus datos. No se guardaron cambios ni se repartió dinero entre metas.')
         with st.expander('Cómo se obtuvo esta respuesta'):
-            for paso in r['traza']:st.text(f"{etiquetas.get(paso['herramienta'], 'Consulta')} · {'Consultado' if paso['ok'] else 'No disponible'}")
+            for evento in r.get('eventos_modelo',[]):
+                st.caption('Modelo · paso '+str(evento['paso'])+' · '+str(evento['segundos'])+' s · '+evento['estado'])
+                if evento.get('tipo_error'):st.caption('Tipo de error: '+evento['tipo_error'])
+            for paso in r['traza']:
+                st.text(f"{etiquetas.get(paso['herramienta'], 'Consulta')} · {'Consultado' if paso['ok'] else 'No disponible'}")
+                st.code(paso['herramienta'],language=None)
+                if paso.get('origen'):st.caption(paso['origen'])
     elif tipo=='escenarios_meta':
         st.caption('Gastos registrados de: '+r['periodo']+' · '+r['moneda'])
         if r['meta']:
             st.text(r['meta']['nombre']+' · faltante: '+dinero(r['meta']['faltante']))
         plan=r.get('plan_declarado')
-        if plan:
+        if plan and not plan['fecha_limite']:
+            st.write('Con el ahorro mensual que indicaste:')
+            st.text('Ahorro al mes: '+dinero(plan['ahorro_mensual']))
+            if plan['meses_necesarios'] is not None:
+                st.text('Tiempo necesario para reunir el faltante: '+str(plan['meses_necesarios'])+' meses.')
+            else:
+                st.info('Con un ahorro mensual de cero no se puede reunir el faltante.')
+            st.caption(plan['nota'])
+        if plan and plan['fecha_limite']:
             st.write('Con el ahorro mensual que indicaste:')
             st.text('Ahorro al mes: '+dinero(plan['ahorro_mensual'])+' · plazo: '+date.fromisoformat(plan['fecha_limite']).strftime('%d/%m/%Y'))
             st.text('Aportes disponibles hasta el plazo: '+str(plan['meses_hasta_plazo'])+' meses. Empezarían el próximo mes.')
@@ -81,7 +97,10 @@ def mostrar(r,clave="manual"):
         else:
             st.dataframe(pd.DataFrame([{'Meta':f['nombre'],'Objetivo':dinero(f['objetivo']),'Ahorrado declarado':dinero(f['ahorrado']),'Faltante':dinero(f['faltante']),'Plazo':f['fecha_limite'] or 'Sin plazo'} for f in r['filas']]),hide_index=True,use_container_width=True)
         st.caption(r['nota'])
-    elif tipo=='borrador':st.info(r['texto'])
+    elif tipo=='borrador':
+        for fila in r.get('movimientos',[]):
+            st.write(fila['descripcion']+' · '+dinero(fila['monto'])+' · '+categorias.nombre(fila['categoria']))
+        st.caption(r['texto'])
     elif tipo=='resumen':
         st.write(f"Periodo: **{r['periodo']} · {r['moneda']}**")
         a,b,c=st.columns(3);a.metric('Ingresos',dinero(r['ingresos']));b.metric('Gastos',dinero(r['gastos']));c.metric('Ingresos menos gastos',dinero(r['balance']))
@@ -141,31 +160,73 @@ mostrar_alertas(repo,usuario,hoy)
 chat,simulador,guias,plan=st.tabs(['Conversar','Simular vivienda','Aprender finanzas','Mi plan'])
 with chat:
     disponible,modelo=estado_motor()
-    st.caption(('Asistente disponible') if disponible else 'El chat no está disponible en este momento. Puedes usar la simulación de vivienda, las guías y los recordatorios.')
+    st.caption(('Asistente disponible') if disponible else 'Consultas rápidas disponibles. Las preguntas que requieren el modelo local no están disponibles en este momento.')
     with st.popover('¿Qué puedo pedir?'):
         st.markdown('- Gasté 30.000 en Netflix y 18.000 en almuerzo.\n- ¿Cuánto gasté este mes?\n- Reduce entretenimiento un 15%.\n- ¿Qué es la UVR?\n- Revisa mis últimos tres meses, mis pagos pendientes y mis metas.')
+        st.checkbox('Usar IA para elegir las consultas',key='ai_usar_modelo',help='Para consultar gastos, pagos y metas con el modelo local. La traza muestra las herramientas que solicite. No permite guardar datos. Las demás solicitudes conservan su flujo normal.')
         st.caption('Puedes corregir las categorías sugeridas. No se guarda ningún movimiento sin que lo revises y confirmes.')
     if st.button('Limpiar conversación',key='ai_limpiar'):
-        st.session_state['ai_mensajes']=[];st.session_state['ai_borrador']=None;st.rerun()
+        st.session_state['ai_mensajes']=[];st.session_state['ai_borrador']=None;st.session_state.pop('ai_telecom',None);st.session_state.pop('ai_memoria',None);st.rerun()
     for numero,mensaje in enumerate(st.session_state['ai_mensajes']):
         with st.chat_message(mensaje['rol']):
             if mensaje['rol']=='user':st.write(mensaje['texto'])
             else:mostrar(mensaje['resultado'],f'mensaje_{numero}')
-    texto=st.chat_input('Escribe un movimiento o una pregunta',disabled=not disponible,max_chars=2000)
+    mensaje_nuevo=st.container()
+    texto=st.chat_input('Escribe un movimiento o una pregunta',max_chars=2000)
     if texto:
         contexto=' | '.join(m['texto'] for m in st.session_state['ai_mensajes'][-4:] if m['rol']=='user')
         st.session_state['ai_mensajes'].append({'rol':'user','texto':texto})
-        with st.spinner('Consultando tus datos… Puede tardar unos momentos.'):
+        with mensaje_nuevo:
+            with st.chat_message('user'):st.write(texto)
+        with st.spinner('Preparando la respuesta… Puede tardar unos momentos.'):
             try:
-                decision=interpretar(texto,usuario,hoy,contexto)
-                servicio=Servicio(repo,usuario,hoy)
-                resultado=servicio.ejecutar(decision,texto)
-                if servicio.borrador is not None:st.session_state['ai_borrador']=servicio.borrador
+                pendiente=st.session_state.get('ai_telecom')
+                opcion=respuesta_telecom(texto) if pendiente else None
+                telecom=fin.gasto_telecomunicaciones(texto)
+                simple=entrada_simple(texto)
+                if opcion:
+                    entrada=fin.resolver_telecomunicaciones(pendiente,opcion)
+                    borrador_nuevo=fin.preparar_movimientos([entrada],usuario,hoy)
+                    st.session_state['ai_borrador']=borrador_nuevo
+                    st.session_state.pop('ai_telecom',None)
+                    resultado={'tipo':'borrador','texto':'Revisa la propuesta y confirma abajo para guardarla. Nada se ha guardado todavía.','movimientos':[dict(f) for f in borrador_nuevo.filas]}
+                elif telecom:
+                    st.session_state['ai_telecom']=telecom
+                    st.session_state['ai_borrador']=None
+                    resultado={'tipo':'aclaracion','texto':'¿Ese pago a '+telecom['descripcion']+' fue por un plan de celular/internet o por la compra de un teléfono? Puedes responder aquí o elegir abajo. No se ha guardado nada.'}
+                elif pendiente and not re.search(r'\d',texto) and not consultas_directas(texto):
+                    resultado={'tipo':'aclaracion','texto':'¿Fue un servicio de celular/internet o una compra de teléfono? Todavía no se ha guardado nada.'}
+                elif simple:
+                    nuevo=fin.preparar_movimientos([simple],usuario,hoy)
+                    st.session_state['ai_borrador']=nuevo
+                    st.session_state.pop('ai_telecom',None)
+                    resultado={'tipo':'borrador','texto':'Revisa la propuesta y confirma abajo para guardarla. Nada se ha guardado todavía.','movimientos':[dict(f) for f in nuevo.filas]}
+                else:
+                    st.session_state.pop('ai_telecom',None)
+                    memoria=dict(st.session_state.get('ai_memoria',{}))
+                    consulta=completar_consulta(texto,memoria)
+                    decision=interpretar(consulta,usuario,hoy,contexto)
+                    servicio=Servicio(repo,usuario,hoy,usar_modelo=st.session_state.get('ai_usar_modelo',False))
+                    resultado=servicio.ejecutar(decision,consulta)
+                    st.session_state['ai_memoria']=memoria
+                    if servicio.borrador is not None:st.session_state['ai_borrador']=servicio.borrador
             except ValueError as exc:resultado={'tipo':'aclaracion','texto':str(exc)}
             except Exception:resultado={'tipo':'aclaracion','texto':'No pude interpretar la solicitud. No se guardó nada. Intenta una frase más corta o utiliza el formulario Registrar.'}
         st.session_state['ai_mensajes'].append({'rol':'assistant','resultado':resultado})
         st.session_state['ai_mensajes']=st.session_state['ai_mensajes'][-20:]
         st.rerun()
+    telecom=st.session_state.get('ai_telecom')
+    if telecom:
+        st.write('¿Qué pagaste a '+telecom['descripcion']+'?')
+        a,b=st.columns(2)
+        servicio_elegido=a.button('Plan de celular o internet',key='ai_telecom_servicio')
+        telefono_elegido=b.button('Compra de teléfono',key='ai_telecom_telefono')
+        if servicio_elegido or telefono_elegido:
+            entrada=fin.resolver_telecomunicaciones(telecom,'servicio' if servicio_elegido else 'telefono')
+            st.session_state['ai_borrador']=fin.preparar_movimientos([entrada],usuario,hoy)
+            st.session_state.pop('ai_telecom',None)
+            st.session_state['ai_mensajes'].append({'rol':'assistant','resultado':{'tipo':'borrador','texto':'Revisa la propuesta y confirma abajo para guardarla. Nada se ha guardado todavía.','movimientos':[dict(f) for f in st.session_state['ai_borrador'].filas]}})
+            st.rerun()
     borrador=st.session_state.get('ai_borrador')
     if borrador is not None:
         with st.container(border=False):

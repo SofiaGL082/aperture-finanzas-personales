@@ -41,6 +41,21 @@ def _ejemplo(tipo="cop"):
     _salir()
     from core.asistente import preparar_movimientos,confirmar
     r=Repositorio(':memory:')
+    if tipo=='sara':
+        import json
+        from pathlib import Path
+        from core.dominio import Movimiento,TipoMovimiento,Naturaleza
+        datos=json.loads((Path(__file__).resolve().parents[1]/'data/ejemplos/sara.json').read_text(encoding='utf-8'))
+        u=r.crear_usuario(datos['nombre'],datos['moneda'],es_demo=True)
+        for fila in datos['movimientos']:
+            r.agregar_movimiento(Movimiento(None,u.id,date.fromisoformat(fila['fecha']),fila['descripcion'],
+                fila['monto'],TipoMovimiento(fila['tipo']),fila['categoria_id'],Naturaleza(fila['naturaleza'])))
+        for fila in datos['metas']:
+            r.guardar_meta(Meta(None,u.id,fila['nombre'],fila['monto_objetivo'],fila['ahorrado'],
+                date.fromisoformat(fila['fecha_limite']) if fila['fecha_limite'] else None))
+        st.session_state['_modo_demo']=True;st.session_state['_demo_repo']=r;st.session_state['_demo_uid']=u.id
+        st.session_state['_ejemplo_elegido']='sara'
+        return
     if tipo=='estudiante':
         from core.importadores import demo
         demo.cargar(r,hoy())
@@ -115,7 +130,7 @@ def selector_usuario():
         st.text(u.nombre)
         st.caption('Moneda principal: '+u.moneda)
         if st.session_state.get('_modo_demo'):
-            st.selectbox('Ejemplo',['cop','estudiante'],format_func=lambda x:{'cop':'Finanzas personales · COP','estudiante':'Estudiante · INR (rupias indias)'}[x],key='_ejemplo_elegido',on_change=_cambiar_ejemplo)
+            st.selectbox('Ejemplo',['cop','estudiante','sara'],format_func=lambda x:{'sara':'Sara · COP','cop':'Finanzas personales · COP','estudiante':'Estudiante · INR (rupias indias)'}[x],key='_ejemplo_elegido',on_change=_cambiar_ejemplo)
             st.info('Modo de prueba. Los cambios se pierden al salir y no afectan tu cuenta.')
             if st.button('Salir del ejemplo',on_click=_salir):st.rerun()
         else:

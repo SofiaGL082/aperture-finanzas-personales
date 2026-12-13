@@ -1,0 +1,46 @@
+{
+  "nombre": "Sara",
+  "moneda": "COP",
+  "movimientos": [
+    {
+      "fecha": "2026-11-09",
+      "descripcion": "",
+      "monto": 150000000,
+      "tipo": "ingreso",
+      "categoria_id": "salario",
+      "naturaleza": "fijo"
+    },
+    {
+      "fecha": "2026-11-09",
+      "descripcion": "",
+      "monto": 60000000,
+      "tipo": "gasto",
+      "categoria_id": "vivienda",
+      "naturaleza": "fijo"
+    },
+    {
+      "fecha": "2026-11-09",
+      "descripcion": "",
+      "monto": 25000000,
+      "tipo": "gasto",
+      "categoria_id": "alimentacion",
+      "naturaleza": "variable"
+    },
+    {
+      "fecha": "2026-11-09",
+      "descripcion": "",
+      "monto": 15000000,
+      "tipo": "gasto",
+      "categoria_id": "transporte",
+      "naturaleza": "variable"
+    }
+  ],
+  "metas": [
+    {
+      "nombre": "Portátil",
+      "monto_objetivo": 120000000,
+      "ahorrado": 10000000,
+      "fecha_limite": "2027-01-15"
+    }
+  ]
+}

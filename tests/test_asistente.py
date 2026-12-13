@@ -111,3 +111,48 @@ def test_tasa_no_confunde_porcentaje_de_inicial():
     assert tasa_literal('Inicial 20% y tasa de 12% EA a 20 años')==('ea','12')
     assert tasa_literal('Tasa efectiva mensual del 1%')==('mensual','1')
     with pytest.raises(ValueError):tasa_literal('12% EA o 10% EA')
+
+
+@pytest.mark.parametrize('pregunta',['¿Qué es EA?','Que significa E.A.?','Explícame efectivo anual','EA','¿Qué es la tasa efectiva anual?'])
+def test_definicion_ea_sin_motor_y_con_fuente(pregunta,perfil):
+    from core.agente import interpretar
+    r,u=perfil
+    d=interpretar(pregunta,u,HOY)
+    assert d.accion=='guia'
+    salida=Servicio(r,u,HOY).ejecutar(d,pregunta)
+    assert salida['fichas'][0]['id']=='tasas'
+    assert 'EA significa tasa efectiva anual' in salida['fichas'][0]['explicacion']
+    assert salida['fichas'][0]['url'].startswith('https://www.superfinanciera.gov.co/')
+    assert r.listar_movimientos(u.id)==[]
+
+
+def test_ea_no_confunde_simulacion_con_definicion():
+    from core.asistente import pregunta_definicion_ea
+    assert not pregunta_definicion_ea('Simula vivienda de 300 millones, inicial 90 millones, tasa 12% EA a 20 años')
+
+@pytest.mark.parametrize('descripcion',["McDonald’s","McDonald's","McDonalds","mc donalds","mconalds"])
+def test_mcdonalds_sugiere_restaurantes_sin_guardar(perfil,descripcion):
+    r,u=perfil
+    b=preparar_movimientos([{'descripcion':descripcion,'monto':'25.000','categoria':'entretenimiento'}],u,HOY)
+    assert b.filas[0]['categoria']=='restaurantes'
+    assert b.filas[0]['monto']==2500000
+    assert r.listar_movimientos(u.id)==[]
+    confirmar(r,u,b,b.filas,HOY)
+    assert len(r.listar_movimientos(u.id))==1
+
+@pytest.mark.parametrize('operador',['Claro','Tigo','Somos','WOM'])
+@pytest.mark.parametrize('producto,categoria',[('servicio','vivienda'),('telefono','compras')])
+def test_telecom_requiere_aclaracion_y_confirmacion(perfil,operador,producto,categoria):
+    from core.asistente import gasto_telecomunicaciones,resolver_telecomunicaciones
+    r,u=perfil
+    entrada=gasto_telecomunicaciones('gasté 40k en '+operador)
+    assert 'categoria' not in entrada
+    assert importe(entrada['monto'],'COP')==4000000
+    b=preparar_movimientos([resolver_telecomunicaciones(entrada,producto)],u,HOY)
+    assert b.filas[0]['categoria']==categoria
+    assert r.listar_movimientos(u.id)==[]
+
+@pytest.mark.parametrize('texto',['¿Cuánto gasté en Claro?','gasté 40k en Claro ayer','gasté 40k en Claro y 10k en Netflix','claro que sí','gasté 40k en otra tienda'])
+def test_telecom_no_adivina_otros_mensajes(texto):
+    from core.asistente import gasto_telecomunicaciones
+    assert gasto_telecomunicaciones(texto) is None
