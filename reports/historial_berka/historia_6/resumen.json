@@ -1,0 +1,881 @@
+{
+  "manifest_sha256": "ca6e078b834d5e4bc89a40c2720b96473803ead78197bde5f15a552826db091e",
+  "resultados": [
+    {
+      "historia": 6,
+      "horizonte": 1,
+      "cohorte": "propia",
+      "n_atributos": 51,
+      "ejemplos_entrenamiento": 35845,
+      "cuentas_entrenamiento": 1667,
+      "ejemplos_validacion": 8447,
+      "cuentas_validacion": 797,
+      "mejor_base": "cero",
+      "mejor_modelo": "hgb_absoluto",
+      "seleccion": {
+        "ridge_absoluto": {
+          "parametros": {
+            "alpha": 1000.0
+          },
+          "intentos": [
+            {
+              "parametros": {
+                "alpha": 1.0
+              },
+              "mae_macro_interno": 5865.988190324887
+            },
+            {
+              "parametros": {
+                "alpha": 10.0
+              },
+              "mae_macro_interno": 5864.232543573057
+            },
+            {
+              "parametros": {
+                "alpha": 100.0
+              },
+              "mae_macro_interno": 5856.0199470230855
+            },
+            {
+              "parametros": {
+                "alpha": 1000.0
+              },
+              "mae_macro_interno": 5821.317181882141
+            }
+          ]
+        },
+        "ridge_proporcion": {
+          "parametros": {
+            "alpha": 1000.0
+          },
+          "intentos": [
+            {
+              "parametros": {
+                "alpha": 1.0
+              },
+              "mae_macro_interno": 8625.137102477545
+            },
+            {
+              "parametros": {
+                "alpha": 10.0
+              },
+              "mae_macro_interno": 8487.195275439377
+            },
+            {
+              "parametros": {
+                "alpha": 100.0
+              },
+              "mae_macro_interno": 8241.801292111513
+            },
+            {
+              "parametros": {
+                "alpha": 1000.0
+              },
+              "mae_macro_interno": 7885.869543662905
+            }
+          ]
+        },
+        "hgb_absoluto": {
+          "parametros": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "intentos": [
+            {
+              "parametros": {
+                "learning_rate": 0.03,
+                "max_leaf_nodes": 15,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 5082.002840342758
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.03,
+                "max_leaf_nodes": 31,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 5069.2937082848075
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.1,
+                "max_leaf_nodes": 15,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 5086.188527222478
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.1,
+                "max_leaf_nodes": 31,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 5088.092392006332
+            }
+          ]
+        },
+        "hgb_proporcion": {
+          "parametros": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "intentos": [
+            {
+              "parametros": {
+                "learning_rate": 0.03,
+                "max_leaf_nodes": 15,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 5152.841251652168
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.03,
+                "max_leaf_nodes": 31,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 5135.674244984727
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.1,
+                "max_leaf_nodes": 15,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 5190.280324273368
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.1,
+                "max_leaf_nodes": 31,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 5149.682201780899
+            }
+          ]
+        }
+      },
+      "comparaciones_exploratorias": {
+        "ridge_absoluto": {
+          "diferencia_mae": -245.707677185726,
+          "ic95": [
+            -368.7310284597829,
+            -121.53856787229883
+          ],
+          "proporcion_repeticiones_a_mejor": 1.0,
+          "cuentas": 797,
+          "metrica": "MAE macro por cuenta"
+        },
+        "ridge_proporcion": {
+          "diferencia_mae": 2034.2820634970565,
+          "ic95": [
+            1780.484052026975,
+            2291.234212524756
+          ],
+          "proporcion_repeticiones_a_mejor": 0.0,
+          "cuentas": 797,
+          "metrica": "MAE macro por cuenta"
+        },
+        "hgb_absoluto": {
+          "diferencia_mae": -1064.3280898567468,
+          "ic95": [
+            -1177.3207252319858,
+            -950.5633646018309
+          ],
+          "proporcion_repeticiones_a_mejor": 1.0,
+          "cuentas": 797,
+          "metrica": "MAE macro por cuenta"
+        },
+        "hgb_proporcion": {
+          "diferencia_mae": -993.1908620162493,
+          "ic95": [
+            -1100.5182562321988,
+            -886.4537136905647
+          ],
+          "proporcion_repeticiones_a_mejor": 1.0,
+          "cuentas": 797,
+          "metrica": "MAE macro por cuenta"
+        }
+      },
+      "predicciones": {
+        "ruta": "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_6_1_propia.parquet",
+        "sha256": "e2c6392e903ffff3e6223804be86deab239a4f6a2f70f68555f27f861f4808a9"
+      }
+    },
+    {
+      "historia": 6,
+      "horizonte": 1,
+      "cohorte": "comun",
+      "n_atributos": 51,
+      "ejemplos_entrenamiento": 13169,
+      "cuentas_entrenamiento": 923,
+      "ejemplos_validacion": 4413,
+      "cuentas_validacion": 437,
+      "mejor_base": "cero",
+      "mejor_modelo": "hgb_absoluto",
+      "seleccion": {
+        "ridge_absoluto": {
+          "parametros": {
+            "alpha": 1000.0
+          },
+          "intentos": []
+        },
+        "ridge_proporcion": {
+          "parametros": {
+            "alpha": 1000.0
+          },
+          "intentos": []
+        },
+        "hgb_absoluto": {
+          "parametros": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "intentos": []
+        },
+        "hgb_proporcion": {
+          "parametros": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 0.0
+          },
+          "intentos": []
+        }
+      },
+      "comparaciones_exploratorias": {
+        "ridge_absoluto": {
+          "diferencia_mae": -270.4948844753866,
+          "ic95": [
+            -445.2264886143161,
+            -98.72206901973492
+          ],
+          "proporcion_repeticiones_a_mejor": 0.9985,
+          "cuentas": 437,
+          "metrica": "MAE macro por cuenta"
+        },
+        "ridge_proporcion": {
+          "diferencia_mae": 2803.031852609484,
+          "ic95": [
+            2436.179706724833,
+            3185.1052552957776
+          ],
+          "proporcion_repeticiones_a_mejor": 0.0,
+          "cuentas": 437,
+          "metrica": "MAE macro por cuenta"
+        },
+        "hgb_absoluto": {
+          "diferencia_mae": -1054.0587526110853,
+          "ic95": [
+            -1208.5236849123098,
+            -909.448603780333
+          ],
+          "proporcion_repeticiones_a_mejor": 1.0,
+          "cuentas": 437,
+          "metrica": "MAE macro por cuenta"
+        },
+        "hgb_proporcion": {
+          "diferencia_mae": -975.2329112846434,
+          "ic95": [
+            -1117.3650678140775,
+            -835.4814966768035
+          ],
+          "proporcion_repeticiones_a_mejor": 1.0,
+          "cuentas": 437,
+          "metrica": "MAE macro por cuenta"
+        }
+      },
+      "predicciones": {
+        "ruta": "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_6_1_comun.parquet",
+        "sha256": "6409e7589cb9f407e5a9f419ed518c781460a67d8ca49b2384b56212d5d9ddcd"
+      }
+    },
+    {
+      "historia": 6,
+      "horizonte": 3,
+      "cohorte": "propia",
+      "n_atributos": 51,
+      "ejemplos_entrenamiento": 32548,
+      "cuentas_entrenamiento": 1552,
+      "ejemplos_validacion": 6872,
+      "cuentas_validacion": 765,
+      "mejor_base": "cero",
+      "mejor_modelo": "hgb_absoluto",
+      "seleccion": {
+        "ridge_absoluto": {
+          "parametros": {
+            "alpha": 1000.0
+          },
+          "intentos": [
+            {
+              "parametros": {
+                "alpha": 1.0
+              },
+              "mae_macro_interno": 7958.020895244856
+            },
+            {
+              "parametros": {
+                "alpha": 10.0
+              },
+              "mae_macro_interno": 7956.701111112284
+            },
+            {
+              "parametros": {
+                "alpha": 100.0
+              },
+              "mae_macro_interno": 7949.36393330676
+            },
+            {
+              "parametros": {
+                "alpha": 1000.0
+              },
+              "mae_macro_interno": 7924.308482959599
+            }
+          ]
+        },
+        "ridge_proporcion": {
+          "parametros": {
+            "alpha": 1000.0
+          },
+          "intentos": [
+            {
+              "parametros": {
+                "alpha": 1.0
+              },
+              "mae_macro_interno": 10718.181355455843
+            },
+            {
+              "parametros": {
+                "alpha": 10.0
+              },
+              "mae_macro_interno": 10551.542004312993
+            },
+            {
+              "parametros": {
+                "alpha": 100.0
+              },
+              "mae_macro_interno": 10075.8795475404
+            },
+            {
+              "parametros": {
+                "alpha": 1000.0
+              },
+              "mae_macro_interno": 9822.923460401093
+            }
+          ]
+        },
+        "hgb_absoluto": {
+          "parametros": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "intentos": [
+            {
+              "parametros": {
+                "learning_rate": 0.03,
+                "max_leaf_nodes": 15,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 7090.876975791736
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.03,
+                "max_leaf_nodes": 31,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 7059.348778038628
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.1,
+                "max_leaf_nodes": 15,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 7127.570932179258
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.1,
+                "max_leaf_nodes": 31,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 7093.540567412537
+            }
+          ]
+        },
+        "hgb_proporcion": {
+          "parametros": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "intentos": [
+            {
+              "parametros": {
+                "learning_rate": 0.03,
+                "max_leaf_nodes": 15,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 7136.331431063134
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.03,
+                "max_leaf_nodes": 31,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 7058.3282529101925
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.1,
+                "max_leaf_nodes": 15,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 7151.963227297367
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.1,
+                "max_leaf_nodes": 31,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 7172.035609746731
+            }
+          ]
+        }
+      },
+      "comparaciones_exploratorias": {
+        "ridge_absoluto": {
+          "diferencia_mae": -764.0336078861332,
+          "ic95": [
+            -983.0567639820251,
+            -542.58637937325
+          ],
+          "proporcion_repeticiones_a_mejor": 1.0,
+          "cuentas": 765,
+          "metrica": "MAE macro por cuenta"
+        },
+        "ridge_proporcion": {
+          "diferencia_mae": 1437.8675296994593,
+          "ic95": [
+            1107.9902879279657,
+            1763.7408352223126
+          ],
+          "proporcion_repeticiones_a_mejor": 0.0,
+          "cuentas": 765,
+          "metrica": "MAE macro por cuenta"
+        },
+        "hgb_absoluto": {
+          "diferencia_mae": -1394.3399697415746,
+          "ic95": [
+            -1586.8666042699726,
+            -1206.5369957524867
+          ],
+          "proporcion_repeticiones_a_mejor": 1.0,
+          "cuentas": 765,
+          "metrica": "MAE macro por cuenta"
+        },
+        "hgb_proporcion": {
+          "diferencia_mae": -1296.721565649726,
+          "ic95": [
+            -1483.6907780922868,
+            -1121.2611202936087
+          ],
+          "proporcion_repeticiones_a_mejor": 1.0,
+          "cuentas": 765,
+          "metrica": "MAE macro por cuenta"
+        }
+      },
+      "predicciones": {
+        "ruta": "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_6_3_propia.parquet",
+        "sha256": "cf4c2a32b9cbc794c335362ac60e604de032dc8ffa141a22693d360860b24feb"
+      }
+    },
+    {
+      "historia": 6,
+      "horizonte": 3,
+      "cohorte": "comun",
+      "n_atributos": 51,
+      "ejemplos_entrenamiento": 11348,
+      "cuentas_entrenamiento": 878,
+      "ejemplos_validacion": 3552,
+      "cuentas_validacion": 407,
+      "mejor_base": "cero",
+      "mejor_modelo": "hgb_absoluto",
+      "seleccion": {
+        "ridge_absoluto": {
+          "parametros": {
+            "alpha": 1000.0
+          },
+          "intentos": []
+        },
+        "ridge_proporcion": {
+          "parametros": {
+            "alpha": 1000.0
+          },
+          "intentos": []
+        },
+        "hgb_absoluto": {
+          "parametros": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "intentos": []
+        },
+        "hgb_proporcion": {
+          "parametros": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 0.0
+          },
+          "intentos": []
+        }
+      },
+      "comparaciones_exploratorias": {
+        "ridge_absoluto": {
+          "diferencia_mae": -731.9876193722197,
+          "ic95": [
+            -1068.043232400551,
+            -398.59626674289024
+          ],
+          "proporcion_repeticiones_a_mejor": 1.0,
+          "cuentas": 407,
+          "metrica": "MAE macro por cuenta"
+        },
+        "ridge_proporcion": {
+          "diferencia_mae": 426.40416296788726,
+          "ic95": [
+            35.38944985353028,
+            804.919563313788
+          ],
+          "proporcion_repeticiones_a_mejor": 0.016,
+          "cuentas": 407,
+          "metrica": "MAE macro por cuenta"
+        },
+        "hgb_absoluto": {
+          "diferencia_mae": -1369.5893764936138,
+          "ic95": [
+            -1678.5586044147794,
+            -1065.848316646537
+          ],
+          "proporcion_repeticiones_a_mejor": 1.0,
+          "cuentas": 407,
+          "metrica": "MAE macro por cuenta"
+        },
+        "hgb_proporcion": {
+          "diferencia_mae": -1311.1656801181425,
+          "ic95": [
+            -1586.1185478593222,
+            -1042.5844161456496
+          ],
+          "proporcion_repeticiones_a_mejor": 1.0,
+          "cuentas": 407,
+          "metrica": "MAE macro por cuenta"
+        }
+      },
+      "predicciones": {
+        "ruta": "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_6_3_comun.parquet",
+        "sha256": "0461c1cfddcee9490f0ee148c06b5cbe26c9726905f4eee5094fc657cbd73e0c"
+      }
+    },
+    {
+      "historia": 6,
+      "horizonte": 6,
+      "cohorte": "propia",
+      "n_atributos": 51,
+      "ejemplos_entrenamiento": 28083,
+      "cuentas_entrenamiento": 1353,
+      "ejemplos_validacion": 4609,
+      "cuentas_validacion": 734,
+      "mejor_base": "cero",
+      "mejor_modelo": "hgb_absoluto",
+      "seleccion": {
+        "ridge_absoluto": {
+          "parametros": {
+            "alpha": 1000.0
+          },
+          "intentos": [
+            {
+              "parametros": {
+                "alpha": 1.0
+              },
+              "mae_macro_interno": 9484.953147822178
+            },
+            {
+              "parametros": {
+                "alpha": 10.0
+              },
+              "mae_macro_interno": 9477.51969407475
+            },
+            {
+              "parametros": {
+                "alpha": 100.0
+              },
+              "mae_macro_interno": 9457.11084707771
+            },
+            {
+              "parametros": {
+                "alpha": 1000.0
+              },
+              "mae_macro_interno": 9453.074757460978
+            }
+          ]
+        },
+        "ridge_proporcion": {
+          "parametros": {
+            "alpha": 1000.0
+          },
+          "intentos": [
+            {
+              "parametros": {
+                "alpha": 1.0
+              },
+              "mae_macro_interno": 11521.65804100989
+            },
+            {
+              "parametros": {
+                "alpha": 10.0
+              },
+              "mae_macro_interno": 11326.573479118333
+            },
+            {
+              "parametros": {
+                "alpha": 100.0
+              },
+              "mae_macro_interno": 11074.63513319615
+            },
+            {
+              "parametros": {
+                "alpha": 1000.0
+              },
+              "mae_macro_interno": 10711.013272362601
+            }
+          ]
+        },
+        "hgb_absoluto": {
+          "parametros": {
+            "learning_rate": 0.1,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "intentos": [
+            {
+              "parametros": {
+                "learning_rate": 0.03,
+                "max_leaf_nodes": 15,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 8903.788623398112
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.03,
+                "max_leaf_nodes": 31,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 8845.587068448822
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.1,
+                "max_leaf_nodes": 15,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 8934.533331930379
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.1,
+                "max_leaf_nodes": 31,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 8785.830366139437
+            }
+          ]
+        },
+        "hgb_proporcion": {
+          "parametros": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "intentos": [
+            {
+              "parametros": {
+                "learning_rate": 0.03,
+                "max_leaf_nodes": 15,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 8968.905188624249
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.03,
+                "max_leaf_nodes": 31,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 8895.19656443532
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.1,
+                "max_leaf_nodes": 15,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 8943.919417654102
+            },
+            {
+              "parametros": {
+                "learning_rate": 0.1,
+                "max_leaf_nodes": 31,
+                "l2_regularization": 1.0
+              },
+              "mae_macro_interno": 8904.02926203132
+            }
+          ]
+        }
+      },
+      "comparaciones_exploratorias": {
+        "ridge_absoluto": {
+          "diferencia_mae": -998.9839483903457,
+          "ic95": [
+            -1301.2737421633415,
+            -707.4416463702738
+          ],
+          "proporcion_repeticiones_a_mejor": 1.0,
+          "cuentas": 734,
+          "metrica": "MAE macro por cuenta"
+        },
+        "ridge_proporcion": {
+          "diferencia_mae": 1253.6125903445527,
+          "ic95": [
+            740.110554432521,
+            1756.759189437453
+          ],
+          "proporcion_repeticiones_a_mejor": 0.0,
+          "cuentas": 734,
+          "metrica": "MAE macro por cuenta"
+        },
+        "hgb_absoluto": {
+          "diferencia_mae": -1380.447230390324,
+          "ic95": [
+            -1640.680439970491,
+            -1126.446516379605
+          ],
+          "proporcion_repeticiones_a_mejor": 1.0,
+          "cuentas": 734,
+          "metrica": "MAE macro por cuenta"
+        },
+        "hgb_proporcion": {
+          "diferencia_mae": -1269.5069517720697,
+          "ic95": [
+            -1512.2545890575745,
+            -1024.0477139719294
+          ],
+          "proporcion_repeticiones_a_mejor": 1.0,
+          "cuentas": 734,
+          "metrica": "MAE macro por cuenta"
+        }
+      },
+      "predicciones": {
+        "ruta": "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_6_6_propia.parquet",
+        "sha256": "16ff520678cadb93129e8d0e2dd012512a7ac2f9ead1b015620e5c8c29967500"
+      }
+    },
+    {
+      "historia": 6,
+      "horizonte": 6,
+      "cohorte": "comun",
+      "n_atributos": 51,
+      "ejemplos_entrenamiento": 8793,
+      "cuentas_entrenamiento": 814,
+      "ejemplos_validacion": 2379,
+      "cuentas_validacion": 369,
+      "mejor_base": "cero",
+      "mejor_modelo": "hgb_absoluto",
+      "seleccion": {
+        "ridge_absoluto": {
+          "parametros": {
+            "alpha": 1000.0
+          },
+          "intentos": []
+        },
+        "ridge_proporcion": {
+          "parametros": {
+            "alpha": 1000.0
+          },
+          "intentos": []
+        },
+        "hgb_absoluto": {
+          "parametros": {
+            "learning_rate": 0.1,
+            "max_leaf_nodes": 15,
+            "l2_regularization": 1.0
+          },
+          "intentos": []
+        },
+        "hgb_proporcion": {
+          "parametros": {
+            "learning_rate": 0.1,
+            "max_leaf_nodes": 15,
+            "l2_regularization": 0.0
+          },
+          "intentos": []
+        }
+      },
+      "comparaciones_exploratorias": {
+        "ridge_absoluto": {
+          "diferencia_mae": -758.8520013824573,
+          "ic95": [
+            -1133.620102098026,
+            -373.8055272740514
+          ],
+          "proporcion_repeticiones_a_mejor": 1.0,
+          "cuentas": 369,
+          "metrica": "MAE macro por cuenta"
+        },
+        "ridge_proporcion": {
+          "diferencia_mae": 2318.8263306905787,
+          "ic95": [
+            1592.2122402856521,
+            3063.725777359904
+          ],
+          "proporcion_repeticiones_a_mejor": 0.0,
+          "cuentas": 369,
+          "metrica": "MAE macro por cuenta"
+        },
+        "hgb_absoluto": {
+          "diferencia_mae": -918.3553145981429,
+          "ic95": [
+            -1245.8334880672392,
+            -602.2293338918576
+          ],
+          "proporcion_repeticiones_a_mejor": 1.0,
+          "cuentas": 369,
+          "metrica": "MAE macro por cuenta"
+        },
+        "hgb_proporcion": {
+          "diferencia_mae": -797.5096954434362,
+          "ic95": [
+            -1161.4843258636483,
+            -434.9317743716965
+          ],
+          "proporcion_repeticiones_a_mejor": 1.0,
+          "cuentas": 369,
+          "metrica": "MAE macro por cuenta"
+        }
+      },
+      "predicciones": {
+        "ruta": "data\\processed\\berka\\historial_20261213T030522393208Z\\predicciones_6_6_comun.parquet",
+        "sha256": "dabb6a660ddf066b7f86c4907628a5e3e09df124cb9966032e8ec000108c110f"
+      }
+    }
+  ]
+}

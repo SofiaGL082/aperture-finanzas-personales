@@ -1,0 +1,402 @@
+[
+  {
+    "sha256_texto": "0bc851d8e8861b20da271d23994b9bc2604785313d3369acd3a2f8121b97be61",
+    "categoria": "transporte",
+    "division": "prueba"
+  },
+  {
+    "sha256_texto": "efe49d2c71def287a957f4abee1baa54b679b4b9d85a7ae7e944ed942e5638ee",
+    "categoria": "ropa",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "c6759ee18fd14a7064dd3b4795a35ce770fd31d5c766cbefa28d6ffabebc43fb",
+    "categoria": "ropa",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "0f6bcaa579aeeb73ce377f160dcc25213040a21d5810e7252ba8b57bbfa20f16",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "3bab33d9be253b2c0ccd826fe8c43b77300bd11b036f2294b3be8a712b309e76",
+    "categoria": "transporte",
+    "division": "validacion"
+  },
+  {
+    "sha256_texto": "188f9ae01fa84a29e88332376c32632569dbcbee2744ebc75c1dcce31066da42",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "4bb8d9d25c7a90caaf6cd3deec920709397ba262e22df08b8fea5688798ac552",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "cd9d249c898dd0ded4a58c3063885e42e56a930e1a7c83a877380468ca16467c",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "72cebb87002cf3b3ed8bf6d5c1e5f49ae7e32b58a0c9107267bab205f1f6be14",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "d3791886f144582f5f3bf101f4d3fb14d9b06f5a2589c081ce08a431ed7bb3bc",
+    "categoria": "transporte",
+    "division": "validacion"
+  },
+  {
+    "sha256_texto": "622e0c3679a8069adf4603269408a2cf6af77c96600208a60b618d159f1eec94",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "38f6be0b0273d59aa3525d55a568f9d1dae67553689ff0a3eb59d123f2bd5a2e",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "9f031c90877437ef8927d19f7309a989d2384f3c84b0f3961049145d68fbb12b",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "527cc40eb886140e4a04c4b016856bc4b2d9bf0da966e7aeaf610b57f3cf7173",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "fd842757e24825e3d28d396a047e5f570330f36d36d6d8cc874ec305cb36a95e",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "5924eb4ca73380066aa0e596e9b4fe7fdcde50166d8dc266e61ac47522125541",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "1df1db3af1ba8e2230889b6c7e2986f38a7aa4837052489ac78eca03310ac89d",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "9bd78aee7dda0a9952a343dd64afb89b8b4c2030652875fc585ee6e9903ca0ed",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "b9c75c685587cee94ec33bbb43cdf081f58d4b877f1d5a63ddc42de19784ba62",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "efbaa27409cebdce9da4d657c3f1f4e0a7ae50e58f9a3c8be30662fd7b6a6930",
+    "categoria": "transporte",
+    "division": "validacion"
+  },
+  {
+    "sha256_texto": "aacb7e2b03e48294605723310e1517e9dba23a5a1e554936c1dfdc5e969bdff4",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "6548d955790a22925c1e23508ec4e2bffb8e45d80261b4b2c1f9d8c9b0d152b6",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "12796d3d5f4e132385f8af8e281efa211cdb2a05b8450039f037a6573e0bcb3f",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "efda1c925291a74c51bb958e56bf3589677a4a3880ddf40b8323b0235b3ced09",
+    "categoria": "ropa",
+    "division": "prueba"
+  },
+  {
+    "sha256_texto": "45e84635bc4803c5cc5d456c798a13d37a7fd184f76b012b01c01676d5ce46c0",
+    "categoria": "ropa",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "4aa8a11f315461d59b83fa01f3b86f9958d8aaa43ad8182cc973f8712aa1a352",
+    "categoria": "ropa",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "5f4f045d317c6bb4cce5e8c489dc0e6d8a31522ec0eaff5310d58c74033e7966",
+    "categoria": "ropa",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "48bf9b4f142ab45cac6f33cf99415bca6ca8e07608a031237aa76560fec2204b",
+    "categoria": "ropa",
+    "division": "validacion"
+  },
+  {
+    "sha256_texto": "7098d5a9cfb8e4522abc0d9011d67902b8f1f657e355b1e28833c318c1401929",
+    "categoria": "ropa",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "55591700b38bdac9794b112736ef5bfc41236f373ca2fc4ede7b5dacb8cf74a1",
+    "categoria": "transporte",
+    "division": "validacion"
+  },
+  {
+    "sha256_texto": "9fbf9eaf16eb5cce90f712bdf1c2b0fdfbf05155fc75ad506f837a2f6c883f82",
+    "categoria": "vivienda",
+    "division": "prueba"
+  },
+  {
+    "sha256_texto": "0819e792e5e970ed9431c7477acc7d45846fe5b447a4167f20579ee8cd822d63",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "e55a5ffea23d131a98813d14ca824e4fa93786d77a7baff818c1250b6ba9f420",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "270d8e4e2f0cadb599a29b4b3c823620180c63580c1325352e589ef5da67f42b",
+    "categoria": "vivienda",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "c1f8769e103119f382d053373fa776010c51671118735bbc3eb20a437f8a318b",
+    "categoria": "vivienda",
+    "division": "validacion"
+  },
+  {
+    "sha256_texto": "ce635c4eabff5e4f56dba8fb1e39ca235530aa2b6b18533eef1af3862016c577",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "86c3fed1c31f84112c0d5dff73408594304bd2f3a4860562370559abda4f8371",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "12f73195e01a7b3229e9270857c12bba31cf2cbd27d17d5226432622d863a17a",
+    "categoria": "vivienda",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "926ebd27396c5d40bf9f24ae37fc52bfaeea75ced474ed16463fb9735756490a",
+    "categoria": "vivienda",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "b21492b15d85500ef49e5ad990ec8a530c27772b9a3d129770fd6c733257c19b",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "e9a4b418c65b1d84f6e6cc552d8542934ae686217be11d74c93f5edf75834bef",
+    "categoria": "vivienda",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "4aec91d9181c70af8964563de82a3f89ec92bcb9670475028e4733287945db8b",
+    "categoria": "restaurantes",
+    "division": "prueba"
+  },
+  {
+    "sha256_texto": "f753114f4ed3d6c83a374c0f3c70db6f5629e7d15b52815f7c444dd931a8f2e9",
+    "categoria": "restaurantes",
+    "division": "prueba"
+  },
+  {
+    "sha256_texto": "5d144b27bed15aff4f0ef0e19d1a97a58a32c1191d443f8e3cc89729678663a4",
+    "categoria": "ropa",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "2517d490e51af1beb5f112883d2e30ebf1ad363be5f70597b27077971003cba8",
+    "categoria": "restaurantes",
+    "division": "prueba"
+  },
+  {
+    "sha256_texto": "d65e54272c00923c5a2624a78a65e9acdee3fd903d9d20948112e1c3798f8da0",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "c19f57e7ee373293b1acef5a827ed56980abc770154eee7bad56d6470160ee44",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "f9d1af1b8ead962497a14f6a99ce6d3438fafac917a3b72f588ccb8ab260f903",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "a62a941752f66b293dc19d1149ab3bcde993e98544d123822bf7228791e6fed8",
+    "categoria": "transporte",
+    "division": "prueba"
+  },
+  {
+    "sha256_texto": "1a4c45e3ab63493dc3f36f63e5e0f33cd58ec75c2e2056060112262a6553ccce",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "226a193ae269296d44f3efd3d66fead575a9ed15e14320b088c7c3d3cb2b9d8d",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "ff809a101f955301033b08b97a5745c7edaad6c923fe78f8abd7b865ec54e974",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "c1501860d7a3d042fb5d762fc6f4166267dec4ecdde25c091f98ab38478f1338",
+    "categoria": "restaurantes",
+    "division": "validacion"
+  },
+  {
+    "sha256_texto": "0570680b1bc259ccf1063f95bb63b8efbee1be53cddbc6cb1d1e0f1746c4545b",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "dd8a46d2bd476aee1880a3cd1e5315966ce67f5b21e1dccfafac87c039e2de23",
+    "categoria": "restaurantes",
+    "division": "prueba"
+  },
+  {
+    "sha256_texto": "d2aa1e99506257487ff1ce09e722590ada0b496dc67b222aaff0b9164db6e8ea",
+    "categoria": "restaurantes",
+    "division": "validacion"
+  },
+  {
+    "sha256_texto": "b55ac8822fb0ce9463606628018afa48c7aa43ce656d08aa6c3ec216ab58c943",
+    "categoria": "transporte",
+    "division": "prueba"
+  },
+  {
+    "sha256_texto": "3d6b4882ca5606876df187ee278bc133bf8ead068bc1af79dc3a71f2658f0196",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "49d7813ba05c78b9803e1a48142f45e16c98b90e7cd66d71e6f55e2caafaebda",
+    "categoria": "restaurantes",
+    "division": "validacion"
+  },
+  {
+    "sha256_texto": "d460b3526c4f82f51fd6515377bca04809231a3c96230a414363542eeefdf513",
+    "categoria": "transporte",
+    "division": "validacion"
+  },
+  {
+    "sha256_texto": "dc03e6be62592fcbe1452a6c944de5a198c2cdd24ccb283281fc3df294ed98ab",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "6e85bbe3691264610c2c5b748bb4cf38ecb69cd980cdd5f2f13b2351eb621b3c",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "30055cfdec8342f8fea8510b0014996f6365db4cd344302530ed6491eb46d92b",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "387b86146ea7e6322a28dc87170a9fbb03ed77406bea5fecd8dbf683ee44fc3f",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "da6395acecf22b8ceb68bd75d43bf73d044d8fb8fc4d57515c019399b4f7a73d",
+    "categoria": "transporte",
+    "division": "prueba"
+  },
+  {
+    "sha256_texto": "7204ebdb7e7672674778996ab394011e9b90bc393655eef51fa3a44711fd96a7",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "32366023af44da6cf0cba28aa240c8293f37aac0a91fea7d3e0221c2a4ac7c65",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "a563d946fc72340084b0728a6d2835b945900454cc4704e3e160c7bc52b477bb",
+    "categoria": "transporte",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "77d8b61bb3df54c225d74a8c0da8b8468785b87a73233d33a1baec5eb64bb749",
+    "categoria": "transporte",
+    "division": "prueba"
+  },
+  {
+    "sha256_texto": "20b414be3d54898a53246bca521cf84189901e1713bed05c6ee8887c54dd9c09",
+    "categoria": "restaurantes",
+    "division": "prueba"
+  },
+  {
+    "sha256_texto": "6919ef3b7ee715652c1b08c8586bba352a649dd0466124e40dc785e028060e2e",
+    "categoria": "transporte",
+    "division": "prueba"
+  },
+  {
+    "sha256_texto": "789819f2ab327de8610d29adda0d0e2f8571e2a9077b6e78a6f851014352a845",
+    "categoria": "restaurantes",
+    "division": "prueba"
+  },
+  {
+    "sha256_texto": "df3172f1ad590dcb047e10ee70b5086ab7892e6ceb1bd526449c1acecf0dd9cf",
+    "categoria": "restaurantes",
+    "division": "validacion"
+  },
+  {
+    "sha256_texto": "599cb379964caae0874ee81f3a0a336eabd1aefb2e14c753027653a40052f360",
+    "categoria": "restaurantes",
+    "division": "validacion"
+  },
+  {
+    "sha256_texto": "78e45dda1fe476bf61cad53687305bc8ff2783281a2eb6fc303f516ddc0edcf8",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "c3efe5a0d94d9d4bb1a561bbea3e78836014fb8b6c6525e6fae5dfdf02eb28e1",
+    "categoria": "restaurantes",
+    "division": "validacion"
+  },
+  {
+    "sha256_texto": "9984f313f35f8e6fae4ee0bda0453ef19224a83d4145325ea11fb73446d5b39d",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "0509311a359ed541deb6770241feef7b262fcd55f4c19cd50e8c2dfc8789d631",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "4cd9b0495b5ec67f21171c9e0698c38e7c9a06cfcfc5a39f156305c777b8a6ad",
+    "categoria": "restaurantes",
+    "division": "entrenamiento"
+  },
+  {
+    "sha256_texto": "4ee87a1e574aa7f8a9adda6d21b6cda92a432fbcc90903498eb01fdc569d5915",
+    "categoria": "transporte",
+    "division": "validacion"
+  }
+]

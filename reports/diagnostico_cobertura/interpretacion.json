@@ -1,0 +1,124 @@
+{
+  "diagnostico_sha256": "3c59a3ba654324136f50ab36eeaaa540079693d8f82c54499afd7f6acc780e50",
+  "codigo_resumen_sha256": "62a1de08ad19aabdfd619edb2acc448eaa53a669c249fddf0ae8995ae5ff7c98",
+  "interpretacion_de_cobertura": "70% significa que el rango contiene el flujo observado en aproximadamente 70 de 100 casos; no es una exactitud de clasificación ni el porcentaje de cifras puntuales correctas.",
+  "hallazgos": {
+    "comparaciones_pareadas_con_descenso": 36,
+    "comparaciones_pareadas_totales": 36,
+    "ic95_exploratorios_completamente_negativos": 9,
+    "ejemplo_pareado_mismas_cuentas_y_meses": {
+      "historia": 3,
+      "horizonte": 3,
+      "metodo": "hgb_absoluto",
+      "grupo": "validacion",
+      "cuentas": 591,
+      "pares": 4890,
+      "cobertura_1996": 0.7981340477533371,
+      "cobertura_1997": 0.7610674670319341,
+      "diferencia_1997_menos_1996": -0.03706658072140306,
+      "ic95_diferencia": [
+        -0.06111592874600489,
+        -0.013763580023097808
+      ]
+    },
+    "ejemplo_scores_seleccionados_vs_todos_meses_1996": {
+      "historia": 3,
+      "horizonte": 6,
+      "metodo": "hgb_absoluto",
+      "cobertura_scores_elegidos": 0.8025889967637541,
+      "cobertura_todos_meses_macro": 0.7795191863153028
+    },
+    "colas_historia3_horizonte6": [
+      {
+        "historia": 3,
+        "horizonte": 6,
+        "metodo": "hgb_absoluto",
+        "grupo": "calibracion",
+        "anio": 1996,
+        "ejemplos": 1913,
+        "cuentas": 309,
+        "cobertura_macro": 0.7795191863153028,
+        "falla_inferior_macro": 0.12526583448913545,
+        "falla_superior_macro": 0.09521497919556172,
+        "ancho_ingreso_macro": 10.452735840163667,
+        "magnitud_ingreso_macro": 3.6656737703876834,
+        "ingreso_mediano": 10925.1
+      },
+      {
+        "historia": 3,
+        "horizonte": 6,
+        "metodo": "hgb_absoluto",
+        "grupo": "calibracion",
+        "anio": 1997,
+        "ejemplos": 3000,
+        "cuentas": 464,
+        "cobertura_macro": 0.7265188834154351,
+        "falla_inferior_macro": 0.11066810344827585,
+        "falla_superior_macro": 0.162813013136289,
+        "ancho_ingreso_macro": 9.100294819839315,
+        "magnitud_ingreso_macro": 4.307232539943822,
+        "ingreso_mediano": 11610.35
+      },
+      {
+        "historia": 3,
+        "horizonte": 6,
+        "metodo": "hgb_absoluto",
+        "grupo": "validacion",
+        "anio": 1996,
+        "ejemplos": 3205,
+        "cuentas": 521,
+        "cobertura_macro": 0.754309478109862,
+        "falla_inferior_macro": 0.1165067178502879,
+        "falla_superior_macro": 0.1291838040398501,
+        "ancho_ingreso_macro": 11.067677774344146,
+        "magnitud_ingreso_macro": 4.1486793293381785,
+        "ingreso_mediano": 11777.7
+      },
+      {
+        "historia": 3,
+        "horizonte": 6,
+        "metodo": "hgb_absoluto",
+        "grupo": "validacion",
+        "anio": 1997,
+        "ejemplos": 5028,
+        "cuentas": 765,
+        "cobertura_macro": 0.716931216931217,
+        "falla_inferior_macro": 0.13596016184251478,
+        "falla_superior_macro": 0.14710862122626828,
+        "ancho_ingreso_macro": 15.0518875334696,
+        "magnitud_ingreso_macro": 12.821634947579561,
+        "ingreso_mediano": 12082.0
+      }
+    ],
+    "rango_cobertura_mensual_1997_historia3_horizonte6": {
+      "min": 0.6977660972404731,
+      "max": 0.7511380880121397
+    }
+  },
+  "conclusiones": [
+    "Las 36 de 36 diferencias pareadas observadas son negativas; 9 IC95 exploratorios excluyen cero. No son pruebas independientes ni ajustadas por multiplicidad.",
+    "El cambio de cohorte no explica por sí solo la caída: persiste dentro de las mismas cuentas y meses.",
+    "La calibración por una observación por cuenta no implica 80% en todos los meses observados, ni garantiza cobertura futura.",
+    "En el ejemplo de seis meses aumentan los fallos superiores; hay heterogeneidad de colas y de calendario.",
+    "Normalizar por ingresos no elimina por completo el descenso temporal. No se identificó una causa única ni se demostró causalidad."
+  ],
+  "siguiente_experimento": {
+    "estado": "solo propuesto, no ejecutado",
+    "documento": "docs/propuesta_calibracion_adaptativa.md",
+    "sha256": "fdef6be97a4314abb4890416c4fbf32546b47ddecec20327533367f83f46ed1a",
+    "comparar": [
+      "CQR fijo actual",
+      "corrección temporal con último error completado de cada cuenta",
+      "corrección temporal separada por cola"
+    ],
+    "regla_critica": "Actualizar solo con etiquetas ya completadas de cuentas de calibración; nunca con errores de validación.",
+    "seleccion": "Solo subgrupos de las 2160 cuentas de ajuste; congelar política antes de evaluar nuevamente 1997."
+  },
+  "limites": [
+    "Descriptivo: no establece causas ni intercambiabilidad.",
+    "Pareado retrospectivo sobre cuenta/mes común; no usarlo para decidir elegibilidad predictiva.",
+    "La comparación original confunde cohorte y periodo; el diagnóstico reduce ese problema, no elimina todas las diferencias.",
+    "No se recalibró ni seleccionó un método con estas celdas; validación 1997 ya ha sido explorada.",
+    "Prueba y 1998 permanecen excluidos."
+  ]
+}

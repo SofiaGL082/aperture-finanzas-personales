@@ -1,0 +1,833 @@
+{
+  "manifest_sha256": "140ca76bef6d27ccc0cf505575bc2f0567724127e5f0cd51805bb6b7bb72db0b",
+  "experimentos": [
+    {
+      "manifest_externo_sha256": "140ca76bef6d27ccc0cf505575bc2f0567724127e5f0cd51805bb6b7bb72db0b",
+      "modelo_fuente_sha256": "fa9c0ea49cb1def94159adead520f53f1a4bfe495a0522691e0d351c5d3ce8dd",
+      "division_berka_sha256": "13d21fd5e5828b4d0a4b44c1bc5e00ea38435e090093d91de0989eed9f0239b9",
+      "reproduccion_berka_verificada": true,
+      "resumen": [
+        {
+          "historia": 3,
+          "horizonte": 1,
+          "adaptador": "principal",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 15,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 80,
+          "sin_objetivo_completo": 0,
+          "sin_escala_evaluable": 0,
+          "utilizables": 80,
+          "primer_objetivo": "2015-11",
+          "ultimo_objetivo": "2022-06",
+          "edad_berka_mediana": 17.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 3,
+          "horizonte": 1,
+          "adaptador": "edad_mediana_berka",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 15,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 80,
+          "sin_objetivo_completo": 0,
+          "sin_escala_evaluable": 0,
+          "utilizables": 80,
+          "primer_objetivo": "2015-11",
+          "ultimo_objetivo": "2022-06",
+          "edad_berka_mediana": 17.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 3,
+          "horizonte": 1,
+          "adaptador": "cargos_ampliados",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 15,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 80,
+          "sin_objetivo_completo": 0,
+          "sin_escala_evaluable": 0,
+          "utilizables": 80,
+          "primer_objetivo": "2015-11",
+          "ultimo_objetivo": "2022-06",
+          "edad_berka_mediana": 17.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 3,
+          "horizonte": 3,
+          "adaptador": "principal",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 80,
+          "sin_objetivo_completo": 2,
+          "sin_escala_evaluable": 0,
+          "utilizables": 78,
+          "primer_objetivo": "2015-11",
+          "ultimo_objetivo": "2022-04",
+          "edad_berka_mediana": 16.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 3,
+          "horizonte": 3,
+          "adaptador": "edad_mediana_berka",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 80,
+          "sin_objetivo_completo": 2,
+          "sin_escala_evaluable": 0,
+          "utilizables": 78,
+          "primer_objetivo": "2015-11",
+          "ultimo_objetivo": "2022-04",
+          "edad_berka_mediana": 16.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 3,
+          "horizonte": 3,
+          "adaptador": "cargos_ampliados",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 80,
+          "sin_objetivo_completo": 2,
+          "sin_escala_evaluable": 0,
+          "utilizables": 78,
+          "primer_objetivo": "2015-11",
+          "ultimo_objetivo": "2022-04",
+          "edad_berka_mediana": 16.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 3,
+          "horizonte": 6,
+          "adaptador": "principal",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 80,
+          "sin_objetivo_completo": 5,
+          "sin_escala_evaluable": 0,
+          "utilizables": 75,
+          "primer_objetivo": "2015-11",
+          "ultimo_objetivo": "2022-01",
+          "edad_berka_mediana": 15.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 3,
+          "horizonte": 6,
+          "adaptador": "edad_mediana_berka",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 80,
+          "sin_objetivo_completo": 5,
+          "sin_escala_evaluable": 0,
+          "utilizables": 75,
+          "primer_objetivo": "2015-11",
+          "ultimo_objetivo": "2022-01",
+          "edad_berka_mediana": 15.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 3,
+          "horizonte": 6,
+          "adaptador": "cargos_ampliados",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 80,
+          "sin_objetivo_completo": 5,
+          "sin_escala_evaluable": 0,
+          "utilizables": 75,
+          "primer_objetivo": "2015-11",
+          "ultimo_objetivo": "2022-01",
+          "edad_berka_mediana": 15.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        }
+      ],
+      "predicciones": {
+        "ruta": "data\\processed\\moneydata\\externo_20261213T051511634468Z\\predicciones_historia_3.parquet",
+        "sha256": "02209300aa58938a02debc0f6f1f37e51f8f3bc722aa07099283b6dfc35032a9"
+      }
+    },
+    {
+      "manifest_externo_sha256": "140ca76bef6d27ccc0cf505575bc2f0567724127e5f0cd51805bb6b7bb72db0b",
+      "modelo_fuente_sha256": "cceedacafd1c34d3a92301e632e6bb956dc3d4364dae44b74e7e044d6792be75",
+      "division_berka_sha256": "13d21fd5e5828b4d0a4b44c1bc5e00ea38435e090093d91de0989eed9f0239b9",
+      "reproduccion_berka_verificada": true,
+      "resumen": [
+        {
+          "historia": 6,
+          "horizonte": 1,
+          "adaptador": "principal",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 77,
+          "sin_objetivo_completo": 0,
+          "sin_escala_evaluable": 0,
+          "utilizables": 77,
+          "primer_objetivo": "2016-02",
+          "ultimo_objetivo": "2022-06",
+          "edad_berka_mediana": 19.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 6,
+          "horizonte": 1,
+          "adaptador": "edad_mediana_berka",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 77,
+          "sin_objetivo_completo": 0,
+          "sin_escala_evaluable": 0,
+          "utilizables": 77,
+          "primer_objetivo": "2016-02",
+          "ultimo_objetivo": "2022-06",
+          "edad_berka_mediana": 19.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 6,
+          "horizonte": 1,
+          "adaptador": "cargos_ampliados",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 77,
+          "sin_objetivo_completo": 0,
+          "sin_escala_evaluable": 0,
+          "utilizables": 77,
+          "primer_objetivo": "2016-02",
+          "ultimo_objetivo": "2022-06",
+          "edad_berka_mediana": 19.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 6,
+          "horizonte": 3,
+          "adaptador": "principal",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 77,
+          "sin_objetivo_completo": 2,
+          "sin_escala_evaluable": 0,
+          "utilizables": 75,
+          "primer_objetivo": "2016-02",
+          "ultimo_objetivo": "2022-04",
+          "edad_berka_mediana": 18.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 6,
+          "horizonte": 3,
+          "adaptador": "edad_mediana_berka",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 77,
+          "sin_objetivo_completo": 2,
+          "sin_escala_evaluable": 0,
+          "utilizables": 75,
+          "primer_objetivo": "2016-02",
+          "ultimo_objetivo": "2022-04",
+          "edad_berka_mediana": 18.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 6,
+          "horizonte": 3,
+          "adaptador": "cargos_ampliados",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 77,
+          "sin_objetivo_completo": 2,
+          "sin_escala_evaluable": 0,
+          "utilizables": 75,
+          "primer_objetivo": "2016-02",
+          "ultimo_objetivo": "2022-04",
+          "edad_berka_mediana": 18.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 6,
+          "horizonte": 6,
+          "adaptador": "principal",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 77,
+          "sin_objetivo_completo": 5,
+          "sin_escala_evaluable": 0,
+          "utilizables": 72,
+          "primer_objetivo": "2016-02",
+          "ultimo_objetivo": "2022-01",
+          "edad_berka_mediana": 18.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 6,
+          "horizonte": 6,
+          "adaptador": "edad_mediana_berka",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 77,
+          "sin_objetivo_completo": 5,
+          "sin_escala_evaluable": 0,
+          "utilizables": 72,
+          "primer_objetivo": "2016-02",
+          "ultimo_objetivo": "2022-01",
+          "edad_berka_mediana": 18.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 6,
+          "horizonte": 6,
+          "adaptador": "cargos_ampliados",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 77,
+          "sin_objetivo_completo": 5,
+          "sin_escala_evaluable": 0,
+          "utilizables": 72,
+          "primer_objetivo": "2016-02",
+          "ultimo_objetivo": "2022-01",
+          "edad_berka_mediana": 18.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        }
+      ],
+      "predicciones": {
+        "ruta": "data\\processed\\moneydata\\externo_20261213T051511634468Z\\predicciones_historia_6.parquet",
+        "sha256": "34614f5fcc6882bc903dd3a3dd7206f05c06af63f1589b95173eb47d840a05d1"
+      }
+    },
+    {
+      "manifest_externo_sha256": "140ca76bef6d27ccc0cf505575bc2f0567724127e5f0cd51805bb6b7bb72db0b",
+      "modelo_fuente_sha256": "7205b6623429584aca871940aba83b51c4df4dd5e5f114535bb25e5f6d3a297f",
+      "division_berka_sha256": "13d21fd5e5828b4d0a4b44c1bc5e00ea38435e090093d91de0989eed9f0239b9",
+      "reproduccion_berka_verificada": true,
+      "resumen": [
+        {
+          "historia": 12,
+          "horizonte": 1,
+          "adaptador": "principal",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 15,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 71,
+          "sin_objetivo_completo": 0,
+          "sin_escala_evaluable": 0,
+          "utilizables": 71,
+          "primer_objetivo": "2016-08",
+          "ultimo_objetivo": "2022-06",
+          "edad_berka_mediana": 23.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 12,
+          "horizonte": 1,
+          "adaptador": "edad_mediana_berka",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 15,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 71,
+          "sin_objetivo_completo": 0,
+          "sin_escala_evaluable": 0,
+          "utilizables": 71,
+          "primer_objetivo": "2016-08",
+          "ultimo_objetivo": "2022-06",
+          "edad_berka_mediana": 23.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 12,
+          "horizonte": 1,
+          "adaptador": "cargos_ampliados",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 15,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 71,
+          "sin_objetivo_completo": 0,
+          "sin_escala_evaluable": 0,
+          "utilizables": 71,
+          "primer_objetivo": "2016-08",
+          "ultimo_objetivo": "2022-06",
+          "edad_berka_mediana": 23.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 12,
+          "horizonte": 3,
+          "adaptador": "principal",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 71,
+          "sin_objetivo_completo": 2,
+          "sin_escala_evaluable": 0,
+          "utilizables": 69,
+          "primer_objetivo": "2016-08",
+          "ultimo_objetivo": "2022-04",
+          "edad_berka_mediana": 23.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 12,
+          "horizonte": 3,
+          "adaptador": "edad_mediana_berka",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 71,
+          "sin_objetivo_completo": 2,
+          "sin_escala_evaluable": 0,
+          "utilizables": 69,
+          "primer_objetivo": "2016-08",
+          "ultimo_objetivo": "2022-04",
+          "edad_berka_mediana": 23.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 12,
+          "horizonte": 3,
+          "adaptador": "cargos_ampliados",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 71,
+          "sin_objetivo_completo": 2,
+          "sin_escala_evaluable": 0,
+          "utilizables": 69,
+          "primer_objetivo": "2016-08",
+          "ultimo_objetivo": "2022-04",
+          "edad_berka_mediana": 23.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 12,
+          "horizonte": 6,
+          "adaptador": "principal",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 71,
+          "sin_objetivo_completo": 5,
+          "sin_escala_evaluable": 0,
+          "utilizables": 66,
+          "primer_objetivo": "2016-08",
+          "ultimo_objetivo": "2022-01",
+          "edad_berka_mediana": 22.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 12,
+          "horizonte": 6,
+          "adaptador": "edad_mediana_berka",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 71,
+          "sin_objetivo_completo": 5,
+          "sin_escala_evaluable": 0,
+          "utilizables": 66,
+          "primer_objetivo": "2016-08",
+          "ultimo_objetivo": "2022-01",
+          "edad_berka_mediana": 22.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        },
+        {
+          "historia": 12,
+          "horizonte": 6,
+          "adaptador": "cargos_ampliados",
+          "parametros_congelados": {
+            "learning_rate": 0.03,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0
+          },
+          "ejemplos_con_historia": 71,
+          "sin_objetivo_completo": 5,
+          "sin_escala_evaluable": 0,
+          "utilizables": 66,
+          "primer_objetivo": "2016-08",
+          "ultimo_objetivo": "2022-01",
+          "edad_berka_mediana": 22.0,
+          "origenes_proxy_fuera_rango_edad_berka": 36
+        }
+      ],
+      "predicciones": {
+        "ruta": "data\\processed\\moneydata\\externo_20261213T051511634468Z\\predicciones_historia_12.parquet",
+        "sha256": "5a8c66ed62f0a61c85d6e27bd9874b9e1c13b13d4f9b6b54086fb780eb88cc7c"
+      }
+    }
+  ],
+  "lectura": [
+    {
+      "historia": 3,
+      "horizonte": 1,
+      "adaptador": "cargos_ampliados",
+      "ejemplos": 80,
+      "mae_modelo": 1513.9133340974035,
+      "mejor_base": "cero",
+      "mae_base": 1164.651125,
+      "mejora_pct": -29.98856924621125,
+      "mase_modelo": 1.6585100931466197
+    },
+    {
+      "historia": 3,
+      "horizonte": 1,
+      "adaptador": "edad_mediana_berka",
+      "ejemplos": 80,
+      "mae_modelo": 1494.7219059356378,
+      "mejor_base": "cero",
+      "mae_base": 1164.651125,
+      "mejora_pct": -28.34074289291033,
+      "mase_modelo": 1.670308395758985
+    },
+    {
+      "historia": 3,
+      "horizonte": 1,
+      "adaptador": "principal",
+      "ejemplos": 80,
+      "mae_modelo": 1487.3595062223144,
+      "mejor_base": "cero",
+      "mae_base": 1164.651125,
+      "mejora_pct": -27.708587944936248,
+      "mase_modelo": 1.6430637535556851
+    },
+    {
+      "historia": 3,
+      "horizonte": 3,
+      "adaptador": "cargos_ampliados",
+      "ejemplos": 78,
+      "mae_modelo": 2577.8256366085693,
+      "mejor_base": "cero",
+      "mae_base": 2051.9091025641023,
+      "mejora_pct": -25.630596081828006,
+      "mase_modelo": 2.515721242007172
+    },
+    {
+      "historia": 3,
+      "horizonte": 3,
+      "adaptador": "edad_mediana_berka",
+      "ejemplos": 78,
+      "mae_modelo": 2640.933606629312,
+      "mejor_base": "cero",
+      "mae_base": 2051.9091025641023,
+      "mejora_pct": -28.706169456003394,
+      "mase_modelo": 2.582794608363103
+    },
+    {
+      "historia": 3,
+      "horizonte": 3,
+      "adaptador": "principal",
+      "ejemplos": 78,
+      "mae_modelo": 2633.092095811411,
+      "mejor_base": "cero",
+      "mae_base": 2051.9091025641023,
+      "mejora_pct": -28.324012624197238,
+      "mase_modelo": 2.583100060101908
+    },
+    {
+      "historia": 3,
+      "horizonte": 6,
+      "adaptador": "cargos_ampliados",
+      "ejemplos": 75,
+      "mae_modelo": 3385.747989140378,
+      "mejor_base": "cero",
+      "mae_base": 3041.9892,
+      "mejora_pct": -11.300460538794098,
+      "mase_modelo": 2.792356868259942
+    },
+    {
+      "historia": 3,
+      "horizonte": 6,
+      "adaptador": "edad_mediana_berka",
+      "ejemplos": 75,
+      "mae_modelo": 3492.7788395283487,
+      "mejor_base": "cero",
+      "mae_base": 3041.9892,
+      "mejora_pct": -14.818909926713374,
+      "mase_modelo": 2.899779741587577
+    },
+    {
+      "historia": 3,
+      "horizonte": 6,
+      "adaptador": "principal",
+      "ejemplos": 75,
+      "mae_modelo": 3418.266312802981,
+      "mejor_base": "cero",
+      "mae_base": 3041.9892,
+      "mejora_pct": -12.36944275814591,
+      "mase_modelo": 2.7785536645981006
+    },
+    {
+      "historia": 6,
+      "horizonte": 1,
+      "adaptador": "cargos_ampliados",
+      "ejemplos": 77,
+      "mae_modelo": 1663.8625789720986,
+      "mejor_base": "cero",
+      "mae_base": 1186.52,
+      "mejora_pct": -40.230470533332664,
+      "mase_modelo": 1.158214089992457
+    },
+    {
+      "historia": 6,
+      "horizonte": 1,
+      "adaptador": "edad_mediana_berka",
+      "ejemplos": 77,
+      "mae_modelo": 1683.7426269286004,
+      "mejor_base": "cero",
+      "mae_base": 1186.52,
+      "mejora_pct": -41.9059625567711,
+      "mase_modelo": 1.1793983812815685
+    },
+    {
+      "historia": 6,
+      "horizonte": 1,
+      "adaptador": "principal",
+      "ejemplos": 77,
+      "mae_modelo": 1663.9427143268488,
+      "mejor_base": "cero",
+      "mae_base": 1186.52,
+      "mejora_pct": -40.237224347406595,
+      "mase_modelo": 1.15997078229733
+    },
+    {
+      "historia": 6,
+      "horizonte": 3,
+      "adaptador": "cargos_ampliados",
+      "ejemplos": 75,
+      "mae_modelo": 2918.2871013700037,
+      "mejor_base": "cero",
+      "mae_base": 2049.186,
+      "mejora_pct": -42.41201635039491,
+      "mase_modelo": 1.819829973319591
+    },
+    {
+      "historia": 6,
+      "horizonte": 3,
+      "adaptador": "edad_mediana_berka",
+      "ejemplos": 75,
+      "mae_modelo": 2951.245459347474,
+      "mejor_base": "cero",
+      "mae_base": 2049.186,
+      "mejora_pct": -44.02037976774553,
+      "mase_modelo": 1.8161399962886329
+    },
+    {
+      "historia": 6,
+      "horizonte": 3,
+      "adaptador": "principal",
+      "ejemplos": 75,
+      "mae_modelo": 2940.147325751176,
+      "mejor_base": "cero",
+      "mae_base": 2049.186,
+      "mejora_pct": -43.47879234736016,
+      "mase_modelo": 1.8222695248349416
+    },
+    {
+      "historia": 6,
+      "horizonte": 6,
+      "adaptador": "cargos_ampliados",
+      "ejemplos": 72,
+      "mae_modelo": 3691.4841918755696,
+      "mejor_base": "cero",
+      "mae_base": 3001.180138888889,
+      "mejora_pct": -23.001086940494297,
+      "mase_modelo": 2.1335995669050445
+    },
+    {
+      "historia": 6,
+      "horizonte": 6,
+      "adaptador": "edad_mediana_berka",
+      "ejemplos": 72,
+      "mae_modelo": 3704.557569444056,
+      "mejor_base": "cero",
+      "mae_base": 3001.180138888889,
+      "mejora_pct": -23.436694833505545,
+      "mase_modelo": 2.171072236976476
+    },
+    {
+      "historia": 6,
+      "horizonte": 6,
+      "adaptador": "principal",
+      "ejemplos": 72,
+      "mae_modelo": 3735.833307769702,
+      "mejor_base": "cero",
+      "mae_base": 3001.180138888889,
+      "mejora_pct": -24.478809497679798,
+      "mase_modelo": 2.201641872046259
+    },
+    {
+      "historia": 12,
+      "horizonte": 1,
+      "adaptador": "cargos_ampliados",
+      "ejemplos": 71,
+      "mae_modelo": 1585.5561725443308,
+      "mejor_base": "cero",
+      "mae_base": 1220.0708450704226,
+      "mejora_pct": -29.956074186234027,
+      "mase_modelo": 0.8207304361301411
+    },
+    {
+      "historia": 12,
+      "horizonte": 1,
+      "adaptador": "edad_mediana_berka",
+      "ejemplos": 71,
+      "mae_modelo": 1574.6852648902316,
+      "mejor_base": "cero",
+      "mae_base": 1220.0708450704226,
+      "mejora_pct": -29.06506792229271,
+      "mase_modelo": 0.819659919731058
+    },
+    {
+      "historia": 12,
+      "horizonte": 1,
+      "adaptador": "principal",
+      "ejemplos": 71,
+      "mae_modelo": 1581.36201707616,
+      "mejor_base": "cero",
+      "mae_base": 1220.0708450704226,
+      "mejora_pct": -29.612310913378458,
+      "mase_modelo": 0.8228348625218441
+    },
+    {
+      "historia": 12,
+      "horizonte": 3,
+      "adaptador": "cargos_ampliados",
+      "ejemplos": 69,
+      "mae_modelo": 3175.167089676831,
+      "mejor_base": "cero",
+      "mae_base": 2118.247536231884,
+      "mejora_pct": -49.89594159165569,
+      "mase_modelo": 1.5757809231098423
+    },
+    {
+      "historia": 12,
+      "horizonte": 3,
+      "adaptador": "edad_mediana_berka",
+      "ejemplos": 69,
+      "mae_modelo": 3084.647972757439,
+      "mejor_base": "cero",
+      "mae_base": 2118.247536231884,
+      "mejora_pct": -45.62263946944882,
+      "mase_modelo": 1.5216619342883493
+    },
+    {
+      "historia": 12,
+      "horizonte": 3,
+      "adaptador": "principal",
+      "ejemplos": 69,
+      "mae_modelo": 3138.965375538582,
+      "mejor_base": "cero",
+      "mae_base": 2118.247536231884,
+      "mejora_pct": -48.1869008153049,
+      "mase_modelo": 1.577560107574909
+    },
+    {
+      "historia": 12,
+      "horizonte": 6,
+      "adaptador": "cargos_ampliados",
+      "ejemplos": 66,
+      "mae_modelo": 3985.042765561397,
+      "mejor_base": "cero",
+      "mae_base": 3047.061818181818,
+      "mejora_pct": -30.78312825104652,
+      "mase_modelo": 1.8817278558287815
+    },
+    {
+      "historia": 12,
+      "horizonte": 6,
+      "adaptador": "edad_mediana_berka",
+      "ejemplos": 66,
+      "mae_modelo": 3928.991859540469,
+      "mejor_base": "cero",
+      "mae_base": 3047.061818181818,
+      "mejora_pct": -28.943621560159173,
+      "mase_modelo": 1.8791096500422635
+    },
+    {
+      "historia": 12,
+      "horizonte": 6,
+      "adaptador": "principal",
+      "ejemplos": 66,
+      "mae_modelo": 3963.642789226258,
+      "mejor_base": "cero",
+      "mae_base": 3047.061818181818,
+      "mejora_pct": -30.08081311561195,
+      "mase_modelo": 1.8908975200196043
+    }
+  ],
+  "conclusiones": [
+    "El adaptador principal mejora la mejor referencia en 0 de 9 combinaciones.",
+    "Caso temporal de una cuenta, no evidencia poblacional ni prueba de transferencia a Colombia.",
+    "Edad de cuenta e identificación de cargos/intereses requieren proxies explícitos.",
+    "No se entrenó ni ajustó el modelo con MoneyData; no se evaluaron intervalos ni tiempos de metas.",
+    "Prueba y 1998 de Berka permanecen reservados."
+  ]
+}

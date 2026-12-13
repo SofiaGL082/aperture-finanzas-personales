@@ -1,0 +1,100 @@
+{
+  "resumen_sha256": "e191fc15d942e540e1213db561f66a06acacba199624ef4bc830ea845f2a4fbf",
+  "resultados_sha256": "fa2fda86048c5d5a6f4fdde3ba42e54de858beb8d053572e6f5655037b4ec500",
+  "codigo_sha256": "5b36f423d1fbd71ba015d613468f38b51c3f82be8c9fb3be1e99e110c1615a1d",
+  "hallazgos": [
+    {
+      "horizonte": 1,
+      "mae_hgb_absoluto": 5429.494134696259,
+      "mae_hgb_proporcion": 5527.153075727076,
+      "mae_mejor_base": 6533.176068035703,
+      "mejora_proporcion_frente_base_pct": 15.398681771806332,
+      "proporcion_menos_absoluto": {
+        "diferencia_mae": 97.65894103081726,
+        "ic95": [
+          -3.360510519425797,
+          199.91625363825565
+        ],
+        "proporcion_repeticiones_a_mejor": 0.028,
+        "cuentas": 437,
+        "metrica": "MAE macro por cuenta"
+      },
+      "interpretacion": "El intervalo exploratorio incluye cero: no resuelve la diferencia.",
+      "proporcion_menos_base_exploratorio": {
+        "diferencia_mae": -1006.0229923086266,
+        "ic95": [
+          -1153.390669374754,
+          -867.4034412407797
+        ],
+        "proporcion_repeticiones_a_mejor": 1.0,
+        "cuentas": 437,
+        "metrica": "MAE macro por cuenta"
+      }
+    },
+    {
+      "horizonte": 3,
+      "mae_hgb_absoluto": 7521.832087433081,
+      "mae_hgb_proporcion": 7759.483139952948,
+      "mae_mejor_base": 8894.433826196326,
+      "mejora_proporcion_frente_base_pct": 12.760235315941815,
+      "proporcion_menos_absoluto": {
+        "diferencia_mae": 237.6510525198668,
+        "ic95": [
+          14.927765479833111,
+          488.92999313416925
+        ],
+        "proporcion_repeticiones_a_mejor": 0.016,
+        "cuentas": 407,
+        "metrica": "MAE macro por cuenta"
+      },
+      "interpretacion": "Favorece montos absolutos en esta comparación exploratoria.",
+      "proporcion_menos_base_exploratorio": {
+        "diferencia_mae": -1134.9506862433796,
+        "ic95": [
+          -1434.3965742405007,
+          -854.739149611083
+        ],
+        "proporcion_repeticiones_a_mejor": 1.0,
+        "cuentas": 407,
+        "metrica": "MAE macro por cuenta"
+      }
+    },
+    {
+      "horizonte": 6,
+      "mae_hgb_absoluto": 9267.419823345292,
+      "mae_hgb_proporcion": 9298.63012737422,
+      "mae_mejor_base": 10368.649706413731,
+      "mejora_proporcion_frente_base_pct": 10.319758207065577,
+      "proporcion_menos_absoluto": {
+        "diferencia_mae": 31.210304028929354,
+        "ic95": [
+          -221.8058141754952,
+          271.9413834214063
+        ],
+        "proporcion_repeticiones_a_mejor": 0.377,
+        "cuentas": 369,
+        "metrica": "MAE macro por cuenta"
+      },
+      "interpretacion": "El intervalo exploratorio incluye cero: no resuelve la diferencia.",
+      "proporcion_menos_base_exploratorio": {
+        "diferencia_mae": -1070.0195790395105,
+        "ic95": [
+          -1428.6527788727324,
+          -722.4202025186188
+        ],
+        "proporcion_repeticiones_a_mejor": 1.0,
+        "cuentas": 369,
+        "metrica": "MAE macro por cuenta"
+      }
+    }
+  ],
+  "decision": "Conservar ambos como candidatos de investigación. No integrar todavía en la app.",
+  "siguiente_paso": "Definir y comparar historias de 3, 6 y 12 meses, con cohortes propias y comunes.",
+  "advertencias": [
+    "Validación reutilizada y múltiples comparaciones: evidencia exploratoria.",
+    "Las filas comunes difieren de la comparación anterior sin filtro de escala.",
+    "Menor error monetario no implica menor MASE ni mejor RMSE en todos los casos.",
+    "No se ha demostrado transferencia a Colombia ni precisión de tiempos de metas.",
+    "No se abrieron prueba ni 1998 para esta evaluación."
+  ]
+}

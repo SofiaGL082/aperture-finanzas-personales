@@ -14,7 +14,7 @@ import plotly.graph_objects as go
 from core import categorias, formato
 from core.metas import sumar_meses
 
-ACENTO = "#4F46E5"  # verde azulado: el dato principal
+ACENTO = "#C2410C"  # naranja oscuro: el dato principal
 CONTEXTO = "#94A3B8"  # gris: referencias y comparaciones
 POSITIVO = "#15803D"
 NEGATIVO = "#B91C1C"
@@ -28,10 +28,10 @@ def _base(fig: go.Figure, alto: int = 360) -> go.Figure:
         separators=",.",  # decimal ',', miles '.'
         plot_bgcolor="rgba(0,0,0,0)",
         paper_bgcolor="rgba(0,0,0,0)",
-        hoverlabel=dict(bgcolor="white",font_color="#14213D"),
+        hoverlabel=dict(bgcolor="white",font_color="#292524"),
         legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
         font=dict(size=13,color="#334155"),
-        colorway=["#4F46E5","#0F766E","#0284C7","#9333EA","#D97706","#64748B"],
+        colorway=["#C2410C","#0F766E","#0284C7","#9333EA","#D97706","#64748B"],
     )
     fig.update_xaxes(showgrid=False)
     fig.update_yaxes(gridcolor="rgba(128,128,128,.18)", zeroline=False)
@@ -129,7 +129,7 @@ def distribucion(por_categoria: pd.DataFrame, moneda: str) -> go.Figure:
         textinfo="percent",textposition="inside",
         customdata=[formato.dinero(v,moneda)+" "+moneda for v in montos],
         hovertemplate="%{label}<br>%{customdata}<br>%{percent}<extra></extra>",
-        marker=dict(colors=["#4F46E5","#0F766E","#0284C7","#9333EA","#D97706","#64748B"],line=dict(color="white",width=3))))
+        marker=dict(colors=["#C2410C","#0F766E","#0284C7","#9333EA","#D97706","#64748B"],line=dict(color="white",width=3))))
     fig.update_layout(legend=dict(orientation="h",y=-.15,x=0),
-        annotations=[dict(text="GASTOS",x=.5,y=.5,showarrow=False,font=dict(size=13,color="#526079"))])
+        annotations=[dict(text="GASTOS",x=.5,y=.5,showarrow=False,font=dict(size=13,color="#57534E"))])
     return _base(fig,360).update_layout(legend=dict(orientation="h",y=-.12))

@@ -1,0 +1,126 @@
+{
+  "fuente_conclusiones_sha256": "7a66a92092d637d080b84a9399ad5d43a3b0bcb5fc890900f32e8915b84e4033",
+  "codigo_auditoria_sha256": "d544dfed819da13f64d8878563d692252113deb64daca4a37190433c8f14ed5e",
+  "auditoria": {
+    "objetivos_y_escalas_verificados": 1989,
+    "filas_mae_verificadas": 198,
+    "modelos_berka_reproducidos": 9,
+    "ajuste_con_moneydata": false
+  },
+  "resultados_principales": [
+    {
+      "historia": 3,
+      "horizonte": 1,
+      "adaptador": "principal",
+      "ejemplos": 80,
+      "mae_modelo": 1487.3595062223144,
+      "mejor_base": "cero",
+      "mae_base": 1164.651125,
+      "mejora_pct": -27.708587944936248,
+      "mase_modelo": 1.6430637535556851
+    },
+    {
+      "historia": 3,
+      "horizonte": 3,
+      "adaptador": "principal",
+      "ejemplos": 78,
+      "mae_modelo": 2633.092095811411,
+      "mejor_base": "cero",
+      "mae_base": 2051.9091025641023,
+      "mejora_pct": -28.324012624197238,
+      "mase_modelo": 2.583100060101908
+    },
+    {
+      "historia": 3,
+      "horizonte": 6,
+      "adaptador": "principal",
+      "ejemplos": 75,
+      "mae_modelo": 3418.266312802981,
+      "mejor_base": "cero",
+      "mae_base": 3041.9892,
+      "mejora_pct": -12.36944275814591,
+      "mase_modelo": 2.7785536645981006
+    },
+    {
+      "historia": 6,
+      "horizonte": 1,
+      "adaptador": "principal",
+      "ejemplos": 77,
+      "mae_modelo": 1663.9427143268488,
+      "mejor_base": "cero",
+      "mae_base": 1186.52,
+      "mejora_pct": -40.237224347406595,
+      "mase_modelo": 1.15997078229733
+    },
+    {
+      "historia": 6,
+      "horizonte": 3,
+      "adaptador": "principal",
+      "ejemplos": 75,
+      "mae_modelo": 2940.147325751176,
+      "mejor_base": "cero",
+      "mae_base": 2049.186,
+      "mejora_pct": -43.47879234736016,
+      "mase_modelo": 1.8222695248349416
+    },
+    {
+      "historia": 6,
+      "horizonte": 6,
+      "adaptador": "principal",
+      "ejemplos": 72,
+      "mae_modelo": 3735.833307769702,
+      "mejor_base": "cero",
+      "mae_base": 3001.180138888889,
+      "mejora_pct": -24.478809497679798,
+      "mase_modelo": 2.201641872046259
+    },
+    {
+      "historia": 12,
+      "horizonte": 1,
+      "adaptador": "principal",
+      "ejemplos": 71,
+      "mae_modelo": 1581.36201707616,
+      "mejor_base": "cero",
+      "mae_base": 1220.0708450704226,
+      "mejora_pct": -29.612310913378458,
+      "mase_modelo": 0.8228348625218441
+    },
+    {
+      "historia": 12,
+      "horizonte": 3,
+      "adaptador": "principal",
+      "ejemplos": 69,
+      "mae_modelo": 3138.965375538582,
+      "mejor_base": "cero",
+      "mae_base": 2118.247536231884,
+      "mejora_pct": -48.1869008153049,
+      "mase_modelo": 1.577560107574909
+    },
+    {
+      "historia": 12,
+      "horizonte": 6,
+      "adaptador": "principal",
+      "ejemplos": 66,
+      "mae_modelo": 3963.642789226258,
+      "mejor_base": "cero",
+      "mae_base": 3047.061818181818,
+      "mejora_pct": -30.08081311561195,
+      "mase_modelo": 1.8908975200196043
+    }
+  ],
+  "sensibilidad": {
+    "combinaciones": 27,
+    "mejoras_frente_mejor_referencia": 0
+  },
+  "decision": "No habilitar el modelo Berka como predictor de gastos personales fuera de su contexto: no mejora las referencias en este caso externo.",
+  "explicacion_sencilla": "El modelo aprende patrones de Berka, pero en esta otra cuenta no supera una referencia sencilla. Normalizar la moneda no basta para transferir hábitos bancarios.",
+  "siguiente_paso": "Mantener el predictor como investigación; conectar primero registros, análisis y escenarios verificables a la app y al asistente. No prometer una predicción personal fiable.",
+  "limitaciones": [
+    "Una cuenta externa no demuestra que todo modelo falle ni valida aplicación a Colombia.",
+    "Sin apertura real: se evaluaron proxies y su sensibilidad; no se ocultaron esas discrepancias.",
+    "Cargos e intereses adaptados por reglas explícitas, no equivalencia bancaria garantizada.",
+    "Copia de autores MoneyVis, sin identidad byte a byte verificada con Mendeley.",
+    "Montos en unidades originales, sin conversión a COP ni moneda asumida.",
+    "Prueba y 1998 de Berka permanecen reservados; no se evaluaron intervalos externos."
+  ]
+}

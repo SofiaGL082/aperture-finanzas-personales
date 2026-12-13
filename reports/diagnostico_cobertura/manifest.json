@@ -1,0 +1,20 @@
+{
+  "fecha_utc": "2026-12-13T03:25:28.325709+00:00",
+  "division_sha256": "81d6c10f4da19de1d37dd1ce1c67e2c349b288142b55c0c2ecfb24859085c476",
+  "calibracion_fuente_sha256": "cfad7a006bcea90bfdc07d105019d70e2102d496140f6c60f8ee4cebd175b5f6",
+  "artefactos": {
+    "3": {
+      "ruta": "data\\processed\\berka\\diagnostico_20261213T032528325709Z\\historia_3.parquet",
+      "sha256": "5189d564d1ca46a89557b62f40624620b9747f5232e3dbfa4beabe7bf426f5ea"
+    },
+    "6": {
+      "ruta": "data\\processed\\berka\\diagnostico_20261213T032528325709Z\\historia_6.parquet",
+      "sha256": "46f88bd4f14932b2025d5e6e80db25da41ac9e2620a1ac49cb2cd2717d5bf477"
+    },
+    "12": {
+      "ruta": "data\\processed\\berka\\diagnostico_20261213T032528325709Z\\historia_12.parquet",
+      "sha256": "732a315fcef9391a0e91522f66ceab3f69fcbf025d05c73a4ea4157e6ab914ec"
+    }
+  },
+  "codigo_sha256": "2dfbd1e165d80c6ea85449440402d550fe45cfad77df6f280d0fdb4dda0cc04f"
+}

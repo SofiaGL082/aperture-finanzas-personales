@@ -15,8 +15,10 @@ from core.monedas import MONEDAS_INICIALES, a_menores
 usuario = estado.requerir_usuario()
 repo, hoy = estado.repo(), estado.hoy()
 COP = usuario.moneda == "COP"
+from interfaz.alertas import mostrar as mostrar_alertas
+mostrar_alertas(repo,usuario,hoy)
 
-ui.encabezado("Registrar", "Registra el movimiento en su moneda original. Revisa los datos antes de guardar.")
+ui.encabezado("Registrar", "Añade un ingreso o gasto. Elige su categoría y revisa los datos antes de guardarlo.")
 
 ESTADO_INICIAL = {"reg_monto": "", "reg_descripcion": "", "reg_fecha": hoy}
 for clave, valor in ESTADO_INICIAL.items():
@@ -27,6 +29,15 @@ def _sugerir_naturaleza() -> None:
     cat = st.session_state.get("reg_categoria")
     if cat:
         st.session_state["reg_naturaleza"] = categorias.por_id(cat).naturaleza_sugerida.value
+
+
+def _clasificar() -> None:
+    from core.clasificador_gastos import predecir
+    resultado=predecir(st.session_state.get('reg_descripcion',''))
+    st.session_state['_reg_clasificacion']=resultado
+    if resultado.get('categoria'):
+        st.session_state['reg_categoria']=resultado['categoria']
+        _sugerir_naturaleza()
 
 
 def _guardar() -> None:
@@ -55,7 +66,7 @@ def _guardar() -> None:
         s["_reg_error"] = str(exc)
         return
     s.pop("_reg_error", None)
-    s["_reg_ok"] = f"{tipo.etiqueta} guardado; equivalente documentado en {usuario.moneda}."
+    s["_reg_ok"] = f"{tipo.etiqueta} guardado. Puedes verlo en Historial. Moneda del resumen: {usuario.moneda}."
     # deja listos los campos para el siguiente registro; conserva tipo, fecha y cuenta
     s["reg_monto"], s["reg_descripcion"] = "", ""
 
@@ -92,7 +103,7 @@ with formulario, st.container(border=True):
             format_func=categorias.nombre,
             key="reg_categoria",
             on_change=_sugerir_naturaleza,
-            help=categorias.por_id(st.session_state["reg_categoria"]).descripcion,
+            help="Elige la categoría que mejor describe el movimiento.",
         )
         c4.radio(
             "¿Es fijo o variable?",
@@ -102,20 +113,28 @@ with formulario, st.container(border=True):
             key="reg_naturaleza",
             help="Fijo: se repite igual cada mes (arriendo, salario). Variable: cambia de un mes a otro.",
         )
-        if tipo is TipoMovimiento.GASTO and not categorias.por_id(st.session_state["reg_categoria"]).recortable:
+        if tipo == TipoMovimiento.GASTO and not categorias.por_id(st.session_state["reg_categoria"]).recortable:
             st.caption("Esta categoría es esencial: las recomendaciones de ahorro nunca proponen recortarla.")
-    elif tipo is TipoMovimiento.TRANSFERENCIA:
-        st.caption("Úsalo al mover dinero entre tus cuentas, por ejemplo al pagar la tarjeta de crédito. "
+    elif tipo == TipoMovimiento.TRANSFERENCIA:
+        st.caption("Úsalo cuando muevas dinero entre tus cuentas, por ejemplo al pagar la tarjeta de crédito. "
                    "No cuenta como gasto, para no sumar dos veces lo que ya compraste con la tarjeta.")
     else:
-        st.caption("Plata que le prestaste a alguien o que te devolvieron. No cuenta como ingreso ni como gasto.")
+        st.caption("Dinero prestado a otra persona o recibido como préstamo. No cuenta como ingreso ni como gasto.")
 
     datos_tasa = cambio.campos(moneda, usuario.moneda, st.session_state["reg_fecha"], "reg_fx")
 
     st.text_input("Descripción (opcional)", key="reg_descripcion", placeholder="Ej.: Almuerzo, Netflix, Arriendo")
+    if tipo == TipoMovimiento.GASTO:
+        st.button('Sugerir categoría',on_click=_clasificar)
+        resultado=st.session_state.pop('_reg_clasificacion',None)
+        if resultado:
+            if resultado.get('categoria'):
+                st.success('Categoría sugerida: '+categorias.nombre(resultado['categoria'])+'. Revisa antes de guardar.')
+            st.caption('La sugerencia es experimental y funciona principalmente con descripciones en inglés. Revisa la categoría antes de guardar.' if resultado.get('categoria') else 'No pude sugerir una categoría para esta descripción. Puedes elegirla en el campo Categoría.')
+
     st.text_input("Cuenta o medio de pago (opcional)", key="reg_cuenta", placeholder="Ej.: Nequi, Efectivo, Tarjeta")
 
-    st.button("Guardar", type="primary", icon=":material/check:", on_click=_guardar, use_container_width=True)
+    st.button(f"Guardar {tipo.etiqueta.lower()}", type="primary", icon=":material/check:", on_click=_guardar, use_container_width=True)
     if error := st.session_state.get("_reg_error"):
         st.error(error, icon=":material/error:")
     if ok := st.session_state.pop("_reg_ok", None):

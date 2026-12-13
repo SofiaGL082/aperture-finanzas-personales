@@ -1,0 +1,115 @@
+{
+  "modelo": "qwen2.5:7b",
+  "perfil": "QA en memoria",
+  "sin_escrituras": true,
+  "resultado": {
+    "tipo": "agente_consultas",
+    "resultados": [
+      {
+        "herramienta": "consultar_gastos",
+        "resultado": {
+          "tipo": "resumen",
+          "periodo": "2026-09 a 2026-11",
+          "moneda": "COP",
+          "ingresos": 0,
+          "gastos": 0,
+          "balance": 0,
+          "por_categoria": {},
+          "movimientos": 0,
+          "parcial": false,
+          "meses": [
+            {
+              "mes": "2026-09",
+              "ingresos": 0,
+              "gastos": 0,
+              "con_registros": false
+            },
+            {
+              "mes": "2026-10",
+              "ingresos": 0,
+              "gastos": 0,
+              "con_registros": false
+            },
+            {
+              "mes": "2026-11",
+              "ingresos": 0,
+              "gastos": 0,
+              "con_registros": false
+            }
+          ],
+          "comparacion": {
+            "periodo": "2026-06 a 2026-08",
+            "gastos": 0,
+            "diferencia": 0,
+            "comparable": false,
+            "variacion_pct": null
+          },
+          "nota": "Comparación de registros de periodos de igual duración; tener movimientos no garantiza meses completos. Un mes sin registros no prueba gasto cero."
+        }
+      },
+      {
+        "herramienta": "consultar_pagos_pendientes",
+        "resultado": {
+          "tipo": "pendientes",
+          "moneda": "COP",
+          "filas": [
+            {
+              "id": 1,
+              "usuario_id": 1,
+              "nombre": "Arriendo",
+              "monto": 90000000,
+              "categoria_id": "vivienda",
+              "vencimiento": "2026-12-15",
+              "frecuencia": "mensual",
+              "dia_base": 15,
+              "activo": 1,
+              "ultimo_pago": null,
+              "estado": "próximo"
+            }
+          ],
+          "nota": "Pendientes según tu programación y pagos marcados. No verifica pagos bancarios. Marcar pagado no registra un gasto ni realiza un pago real."
+        }
+      },
+      {
+        "herramienta": "consultar_metas",
+        "resultado": {
+          "tipo": "metas_consulta",
+          "moneda": "COP",
+          "filas": [
+            {
+              "nombre": "Portatil",
+              "objetivo": 120000000,
+              "ahorrado": 10000000,
+              "faltante": 110000000,
+              "fecha_limite": null
+            }
+          ],
+          "nota": "Ahorro declarado, no saldo bancario verificado. Cada meta se consulta por separado; no se reparte automáticamente el mismo dinero entre varias metas."
+        }
+      }
+    ],
+    "traza": [
+      {
+        "paso": 1,
+        "herramienta": "consultar_gastos",
+        "ok": true,
+        "argumentos_modelo_descartados": false
+      },
+      {
+        "paso": 1,
+        "herramienta": "consultar_pagos_pendientes",
+        "ok": true,
+        "argumentos_modelo_descartados": false
+      },
+      {
+        "paso": 1,
+        "herramienta": "consultar_metas",
+        "ok": true,
+        "argumentos_modelo_descartados": false
+      }
+    ],
+    "errores": [],
+    "nota": "Consultas de solo lectura. Las cifras provienen de Python y del perfil activo. No se ejecutaron escrituras. No se estima dinero disponible futuro ni se asignan ahorros entre metas.",
+    "limite_alcanzado": false
+  }
+}

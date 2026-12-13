@@ -1,0 +1,37 @@
+{
+  "modelo": "qwen2.5:7b",
+  "navegador_real": true,
+  "herramientas_ok": [
+    "consultar_gastos",
+    "consultar_pagos_pendientes",
+    "consultar_metas",
+    "simular_escenarios_meta"
+  ],
+  "porcentajes_ilustrativos": [
+    10,
+    20,
+    30
+  ],
+  "reducciones_cop": [
+    8500,
+    17000,
+    25500
+  ],
+  "faltantes_hipoteticos_cop": [
+    1091500,
+    1083000,
+    1074500
+  ],
+  "arriendo_protegido_cop": 900000,
+  "preguntas_visibles": [
+    "ingresos netos esperados y otros gastos obligatorios",
+    "saldo disponible separado de ahorro reservado y pagos pendientes",
+    "fecha meta",
+    "integridad y repeticion de registros"
+  ],
+  "base_qa_sin_cambios": true,
+  "original_sin_cambios": true,
+  "suite": {
+    "aprobadas": 147
+  }
+}

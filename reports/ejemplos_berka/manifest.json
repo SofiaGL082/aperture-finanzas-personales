@@ -1,0 +1,174 @@
+{
+  "ejecutado_utc": "2026-12-13T02:50:56.811300+00:00",
+  "version_protocolo": "ejemplos_v1",
+  "fuentes_sha256": {
+    "account.asc": "58d7f50abd72e9b1a5568346f74bb54cd71224ee1db9f09a27d7cac563f38cc6",
+    "trans.asc": "75ab2f39df9d79d79c5c900de90ddd28248b689f214598ac9fa2ff0f574a70d2"
+  },
+  "division_ruta": "investigacion\\protocolo\\division_cuentas_v1.json",
+  "division_sha256": "13d21fd5e5828b4d0a4b44c1bc5e00ea38435e090093d91de0989eed9f0239b9",
+  "codigo_sha256": {
+    "investigacion/comun.py": "299ef5337e68c80e41be3d72b064fe8dbdaf32fb80af3399ccbf690c3296ac14",
+    "investigacion/ejemplos.py": "f391ae4967779113ef36a0399a778b0d59f6ca704027cb14bb437a2a550cbc83",
+    "investigacion/eda_berka.py": "dd29319d7d0195e1dd567764af83df78503e4078d69002256e721d02684ccbd7",
+    "investigacion/viabilidad_berka.py": "a84406c667add67d8e94d775545e28bd047279a2d7355756b49749ca97750e95",
+    "docs/metodologia.md": "ba67ece58a43189f84f49e9e2bc264a7c656c4af7951213d790f87b2d962e742"
+  },
+  "versiones": {
+    "python": "3.11.4",
+    "pandas": "2.3.3",
+    "pyarrow": "26.0.1"
+  },
+  "objetivo": "flujo neto bancario registrado del mes siguiente, en centavos de unidad original",
+  "objetivos_acumulados": {
+    "3": "suma del flujo neto de los 3 meses desde el mes objetivo, solo si todos son observados y no pasan del fin de la partición",
+    "6": "suma del flujo neto de los 6 meses desde el mes objetivo, solo si todos son observados y no pasan del fin de la partición"
+  },
+  "atributos": [
+    "flujo_neto_lag_1",
+    "flujo_neto_lag_2",
+    "flujo_neto_lag_3",
+    "flujo_neto_lag_6",
+    "flujo_neto_lag_12",
+    "entradas_lag_1",
+    "entradas_lag_2",
+    "entradas_lag_3",
+    "entradas_lag_6",
+    "entradas_lag_12",
+    "salidas_lag_1",
+    "salidas_lag_2",
+    "salidas_lag_3",
+    "salidas_lag_6",
+    "salidas_lag_12",
+    "movimientos_lag_1",
+    "movimientos_lag_2",
+    "movimientos_lag_3",
+    "movimientos_lag_6",
+    "movimientos_lag_12",
+    "intereses_lag_1",
+    "intereses_lag_2",
+    "intereses_lag_3",
+    "intereses_lag_6",
+    "intereses_lag_12",
+    "cargos_lag_1",
+    "cargos_lag_2",
+    "cargos_lag_3",
+    "cargos_lag_6",
+    "cargos_lag_12",
+    "flujo_neto_media_3",
+    "flujo_neto_mediana_3",
+    "flujo_neto_media_6",
+    "flujo_neto_mediana_6",
+    "flujo_neto_media_12",
+    "flujo_neto_mediana_12",
+    "entradas_media_3",
+    "entradas_mediana_3",
+    "entradas_media_6",
+    "entradas_mediana_6",
+    "entradas_media_12",
+    "entradas_mediana_12",
+    "salidas_media_3",
+    "salidas_mediana_3",
+    "salidas_media_6",
+    "salidas_mediana_6",
+    "salidas_media_12",
+    "salidas_mediana_12",
+    "movimientos_media_3",
+    "movimientos_mediana_3",
+    "movimientos_media_6",
+    "movimientos_mediana_6",
+    "movimientos_media_12",
+    "movimientos_mediana_12",
+    "intereses_media_3",
+    "intereses_mediana_3",
+    "intereses_media_6",
+    "intereses_mediana_6",
+    "intereses_media_12",
+    "intereses_mediana_12",
+    "cargos_media_3",
+    "cargos_mediana_3",
+    "cargos_media_6",
+    "cargos_mediana_6",
+    "cargos_media_12",
+    "cargos_mediana_12",
+    "mes_objetivo_seno",
+    "mes_objetivo_coseno",
+    "antiguedad_meses"
+  ],
+  "n_atributos": 69,
+  "artefactos": {
+    "entrenamiento": {
+      "ruta": "data\\processed\\berka\\ejemplos_20261213T025056811300Z\\entrenamiento.parquet",
+      "sha256": "eb34805cca5ada7935c068e2baa16c87b94ee085ba43b473539d786b12e3cb19"
+    },
+    "validacion": {
+      "ruta": "data\\processed\\berka\\ejemplos_20261213T025056811300Z\\validacion.parquet",
+      "sha256": "45b084e6177d5e32068215356ba7fc6611223335ebdc501dcffc9d75b407681c"
+    }
+  },
+  "particiones": {
+    "entrenamiento": {
+      "cuentas_asignadas": 2700,
+      "cuentas_con_candidatos": 2079,
+      "cuentas_sin_candidatos_por_fecha_apertura": 621,
+      "cuentas_utilizables": 924,
+      "candidatos": 47624,
+      "ejemplos_utilizables": 13222,
+      "historia_suficiente_sin_etiqueta": 3,
+      "motivos": {
+        "historia_insuficiente": 34212,
+        "utilizable": 13222,
+        "hueco_o_valor_desconocido_en_pasado": 187,
+        "objetivo_no_observado": 3
+      },
+      "primer_objetivo_utilizable": "1995-02",
+      "ultimo_objetivo_utilizable": "1996-12",
+      "ejemplos_por_cuenta": {
+        "min": 1,
+        "mediana": 15.0,
+        "max": 23
+      }
+    },
+    "validacion": {
+      "cuentas_asignadas": 900,
+      "cuentas_con_candidatos": 892,
+      "cuentas_sin_candidatos_por_fecha_apertura": 8,
+      "cuentas_utilizables": 438,
+      "candidatos": 9724,
+      "ejemplos_utilizables": 4429,
+      "historia_suficiente_sin_etiqueta": 0,
+      "motivos": {
+        "historia_insuficiente": 5258,
+        "utilizable": 4429,
+        "hueco_o_valor_desconocido_en_pasado": 37
+      },
+      "primer_objetivo_utilizable": "1997-01",
+      "ultimo_objetivo_utilizable": "1997-12",
+      "ejemplos_por_cuenta": {
+        "min": 1,
+        "mediana": 12.0,
+        "max": 12
+      }
+    }
+  },
+  "reglas": [
+    "24 meses consecutivos anteriores observados; mes de apertura excluido conservadoramente.",
+    "Elegibilidad solo por historia; ausencia de etiqueta se registra aparte.",
+    "No se exige actividad posterior ni se utiliza el filtro retrospectivo de 1764 cuentas.",
+    "Todos los rezagos se expresan respecto al mes objetivo: lag 1 es el mes de origen.",
+    "Se omiten saldos y grupos inferidos retrospectivamente.",
+    "ID, fechas, etiqueta, estado y cobertura son metadatos; el modelo recibirá solo atributos.",
+    "Modelo y transformaciones se ajustarán exclusivamente con entrenamiento."
+  ],
+  "limitaciones": [
+    "Un mes observado no garantiza integridad del extracto.",
+    "El requisito de 24 meses continuos excluye cuentas nuevas o con huecos.",
+    "Los meses de objetivo ausente no permiten medir error; se informa su número.",
+    "Los datos de Berka no prueban aplicabilidad a Colombia."
+  ],
+  "conclusiones": [
+    "Hay 13222 ejemplos en 924 cuentas para ajuste y 4429 ejemplos en 438 cuentas para validación.",
+    "Los recuentos justifican iniciar líneas base y modelos tabulares sencillos; la mejora requiere evaluación.",
+    "Las cuentas de prueba y los objetivos de 1998 permanecen reservados."
+  ]
+}

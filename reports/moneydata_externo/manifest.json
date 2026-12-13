@@ -1,0 +1,65 @@
+{
+  "fecha_utc": "2026-12-13T05:15:11.634468+00:00",
+  "fuente": {
+    "source": "https://raw.githubusercontent.com/thevisgroup/MoneyVis/9fdd14e397ea309f0f52c5ff9d0a99c7ab4ff124/data/data.csv",
+    "repository": "https://github.com/thevisgroup/MoneyVis",
+    "revision": "9fdd14e397ea309f0f52c5ff9d0a99c7ab4ff124",
+    "sha256": "6a97cf4889b86808775f693ad8cf07d82561c461cb8fcfdbbd071b38599945a0",
+    "retrieved_at": "2026-12-13T02:32:27.353077+00:00",
+    "note": "Repositorio de autores; la API de Mendeley devolvio 403. No se ha establecido identidad byte a byte con el deposito Mendeley."
+  },
+  "calidad": {
+    "filas": 6567,
+    "cuentas": 1,
+    "fecha_min": "2015-07-27",
+    "fecha_max": "2022-07-25",
+    "meses_borde_excluidos": [
+      "2015-07",
+      "2022-07"
+    ],
+    "meses_interiores": 83,
+    "meses_desconocidos_interiores": 0,
+    "conciliaciones_exactas": 6566,
+    "tipo_vacio": 61,
+    "filas_interes_proxy": 61,
+    "filas_cargos_fijos_proxy": 84,
+    "filas_cargos_extra_proxy": 241,
+    "duplicados_exactos_no_eliminados": 0,
+    "apertura_real_conocida": false,
+    "unidad": "original de MoneyVis, sin conversión ni moneda asumida"
+  },
+  "artefactos": {
+    "3": {
+      "principal": {
+        "ruta": "data\\processed\\moneydata\\externo_20261213T051511634468Z\\historia_3_principal.parquet",
+        "sha256": "11d698b13b8c3cdede59c7fe1a60a4fd4b092ef91cd2c4f59328b955007c47f3"
+      },
+      "cargos_ampliados": {
+        "ruta": "data\\processed\\moneydata\\externo_20261213T051511634468Z\\historia_3_cargos_ampliados.parquet",
+        "sha256": "23565e8f76c3e2b86e8edbdd964a9a971a8e60c25f00c6d3a7c8e66372e534a0"
+      }
+    },
+    "6": {
+      "principal": {
+        "ruta": "data\\processed\\moneydata\\externo_20261213T051511634468Z\\historia_6_principal.parquet",
+        "sha256": "b8b9405196bd8d6dfd66754167c7b49d2a3ada0d1d0ea460e48f9e39e5d86d92"
+      },
+      "cargos_ampliados": {
+        "ruta": "data\\processed\\moneydata\\externo_20261213T051511634468Z\\historia_6_cargos_ampliados.parquet",
+        "sha256": "9e0939300db7d685f70060595708c5d6f853ca97358992affca1b918d048b73e"
+      }
+    },
+    "12": {
+      "principal": {
+        "ruta": "data\\processed\\moneydata\\externo_20261213T051511634468Z\\historia_12_principal.parquet",
+        "sha256": "13d97139c17d18de83ef9740c392ec38df56abc228c78744c22c3d7688b74056"
+      },
+      "cargos_ampliados": {
+        "ruta": "data\\processed\\moneydata\\externo_20261213T051511634468Z\\historia_12_cargos_ampliados.parquet",
+        "sha256": "034a6bbd94f8cb5f8f0ae18da09630e03954348efa881b7bf0ea9bfcf5029f4b"
+      }
+    }
+  },
+  "protocolo_sha256": "b85ae60c24ffff0ebe7ce100addab8d9699181eac639aef738a89eadcdfdcda1",
+  "codigo_sha256": "71bb5931247a0b2b72406cc7ecf3563044ae7b5fcba647823de9d5e04a596ea4"
+}

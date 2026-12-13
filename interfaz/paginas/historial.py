@@ -15,7 +15,7 @@ usuario = estado.requerir_usuario()
 repo, hoy = estado.repo(), estado.hoy()
 movimientos = repo.listar_movimientos(usuario.id)
 
-ui.encabezado("Historial", "Selecciona una fila para corregirla o borrarla.")
+ui.encabezado("Historial", "Busca tus ingresos y gastos. Selecciona una fila para ver las opciones de editar o borrar.")
 if aviso := st.session_state.pop("_historial_aviso", None):
     st.toast(aviso, icon=":material/check_circle:")
 
@@ -40,8 +40,8 @@ filtrados = [
     and (not buscar or buscar.lower() in f"{m.descripcion} {categorias.nombre(m.categoria_id)} {m.cuenta}".lower())
 ]
 
-ingresos = sum(m.monto for m in filtrados if m.tipo is TipoMovimiento.INGRESO)
-gastos = sum(m.monto for m in filtrados if m.tipo is TipoMovimiento.GASTO)
+ingresos = sum(m.monto for m in filtrados if m.tipo == TipoMovimiento.INGRESO)
+gastos = sum(m.monto for m in filtrados if m.tipo == TipoMovimiento.GASTO)
 k1, k2, k3 = st.columns(3)
 k1.metric("Ingresos", ui.dinero(ingresos, usuario))
 k2.metric("Gastos", ui.dinero(gastos, usuario))
@@ -138,11 +138,11 @@ with st.container(border=True):
                               index=list(Naturaleza).index(m.naturaleza),
                               format_func=lambda v: Naturaleza(v).etiqueta)
         descripcion = st.text_input("Descripción", value=m.descripcion)
-        cuenta = st.text_input("Cuenta", value=m.cuenta)
+        cuenta = st.text_input("Cuenta o medio de pago", value=m.cuenta)
         guardar = st.form_submit_button("Guardar cambios", type="primary")
 
     if guardar:
-        if tipo.afecta_ahorro and categorias.por_id(categoria).tipo is not tipo:
+        if tipo.afecta_ahorro and categorias.por_id(categoria).tipo != tipo:
             st.error(f"La categoría «{categorias.nombre(categoria)}» no corresponde a un {tipo.etiqueta.lower()}.")
         else:
             try:

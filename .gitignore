@@ -235,3 +235,13 @@ data/processed/
 *.db-shm
 *.sqlite-wal
 *.sqlite-shm
+
+# Datasets externos para investigacion
+data/externos/
+
+# Configuración local del motor IA y registros
+.fintwin-local.json
+data/logs/
+
+# Copias privadas anteriores a cambios de esquema
+data/backups/

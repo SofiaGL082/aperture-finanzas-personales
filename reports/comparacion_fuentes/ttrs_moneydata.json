@@ -1,0 +1,110 @@
+{
+  "ejecutado_utc": "2026-12-13T02:34:36.913199+00:00",
+  "alcance": "Revisión estructural sin entrenamiento",
+  "fuentes": {
+    "ttrs": {
+      "source": "https://huggingface.co/datasets/pytorch-lifestream/ttrs/resolve/654843adb3669a2fafba1be89703b403ddea85fb/ttrs.csv.gz",
+      "revision": "654843adb3669a2fafba1be89703b403ddea85fb",
+      "sha256": "3bd97b192998e62a21aaa329af8e41dda2b1a355e92698012c455d3f8b0cca25",
+      "retrieved_at": "2026-12-13T02:32:01.084220+00:00"
+    },
+    "moneydata": {
+      "source": "https://raw.githubusercontent.com/thevisgroup/MoneyVis/9fdd14e397ea309f0f52c5ff9d0a99c7ab4ff124/data/data.csv",
+      "repository": "https://github.com/thevisgroup/MoneyVis",
+      "revision": "9fdd14e397ea309f0f52c5ff9d0a99c7ab4ff124",
+      "sha256": "6a97cf4889b86808775f693ad8cf07d82561c461cb8fcfdbbd071b38599945a0",
+      "retrieved_at": "2026-12-13T02:32:27.353077+00:00",
+      "note": "Repositorio de autores; la API de Mendeley devolvio 403. No se ha establecido identidad byte a byte con el deposito Mendeley."
+    }
+  },
+  "ttrs": {
+    "filas": 14287287,
+    "usuarios": 50000,
+    "columnas": [
+      "party_rk",
+      "financial_account_type_cd",
+      "transaction_type_desc",
+      "merchant_type",
+      "merchant_group_rk",
+      "category",
+      "transaction_dttm",
+      "transaction_amt"
+    ],
+    "fecha_min": "2019-01-01",
+    "fecha_max": "2020-02-29",
+    "meses_globales": 14,
+    "meses_usuario_observados": 544492,
+    "usuarios_24_meses": 0,
+    "usuarios_12_meses": 28281,
+    "usuarios_7_meses": 41529,
+    "usuarios_sin_huecos_interiores": 38805,
+    "ventanas_6_meses_mas_objetivo": 229311,
+    "meses_por_usuario": {
+      "min": 1,
+      "mediana": 12.0,
+      "max": 14
+    },
+    "tipos_codificados": {
+      "1": 10910239,
+      "3": 2380576,
+      "2": 688126,
+      "4": 308346
+    },
+    "montos_negativos": 0,
+    "montos_cero": 6,
+    "montos_invalidos": 0,
+    "moneda_y_sentido_verificados": false,
+    "licencia_declarada": "CC BY-NC-SA 4.0",
+    "limitaciones": [
+      "Sin descripción libre, saldo ni campo de moneda.",
+      "Tipo y categoría codificados; no se ha recuperado un diccionario semántico.",
+      "Los importes positivos no prueban que todas las filas sean gastos.",
+      "No permite el protocolo actual de 24 meses previos."
+    ]
+  },
+  "moneydata": {
+    "fuente_archivo": "Repositorio MoneyVis de los autores; identidad con Mendeley no comprobada",
+    "filas": 6567,
+    "cuentas_distintas": 1,
+    "columnas": [
+      "Transaction Date",
+      "Transaction Type",
+      "Sort Code",
+      "Account Number",
+      "Transaction Description",
+      "Debit Amount",
+      "Credit Amount",
+      "Balance"
+    ],
+    "fecha_min": "2015-07-27",
+    "fecha_max": "2022-07-25",
+    "meses_observados": 85,
+    "meses_ausentes_interiores": 0,
+    "meses_con_debitos_y_creditos": 85,
+    "descripciones_distintas": 910,
+    "descripciones_vacias": 0,
+    "tipo_faltante": 61,
+    "filas_sin_importe_en_ambos_lados": 0,
+    "filas_con_importe_en_ambos_lados": 0,
+    "importes_invalidos": 0,
+    "orden_fechas_descendente": true,
+    "conciliacion_orden_archivo": {
+      "pares": 6566,
+      "exactos": 6566,
+      "tolerancia_001": 6566
+    },
+    "licencia_deposito_mendeley": "CC BY 4.0",
+    "limitaciones": [
+      "Una cuenta no permite evaluar generalización a usuarios nuevos.",
+      "El paper advierte contabilización de fines de semana en lunes.",
+      "Las etiquetas de categoría derivadas de reglas necesitan revisión humana.",
+      "No trasladar importes entre datasets o monedas sin verificación."
+    ]
+  },
+  "decision": {
+    "prediccion_multiusuario": "TTRS es el candidato de mayor escala, condicionado al diccionario de tipos y escala monetaria.",
+    "flujo_neto_y_metas": "MoneyData es más interpretable, pero solo permite un estudio temporal individual.",
+    "protocolo_actual_berka": "Ninguno sustituye directamente la validación multiusuario con 24 meses de pasado.",
+    "recomendacion": "Usar MoneyData como caso real complementario y verificar semántica TTRS antes de cambiar el objetivo principal."
+  }
+}

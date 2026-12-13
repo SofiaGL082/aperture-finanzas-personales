@@ -8,11 +8,13 @@ from interfaz import estado, ui, graficos
 
 usuario = estado.requerir_usuario()
 repo, hoy = estado.repo(), estado.hoy()
+from interfaz.alertas import mostrar as mostrar_alertas
+mostrar_alertas(repo,usuario,hoy)
 movimientos = repo.listar_movimientos(usuario.id)
 df = reportes.tabla(movimientos)
 ui.encabezado(f"Tu dinero, con claridad", f"{usuario.nombre} · Moneda principal: {usuario.moneda} · {formato.fecha_corta(hoy)}")
 if usuario.es_demo:
-    ui.nota("Perfil de demostración: los registros son históricos y sus fechas pueden haberse desplazado. Consulta la fecha original en el historial; los meses de borde pueden ser parciales.")
+    ui.nota("Ejemplo del estudiante en rupias (INR). Las fechas se ajustan para la demostración; puedes consultar las originales en Historial. Las metas añadidas son ficticias." if usuario.moneda == "INR" else "Ejemplo ficticio: estos movimientos y metas solo sirven para explorar la app. No representan tu situación financiera ni se guardan en tu cuenta.")
 if usuario.es_demo and usuario.moneda == "USD":
     st.caption("USD es la moneda asumida para esta demo. El Excel no la declara; falta confirmarla con su fuente.")
 if df.empty:
@@ -37,8 +39,8 @@ st.subheader(formato.mes_largo(mes.to_timestamp().date()).capitalize())
 k1,k2,k3,k4=st.columns(4)
 k1.metric("Ingresos del periodo",ui.dinero(c.ingresos,usuario),ui.delta(c.ingresos,c.ingresos_anterior,usuario))
 k2.metric("Gastos del periodo",ui.dinero(c.gastos,usuario),ui.delta(c.gastos,c.gastos_anterior,usuario),delta_color="inverse")
-k3.metric("Balance del periodo",ui.dinero(c.ahorro,usuario),help="Ingresos menos gastos registrados; no es el saldo de una cuenta bancaria.")
-k4.metric("Ahorro mensual típico",ui.dinero(tipico,usuario),help="Mediana de hasta 12 meses anteriores con registros. No garantiza que esos meses estén completos.")
+k3.metric("Ingresos menos gastos",ui.dinero(c.ahorro,usuario),help="Ingresos menos gastos registrados; no es el saldo de una cuenta bancaria.")
+k4.metric("Ahorro mensual habitual",ui.dinero(tipico,usuario),help="Valor intermedio del ahorro de hasta 12 meses anteriores. Se calcula con tus registros; revisa que no falten movimientos.")
 st.caption(f"Todos los indicadores están expresados en {usuario.moneda}. Los movimientos extranjeros usan la tasa documentada al registrarse.")
 if mes==reportes.mes_actual(hoy):
     st.info("Este periodo está en curso. Sus totales todavía son parciales.")
@@ -48,7 +50,7 @@ with izq,st.container(border=True):
     st.subheader("Cómo se mueve tu dinero")
     resumen=reportes.resumen_mensual(df,hasta=mes).tail(12)
     st.plotly_chart(graficos.tendencia(resumen,usuario.moneda),use_container_width=True,config={"displayModeBar":False})
-    st.page_link(ui.PAGINAS["reporte"],label="Explorar reporte mensual",icon=":material/arrow_forward:")
+    st.page_link(ui.PAGINAS["reporte"],label="Ver reporte mensual",icon=":material/arrow_forward:")
 with der,st.container(border=True):
     st.subheader("Dónde gastaste")
     if c.por_categoria.empty:
@@ -73,7 +75,7 @@ else:
                 st.success("Meta alcanzada")
             else:
                 st.caption("Abre la meta para revisar los datos necesarios y las alternativas.")
-    st.page_link(ui.PAGINAS["metas"],label="Gestionar metas",icon=":material/savings:")
+    st.page_link(ui.PAGINAS["metas"],label="Ver mis metas",icon=":material/savings:")
 
 with st.container(border=True):
     st.subheader("Actividad reciente")

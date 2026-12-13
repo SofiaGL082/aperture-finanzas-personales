@@ -1,0 +1,10 @@
+{
+  "pruebas": 140,
+  "resultado": "aprobadas",
+  "app_test": "Registrar: Thai Restaurant -> restaurantes, sin excepciones",
+  "chat": "preparación -> restaurantes; origen clasificador; sin escritura",
+  "navegador_real_nuevo_boton": false,
+  "sha256_artefacto": "fc52bc43266114e750d1d98fe9941632c9b57953daaa888a273606be8000181b",
+  "berka_prueba_y_1998": "No se leyeron",
+  "protocolo": "No entrenar ni seleccionar con prueba. No ajustar el umbral con los resultados finales."
+}

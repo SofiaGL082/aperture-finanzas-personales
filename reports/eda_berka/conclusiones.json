@@ -1,0 +1,83 @@
+{
+  "ejecutado_utc": "2026-12-13T02:52:54.248379+00:00",
+  "alcance": "EDA descriptivo de desarrollo hasta 1997; cohorte seleccionada por cobertura histórica.",
+  "unidad_monetaria": "Unidades originales; tablas y Parquet en centavos, gráficos divididos entre 100.",
+  "fuentes_sha256": {
+    "account.asc": "58d7f50abd72e9b1a5568346f74bb54cd71224ee1db9f09a27d7cac563f38cc6",
+    "trans.asc": "75ab2f39df9d79d79c5c900de90ddd28248b689f214598ac9fa2ff0f574a70d2"
+  },
+  "division_sha256": "13d21fd5e5828b4d0a4b44c1bc5e00ea38435e090093d91de0989eed9f0239b9",
+  "cuentas": 1764,
+  "cuentas_por_grupo": {
+    "entrenamiento": 1323,
+    "validacion": 441
+  },
+  "filas_mensuales": 80008,
+  "meses_observados": 79942,
+  "meses_ausentes": 66,
+  "meses_interiores_analizados": 78173,
+  "flujos": {
+    "positivos": 46773,
+    "negativos": 31397,
+    "ceros": 3,
+    "mediana_centavos": 103620.0
+  },
+  "variacion": {
+    "mediana_mad_centavos": 288245.0,
+    "cuentas_mad_relativa_entrada_menor_010": 93,
+    "cuentas_con_denominador_positivo": 1761
+  },
+  "autocorrelacion": {
+    "1": {
+      "count": 1764,
+      "median": -0.069497649,
+      "mean": -0.0559493844,
+      "min": -0.6342855903,
+      "max": 0.7217182125
+    },
+    "2": {
+      "count": 1764,
+      "median": -0.0102594451,
+      "mean": -0.0069203331,
+      "min": -0.5266376756,
+      "max": 0.4938772472
+    },
+    "3": {
+      "count": 1764,
+      "median": -0.0461289416,
+      "mean": -0.0421347432,
+      "min": -0.5391976316,
+      "max": 0.6023898836
+    },
+    "12": {
+      "count": 1763,
+      "median": 0.2175959805,
+      "mean": 0.2131640638,
+      "min": -0.6765578138,
+      "max": 0.8579878711
+    }
+  },
+  "frecuencia_extractos_no_tipo_cliente": {
+    "POPLATEK MESICNE": 1633,
+    "POPLATEK TYDNE": 92,
+    "POPLATEK PO OBRATU": 39
+  },
+  "perfiles_descriptivos_solapables": {
+    "con_abonos_pension_DUCHOD": 296,
+    "con_pagos_prestamo_UVER": 260
+  },
+  "conclusiones": [
+    "El panel permite construir un experimento predictivo; el EDA no demuestra que ML mejore las líneas base.",
+    "El objetivo propuesto es flujo neto bancario registrado, que mezcla consumo y otras operaciones.",
+    "La estacionalidad mostrada es descriptiva y debe contrastarse mediante validación temporal.",
+    "La frecuencia de extractos no identifica cuentas asalariadas; DUCHOD y UVER son señales descriptivas.",
+    "La elegibilidad prospectiva debe calcularse en cada origen, sin exigir actividad futura."
+  ],
+  "limitaciones": [
+    "Contexto histórico checo; no acredita generalización a Colombia.",
+    "Los ceros observados se distinguen de los meses ausentes; observar un mes no garantiza integridad.",
+    "La selección por historia hasta 1997 se usa solo en EDA; evita trasladarla como filtro futuro al entrenamiento.",
+    "VYBER como tipo de salida respaldado por conciliación; el diccionario original omite ese código adicional.",
+    "No se entrenaron modelos ni se calcularon métricas predictivas."
+  ]
+}

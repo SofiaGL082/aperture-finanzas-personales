@@ -1,0 +1,116 @@
+{
+  "ejecutado_utc": "2026-12-12T23:51:01.602537+00:00",
+  "alcance": "Viabilidad únicamente; contenido de prueba y de 1998 reservado.",
+  "fuentes_sha256": {
+    "account.asc": "58d7f50abd72e9b1a5568346f74bb54cd71224ee1db9f09a27d7cac563f38cc6",
+    "trans.asc": "75ab2f39df9d79d79c5c900de90ddd28248b689f214598ac9fa2ff0f574a70d2"
+  },
+  "semilla": 2026,
+  "cuentas_por_grupo": {
+    "entrenamiento": 2700,
+    "validacion": 900,
+    "prueba": 900
+  },
+  "corte_desarrollo": "1997-12-31",
+  "cuentas_desarrollo_con_movimientos": 3600,
+  "cuentas_24_meses_observados": 1890,
+  "cuentas_24_meses_excluyendo_bordes": 1764,
+  "fechas_invalidas_desarrollo_antes_filtro": 0,
+  "meses_cuenta_elegibles": 79942,
+  "meses_ambos_sentidos": 74091,
+  "meses_solo_entrada": 5434,
+  "meses_solo_salida": 417,
+  "ambos_sentidos_sensibilidad_sin_bordes": {
+    "meses": 76414,
+    "fraccion": 0.9467636820477923
+  },
+  "meses_sin_huecos_cuentas_elegibles": 1727,
+  "tipos": {
+    "VYDAJ": 281214,
+    "PRIJEM": 174942,
+    "VYBER": 6951
+  },
+  "tipos_desconocidos": 0,
+  "montos": {
+    "filas": 463107,
+    "invalidos_o_no_positivos": 4,
+    "invalidos": 0,
+    "ceros": 4,
+    "negativos": 0,
+    "extremos_regla_q3_mas_3iqr": 21425,
+    "fraccion_extremos": 0.046264006063445925,
+    "interpretacion": "Los extremos se conservan y requieren explicación en EDA."
+  },
+  "simbolos": {
+    "UROK": {
+      "filas": 79597,
+      "fraccion_flujo_bruto": 0.004445962447218876
+    },
+    "SANKC. UROK": {
+      "filas": 525,
+      "fraccion_flujo_bruto": 2.2884640654743496e-06
+    },
+    "SLUZBY": {
+      "filas": 70139,
+      "fraccion_flujo_bruto": 0.00046076300550393145
+    }
+  },
+  "conciliacion_saldo": {
+    "pares_orden_no_ambiguo": 1906,
+    "exactos": 1892,
+    "tolerancia_010": 1906,
+    "pares_orden_por_id": 5278,
+    "exactos_orden_por_id": 2583,
+    "cuentas_muestra": 20,
+    "fraccion_exacta_no_ambigua": 0.9926547743966422,
+    "fraccion_tolerancia_010_no_ambigua": 1.0
+  },
+  "criterios": {
+    "cuentas_largas": {
+      "umbral": 1000,
+      "observado": 1764,
+      "cumple": true
+    },
+    "continuidad": {
+      "umbral": 0.95,
+      "observado": 0.9790249433106576,
+      "cumple": true
+    },
+    "meses_con_ambos_sentidos": {
+      "umbral": 0.95,
+      "observado": 0.9268094368417102,
+      "cumple": false
+    },
+    "montos_validos": {
+      "umbral": 0.999,
+      "observado": 0.9999913626872408,
+      "cumple": true
+    },
+    "saldo_exacto": {
+      "umbral": 0.99,
+      "observado": 0.9926547743966422,
+      "cumple": true
+    },
+    "flujo_ajeno_intereses_multas": {
+      "umbral": 0.95,
+      "observado": 0.9955517490887157,
+      "cumple": true
+    }
+  },
+  "decision": "revisar_condiciones",
+  "conclusiones": [
+    "El volumen y la duración justifican continuar la evaluación de viabilidad.",
+    "Cinco de seis criterios pasan; entradas y salidas simultáneas no alcanzan el 95% operativo.",
+    "Antes de un EDA completo, revisar los meses de un solo sentido y la semántica de los códigos.",
+    "Los extremos detectados son candidatos a revisión, no errores demostrados.",
+    "La muestra de saldos solo permite conclusiones sobre pares de orden conocido."
+  ],
+  "limitaciones": [
+    "Umbrales operativos propuestos para este diagnóstico, no estándares estadísticos.",
+    "PRIJEM es entrada; VYDAJ y VYBER se tratan como salida, pendientes de contrastar con diccionario original.",
+    "Entradas y salidas no identifican por sí solas ingreso, consumo o ahorro personal.",
+    "Saldo solo examina pares sin ambigüedad de orden en 20 cuentas; no es auditoría completa.",
+    "Excluir bordes es sensibilidad conservadora; observar un mes no prueba cobertura completa.",
+    "La separación de cuentas se congeló; los orígenes temporales de entrenamiento se definirán antes del modelado."
+  ]
+}

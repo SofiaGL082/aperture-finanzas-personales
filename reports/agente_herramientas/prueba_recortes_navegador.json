@@ -1,0 +1,17 @@
+{
+  "consulta": "Recortes para meta portátil considerando arriendo",
+  "herramientas": [
+    "consultar_gastos",
+    "consultar_pagos_pendientes",
+    "consultar_metas"
+  ],
+  "tres_consultas_ok": true,
+  "cifras_verificadas_cop": {
+    "gastos": 85000,
+    "arriendo_pendiente": 900000,
+    "meta_faltante": 1100000
+  },
+  "sin_escrituras": true,
+  "resultado": "Consulta correcta, pero respuesta incompleta: no formula recomendaciones de recorte ni calcula escenarios. No inventó ingresos ni capacidad disponible.",
+  "limitacion": "El agente actual solo tiene herramientas de consulta; la prosa del LLM se descarta."
+}

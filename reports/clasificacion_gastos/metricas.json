@@ -1,0 +1,170 @@
+{
+  "fuentes": [
+    {
+      "archivo": "data\\demo\\archive (8)\\expense_data_1.csv",
+      "sha256": "b7e5cc0bca39f51fe6de8ae64a95edd78e71bdecb88952860385b10ea092e090",
+      "filas": 277,
+      "columnas": [
+        "Date",
+        "Account",
+        "Category",
+        "Subcategory",
+        "Note",
+        "INR",
+        "Income/Expense",
+        "Note.1",
+        "Amount",
+        "Currency",
+        "Account.1"
+      ]
+    },
+    {
+      "archivo": "data\\demo\\archive (8)\\personal_transactions_dashboard_ready.xlsx",
+      "sha256": "a4c5ad85078aef4b8ce5badbf75e10e8f43c10a259dd3f44d3c19f537efd6985",
+      "filas": 806,
+      "columnas": [
+        "Date",
+        "Description",
+        "Amount",
+        "Transaction Type",
+        "Category",
+        "Account Name",
+        "Month"
+      ]
+    }
+  ],
+  "semilla": 20261213,
+  "unidad": "descripcion normalizada unica, no transaccion repetida",
+  "variables": [
+    "texto: TF-IDF caracteres 3-5"
+  ],
+  "sin_montos_fechas_categorias_como_entrada": true,
+  "filas_candidatas": 497,
+  "conflictos_excluidos": 0,
+  "categorias_sin_seis_descripciones": {
+    "compras": 3,
+    "entretenimiento": 3,
+    "suscripciones": 1
+  },
+  "categorias": [
+    "restaurantes",
+    "ropa",
+    "transporte",
+    "vivienda"
+  ],
+  "conteos": {
+    "entrenamiento": {
+      "restaurantes": 20,
+      "ropa": 7,
+      "transporte": 21,
+      "vivienda": 4
+    },
+    "prueba": {
+      "restaurantes": 6,
+      "ropa": 1,
+      "transporte": 6,
+      "vivienda": 1
+    },
+    "validacion": {
+      "restaurantes": 6,
+      "ropa": 1,
+      "transporte": 6,
+      "vivienda": 1
+    }
+  },
+  "seleccion_solo_validacion": {
+    "mayoritaria": {
+      "f1_macro": 0.15,
+      "accuracy": 0.42857142857142855
+    },
+    "tfidf_logistica": {
+      "f1_macro": 0.5809523809523809,
+      "accuracy": 0.7857142857142857
+    },
+    "tfidf_naive_bayes": {
+      "f1_macro": 0.38461538461538464,
+      "accuracy": 0.7142857142857143
+    }
+  },
+  "seleccionado": "tfidf_logistica",
+  "umbral_app_predefinido": 0.6,
+  "prueba": {
+    "n": 14,
+    "accuracy": 0.8571428571428571,
+    "f1_macro": 0.6891025641025641,
+    "por_categoria": {
+      "restaurantes": {
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8333333333333334,
+        "support": 6.0
+      },
+      "ropa": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1.0
+      },
+      "transporte": {
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1-score": 0.9230769230769231,
+        "support": 6.0
+      },
+      "vivienda": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "accuracy": 0.8571428571428571,
+      "macro avg": {
+        "precision": 0.6726190476190477,
+        "recall": 0.7083333333333334,
+        "f1-score": 0.6891025641025641,
+        "support": 14.0
+      },
+      "weighted avg": {
+        "precision": 0.7959183673469388,
+        "recall": 0.8571428571428571,
+        "f1-score": 0.8241758241758241,
+        "support": 14.0
+      }
+    },
+    "matriz_confusion": [
+      [
+        5,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "sklearn": "1.9.1",
+  "limitaciones": [
+    "Muestra pequena, etiquetas originales sin auditoria humana independiente.",
+    "Textos en ingles: no demuestra calidad en espanol ni generalizacion a Colombia.",
+    "Separar texto exacto evita duplicados; no garantiza comercios o familias semanticas distintos.",
+    "Umbral operativo no equivale a probabilidad calibrada.",
+    "Berka, MoneyData, cuentas reservadas y 1998 no se leen.",
+    "No se usan etiquetas generadas con reglas como verdad para entrenar."
+  ]
+}

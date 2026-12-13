@@ -95,6 +95,53 @@ _MIGRACIONES: tuple[str, ...] = (
     UPDATE metas SET monto_objetivo_original=monto_objetivo, ahorrado_original=ahorrado,
       moneda_original=(SELECT moneda FROM usuarios WHERE usuarios.id=metas.usuario_id);
     """,
+    # v3: presupuestos configurados por perfil, categoría y mes; no altera movimientos.
+    """
+    CREATE TABLE presupuestos (
+        usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+        categoria_id TEXT NOT NULL REFERENCES categorias(id),
+        periodo TEXT NOT NULL,
+        limite INTEGER NOT NULL CHECK (limite > 0),
+        umbral INTEGER NOT NULL DEFAULT 80 CHECK (umbral BETWEEN 1 AND 100),
+        PRIMARY KEY (usuario_id, categoria_id, periodo)
+    );
+    """,
+    # v4: obligaciones definidas por el usuario, independientes del historial de gastos.
+    """
+    CREATE TABLE obligaciones (
+        id INTEGER PRIMARY KEY,
+        usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+        nombre TEXT NOT NULL,
+        monto INTEGER NOT NULL CHECK(monto>0),
+        categoria_id TEXT NOT NULL REFERENCES categorias(id),
+        vencimiento TEXT NOT NULL,
+        frecuencia TEXT NOT NULL CHECK(frecuencia IN ('mensual','anual','unica')),
+        dia_base INTEGER NOT NULL,
+        activo INTEGER NOT NULL DEFAULT 1,
+        ultimo_pago TEXT
+    );
+    """,
+    # v5: credenciales separadas, sesiones revocables y vinculación local de legados.
+    """
+    CREATE TABLE cuentas (
+        usuario_id INTEGER PRIMARY KEY REFERENCES usuarios(id),
+        alias TEXT NOT NULL UNIQUE,
+        hash_clave TEXT NOT NULL
+    );
+    CREATE TABLE sesiones (
+        token_hash TEXT PRIMARY KEY,
+        usuario_id INTEGER NOT NULL REFERENCES cuentas(usuario_id),
+        expira REAL NOT NULL
+    );
+    CREATE TABLE accesos_fallidos (
+        alias TEXT PRIMARY KEY, cantidad INTEGER NOT NULL, hasta REAL NOT NULL
+    );
+    CREATE TABLE vinculaciones (
+        codigo_hash TEXT PRIMARY KEY,
+        usuario_id INTEGER NOT NULL REFERENCES usuarios(id),
+        expira REAL NOT NULL
+    );
+    """,
 )
 
 
@@ -150,6 +197,60 @@ class Repositorio:
                      nombre = excluded.nombre, recortable = excluded.recortable""",
                 [(c.id, c.nombre, c.tipo.value, int(c.recortable)) for c in CATEGORIAS],
             )
+
+    def guardar_presupuesto(self, usuario_id: int, categoria_id: str, periodo: str, limite: int, umbral: int = 80) -> None:
+        import re
+        if self.obtener_usuario(usuario_id) is None:
+            raise ValueError("El usuario no existe.")
+        try: categoria=por_id(categoria_id)
+        except KeyError as exc: raise ValueError("Categoría desconocida.") from exc
+        if categoria.tipo != TipoMovimiento.GASTO:
+            raise ValueError("Solo se presupuestan categorías de gasto.")
+        if not re.fullmatch(r"\d{4}-\d{2}",periodo):
+            raise ValueError("Periodo inválido.")
+        date.fromisoformat(periodo+"-01")
+        if not isinstance(limite,int) or isinstance(limite,bool) or limite<=0:
+            raise ValueError("Límite inválido.")
+        if not isinstance(umbral,int) or isinstance(umbral,bool) or not 1<=umbral<=100:
+            raise ValueError("Umbral inválido.")
+        with self._transaccion() as con:
+            con.execute("INSERT INTO presupuestos(usuario_id,categoria_id,periodo,limite,umbral) VALUES(?,?,?,?,?) "
+                        "ON CONFLICT(usuario_id,categoria_id,periodo) DO UPDATE SET limite=excluded.limite,umbral=excluded.umbral",
+                        (usuario_id,categoria_id,periodo,limite,umbral))
+
+    def listar_presupuestos(self, usuario_id: int, periodo: str) -> list[dict]:
+        filas=self._con.execute("SELECT categoria_id,periodo,limite,umbral FROM presupuestos WHERE usuario_id=? AND periodo=? ORDER BY categoria_id",
+                                (usuario_id,periodo)).fetchall()
+        return [dict(f) for f in filas]
+
+    def crear_obligacion(self,usuario_id,nombre,monto,categoria_id,vencimiento,frecuencia):
+        if self.obtener_usuario(usuario_id) is None:raise ValueError("Perfil inválido")
+        if not nombre.strip() or len(nombre)>100:raise ValueError("Indica un nombre breve")
+        if not isinstance(monto,int) or isinstance(monto,bool) or monto<=0:raise ValueError("Monto inválido")
+        if por_id(categoria_id).tipo!=TipoMovimiento.GASTO:raise ValueError("Categoría de gasto requerida")
+        if frecuencia not in ('mensual','anual','unica'):raise ValueError("Frecuencia inválida")
+        if not isinstance(vencimiento,date):raise ValueError("Fecha inválida")
+        with self._transaccion() as con:
+            cur=con.execute("INSERT INTO obligaciones(usuario_id,nombre,monto,categoria_id,vencimiento,frecuencia,dia_base) VALUES(?,?,?,?,?,?,?)",
+                (usuario_id,nombre.strip(),monto,categoria_id,vencimiento.isoformat(),frecuencia,vencimiento.day))
+        return cur.lastrowid
+
+    def listar_obligaciones(self,usuario_id):
+        return [dict(f) for f in self._con.execute("SELECT * FROM obligaciones WHERE usuario_id=? AND activo=1 ORDER BY vencimiento,id",(usuario_id,)).fetchall()]
+
+    def marcar_obligacion_pagada(self,usuario_id,obligacion_id,fecha_pago,vencimiento_esperado):
+        import calendar
+        with self._transaccion() as con:
+            f=con.execute("SELECT * FROM obligaciones WHERE usuario_id=? AND id=? AND activo=1",(usuario_id,obligacion_id)).fetchone()
+            if f is None or f['vencimiento']!=vencimiento_esperado:raise ValueError("El pago ya se marcó o no pertenece a este perfil")
+            d=date.fromisoformat(f['vencimiento'])
+            if f['frecuencia']=='unica':
+                con.execute("UPDATE obligaciones SET activo=0,ultimo_pago=? WHERE id=?",(fecha_pago.isoformat(),obligacion_id))
+            else:
+                indice=d.year*12+d.month-1+(12 if f['frecuencia']=='anual' else 1)
+                y,m=divmod(indice,12);m+=1
+                siguiente=date(y,m,min(f['dia_base'],calendar.monthrange(y,m)[1]))
+                con.execute("UPDATE obligaciones SET vencimiento=?,ultimo_pago=? WHERE id=?",(siguiente.isoformat(),fecha_pago.isoformat(),obligacion_id))
 
     @property
     def version_esquema(self) -> int:

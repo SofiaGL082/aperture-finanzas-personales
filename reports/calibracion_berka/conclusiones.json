@@ -1,0 +1,2129 @@
+{
+  "division_sha256": "81d6c10f4da19de1d37dd1ce1c67e2c349b288142b55c0c2ecfb24859085c476",
+  "resumenes_sha256": {
+    "3": "bb10867ceaad82d9a8aa264f0870163d2b741a56fcf0f6a86caebe63ff5e72ce",
+    "6": "48c7001f44e549975f1924647606f4614ec56783ce2825511a4673b5f21e5b15",
+    "12": "fa66ef7b0653ec82a14239f8a49427e89c099d23cc5b039d620c4321df788893"
+  },
+  "nivel_nominal": 0.8,
+  "experimentos": [
+    {
+      "historia": 3,
+      "horizonte": 1,
+      "metodo": "hgb_absoluto",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 18347,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 16,
+          "escala_invalida_evaluable": 90,
+          "ejemplos": 18241,
+          "cuentas": 974
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 3686,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 2,
+          "escala_invalida_evaluable": 24,
+          "ejemplos": 3660,
+          "cuentas": 386
+        },
+        "validacion": {
+          "con_historia_en_periodo": 9113,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 5,
+          "escala_invalida_evaluable": 35,
+          "ejemplos": 9073,
+          "cuentas": 841
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 12864,
+        "ejemplos_evaluacion": 5377,
+        "parametros": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 4983.074720251325
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 4975.617844846425
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 5038.209143470772
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 5034.908209375917
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 50348.2386210454,
+      "unidad_correccion": "centavos_originales",
+      "cuentas_scores": 386,
+      "rango_cuantil": 310,
+      "antes": {
+        "cobertura_global": 0.712884382232999,
+        "cobertura_macro_cuenta": 0.7074470713590809,
+        "ic95_cobertura_macro": [
+          0.6955169185913834,
+          0.718470321955756
+        ],
+        "ancho_medio": 15116.391875522466,
+        "ancho_mediano": 9050.44139414547,
+        "ancho_macro_cuenta": 14928.835595961944,
+        "interval_score_macro": 28138.133654631547,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.7768103163231567,
+        "cobertura_macro_cuenta": 0.7715849251818335,
+        "ic95_cobertura_macro": [
+          0.7601771612421135,
+          0.7828717401636545
+        ],
+        "ancho_medio": 16123.356647943374,
+        "ancho_mediano": 10057.406166566378,
+        "ancho_macro_cuenta": 15935.800368382852,
+        "interval_score_macro": 27864.048720480474,
+        "alcanza80_macro": false,
+        "cerca80_macro": true
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\calibracion_1_hgb_absoluto.parquet",
+          "sha256": "54dad874c00f858b342d22b70f5733ded7be7ab889e3af9ae03358024169662c"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\validacion_1_hgb_absoluto.parquet",
+          "sha256": "75e0bfa66d4fc39357cd17e8a7d8fc967a1e771078708a0567c3c2457773861e"
+        }
+      }
+    },
+    {
+      "historia": 3,
+      "horizonte": 1,
+      "metodo": "hgb_proporcion",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 18347,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 16,
+          "escala_invalida_evaluable": 90,
+          "ejemplos": 18241,
+          "cuentas": 974
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 3686,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 2,
+          "escala_invalida_evaluable": 24,
+          "ejemplos": 3660,
+          "cuentas": 386
+        },
+        "validacion": {
+          "con_historia_en_periodo": 9113,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 5,
+          "escala_invalida_evaluable": 35,
+          "ejemplos": 9073,
+          "cuentas": 841
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 12864,
+        "ejemplos_evaluacion": 5377,
+        "parametros": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 4992.686523879245
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 4953.093722361756
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 5002.545739844004
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 4990.63687914906
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 0.07433167097894766,
+      "unidad_correccion": "proporcion_ingreso",
+      "cuentas_scores": 386,
+      "rango_cuantil": 310,
+      "antes": {
+        "cobertura_global": 0.7112311253168743,
+        "cobertura_macro_cuenta": 0.7037476857928702,
+        "ic95_cobertura_macro": [
+          0.6920243596573858,
+          0.7154474162381416
+        ],
+        "ancho_medio": 15959.614819836936,
+        "ancho_mediano": 9137.831406521842,
+        "ancho_macro_cuenta": 15841.662121593468,
+        "interval_score_macro": 29756.262033646715,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.799404827510195,
+        "cobertura_macro_cuenta": 0.7974612783174019,
+        "ic95_cobertura_macro": [
+          0.7864029993325475,
+          0.8080116864242904
+        ],
+        "ancho_medio": 18406.36578348604,
+        "ancho_mediano": 11380.392683122334,
+        "ancho_macro_cuenta": 18258.276613715636,
+        "interval_score_macro": 29328.56698523858,
+        "alcanza80_macro": false,
+        "cerca80_macro": true
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\calibracion_1_hgb_proporcion.parquet",
+          "sha256": "6e4e3d68afc662689eff482650a6047451ce2ca3765fa76e79eb2f9747692dc9"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\validacion_1_hgb_proporcion.parquet",
+          "sha256": "e72109034a388adef9cea9eebd6ad6c2542bf3da7c01ff146eaaa4bbde4f89f8"
+        }
+      }
+    },
+    {
+      "historia": 3,
+      "horizonte": 3,
+      "metodo": "hgb_absoluto",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 18347,
+          "cruzan_fin_periodo": 1914,
+          "objetivo_ausente_dentro_periodo": 41,
+          "escala_invalida_evaluable": 76,
+          "ejemplos": 16316,
+          "cuentas": 917
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 3686,
+          "cruzan_fin_periodo": 755,
+          "objetivo_ausente_dentro_periodo": 5,
+          "escala_invalida_evaluable": 18,
+          "ejemplos": 2908,
+          "cuentas": 352
+        },
+        "validacion": {
+          "con_historia_en_periodo": 9113,
+          "cruzan_fin_periodo": 1665,
+          "objetivo_ausente_dentro_periodo": 11,
+          "escala_invalida_evaluable": 29,
+          "ejemplos": 7408,
+          "cuentas": 812
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 11266,
+        "ejemplos_evaluacion": 3470,
+        "parametros": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6789.782072511011
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6767.487945116546
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6827.718479973719
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6824.227424376975
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 141841.285228707,
+      "unidad_correccion": "centavos_originales",
+      "cuentas_scores": 352,
+      "rango_cuantil": 283,
+      "antes": {
+        "cobertura_global": 0.6711663066954644,
+        "cobertura_macro_cuenta": 0.6664213386504028,
+        "ic95_cobertura_macro": [
+          0.651514387364141,
+          0.6807886293885371
+        ],
+        "ancho_medio": 18923.813180688605,
+        "ancho_mediano": 13485.267803299459,
+        "ancho_macro_cuenta": 18762.00891874111,
+        "interval_score_macro": 37097.81026173998,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.7691684665226782,
+        "cobertura_macro_cuenta": 0.7644860817890375,
+        "ic95_cobertura_macro": [
+          0.7498633469192275,
+          0.7778483951051686
+        ],
+        "ancho_medio": 21760.638885262742,
+        "ancho_mediano": 16322.0935078736,
+        "ancho_macro_cuenta": 21598.83462331525,
+        "interval_score_macro": 35975.16966579027,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\calibracion_3_hgb_absoluto.parquet",
+          "sha256": "c2560857da7a335587c16a2d7ef2e28b83b822a086076289637d573d13f83490"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\validacion_3_hgb_absoluto.parquet",
+          "sha256": "41cbba1f26697a1469694a980fb75492c94b711c16439fd9e40010d4b2a3e45a"
+        }
+      }
+    },
+    {
+      "historia": 3,
+      "horizonte": 3,
+      "metodo": "hgb_proporcion",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 18347,
+          "cruzan_fin_periodo": 1914,
+          "objetivo_ausente_dentro_periodo": 41,
+          "escala_invalida_evaluable": 76,
+          "ejemplos": 16316,
+          "cuentas": 917
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 3686,
+          "cruzan_fin_periodo": 755,
+          "objetivo_ausente_dentro_periodo": 5,
+          "escala_invalida_evaluable": 18,
+          "ejemplos": 2908,
+          "cuentas": 352
+        },
+        "validacion": {
+          "con_historia_en_periodo": 9113,
+          "cruzan_fin_periodo": 1665,
+          "objetivo_ausente_dentro_periodo": 11,
+          "escala_invalida_evaluable": 29,
+          "ejemplos": 7408,
+          "cuentas": 812
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 11266,
+        "ejemplos_evaluacion": 3470,
+        "parametros": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6951.147083389261
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6888.054816310655
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 7067.542988978494
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 7094.615746687877
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 0.14123885278372053,
+      "unidad_correccion": "proporcion_ingreso",
+      "cuentas_scores": 352,
+      "rango_cuantil": 283,
+      "antes": {
+        "cobertura_global": 0.6672516198704104,
+        "cobertura_macro_cuenta": 0.667481331613105,
+        "ic95_cobertura_macro": [
+          0.6537545693564781,
+          0.6822059973414654
+        ],
+        "ancho_medio": 20626.785455569323,
+        "ancho_mediano": 13411.572023540455,
+        "ancho_macro_cuenta": 20550.149508824634,
+        "interval_score_macro": 38106.2104626614,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.7701133909287257,
+        "cobertura_macro_cuenta": 0.7680355188052231,
+        "ic95_cobertura_macro": [
+          0.7546438711979044,
+          0.7814823652162014
+        ],
+        "ancho_medio": 25259.497233698025,
+        "ancho_mediano": 17551.040050374064,
+        "ancho_macro_cuenta": 25133.095249018294,
+        "interval_score_macro": 37025.34783981508,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\calibracion_3_hgb_proporcion.parquet",
+          "sha256": "96ec053f993209a4812211aa09412a8fcd48af96ec7875af76fba68c75e1ff79"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\validacion_3_hgb_proporcion.parquet",
+          "sha256": "ed0acfc375c5e12fe3c4564bf38343f725fb4adf464d2b368f1ba800769204fb"
+        }
+      }
+    },
+    {
+      "historia": 3,
+      "horizonte": 6,
+      "metodo": "hgb_absoluto",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 18347,
+          "cruzan_fin_periodo": 4576,
+          "objetivo_ausente_dentro_periodo": 61,
+          "escala_invalida_evaluable": 56,
+          "ejemplos": 13654,
+          "cuentas": 834
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 3686,
+          "cruzan_fin_periodo": 1756,
+          "objetivo_ausente_dentro_periodo": 6,
+          "escala_invalida_evaluable": 11,
+          "ejemplos": 1913,
+          "cuentas": 309
+        },
+        "validacion": {
+          "con_historia_en_periodo": 9113,
+          "cruzan_fin_periodo": 4054,
+          "objetivo_ausente_dentro_periodo": 14,
+          "escala_invalida_evaluable": 17,
+          "ejemplos": 5028,
+          "cuentas": 765
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 9052,
+        "ejemplos_evaluacion": 829,
+        "parametros": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8086.681842961788
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8068.730429355364
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8090.8354808025015
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8146.100286388557
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 123074.17406249011,
+      "unidad_correccion": "centavos_originales",
+      "cuentas_scores": 309,
+      "rango_cuantil": 248,
+      "antes": {
+        "cobertura_global": 0.6469769291964996,
+        "cobertura_macro_cuenta": 0.6412760659819483,
+        "ic95_cobertura_macro": [
+          0.6209032057267351,
+          0.6613510737628383
+        ],
+        "ancho_medio": 21841.985066288104,
+        "ancho_mediano": 16975.783577748865,
+        "ancho_macro_cuenta": 21711.77534609662,
+        "interval_score_macro": 45201.016518386656,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.7201670644391408,
+        "cobertura_macro_cuenta": 0.716931216931217,
+        "ic95_cobertura_macro": [
+          0.6973448490507314,
+          0.7356558512293806
+        ],
+        "ancho_medio": 24303.4685475379,
+        "ancho_mediano": 19437.267058998666,
+        "ancho_macro_cuenta": 24173.258827346424,
+        "interval_score_macro": 43721.11179024557,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\calibracion_6_hgb_absoluto.parquet",
+          "sha256": "9bd7e5149b653f1f93a6787115cad3261cadb64362e0ea2d2b9cd60533184d2c"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\validacion_6_hgb_absoluto.parquet",
+          "sha256": "a1cddd133397842d0ffedcd07f61494ccfcd04488aa939b49810144bffdc4236"
+        }
+      }
+    },
+    {
+      "historia": 3,
+      "horizonte": 6,
+      "metodo": "hgb_proporcion",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 18347,
+          "cruzan_fin_periodo": 4576,
+          "objetivo_ausente_dentro_periodo": 61,
+          "escala_invalida_evaluable": 56,
+          "ejemplos": 13654,
+          "cuentas": 834
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 3686,
+          "cruzan_fin_periodo": 1756,
+          "objetivo_ausente_dentro_periodo": 6,
+          "escala_invalida_evaluable": 11,
+          "ejemplos": 1913,
+          "cuentas": 309
+        },
+        "validacion": {
+          "con_historia_en_periodo": 9113,
+          "cruzan_fin_periodo": 4054,
+          "objetivo_ausente_dentro_periodo": 14,
+          "escala_invalida_evaluable": 17,
+          "ejemplos": 5028,
+          "cuentas": 765
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 9052,
+        "ejemplos_evaluacion": 829,
+        "parametros": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8480.959125431851
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8543.723263525746
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8621.989640356205
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8561.928980581895
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 0.10541377865873462,
+      "unidad_correccion": "proporcion_ingreso",
+      "cuentas_scores": 309,
+      "rango_cuantil": 248,
+      "antes": {
+        "cobertura_global": 0.677406523468576,
+        "cobertura_macro_cuenta": 0.6727762215997509,
+        "ic95_cobertura_macro": [
+          0.6518894335511983,
+          0.6930143946467476
+        ],
+        "ancho_medio": 25268.576018602518,
+        "ancho_mediano": 17770.831845434237,
+        "ancho_macro_cuenta": 25118.057061167623,
+        "interval_score_macro": 46423.67581954624,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.7422434367541766,
+        "cobertura_macro_cuenta": 0.7399875505757859,
+        "ic95_cobertura_macro": [
+          0.7191318860877686,
+          0.7589489573607221
+        ],
+        "ancho_medio": 28709.56152823019,
+        "ancho_mediano": 20898.86757975262,
+        "ancho_macro_cuenta": 28539.455746096315,
+        "interval_score_macro": 45445.325174998405,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\calibracion_6_hgb_proporcion.parquet",
+          "sha256": "8a09fdac5065c25e8f37dcb9cf6cd8e1f35ac8cfd2efcf995916549df3ce4d13"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia3_20261213T031917295283Z\\validacion_6_hgb_proporcion.parquet",
+          "sha256": "664af98d8e5157da1ba71a4ff826be5bd3b6ff557b0270551fab5fb0223bdfcd"
+        }
+      }
+    },
+    {
+      "historia": 6,
+      "horizonte": 1,
+      "metodo": "hgb_absoluto",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 15478,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 11,
+          "escala_invalida_evaluable": 41,
+          "ejemplos": 15426,
+          "cuentas": 886
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 3291,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 2,
+          "escala_invalida_evaluable": 7,
+          "ejemplos": 3282,
+          "cuentas": 331
+        },
+        "validacion": {
+          "con_historia_en_periodo": 8470,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 5,
+          "escala_invalida_evaluable": 18,
+          "ejemplos": 8447,
+          "cuentas": 797
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 10531,
+        "ejemplos_evaluacion": 4895,
+        "parametros": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 4907.780510641138
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 4912.825840137737
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 4949.619865935269
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 5009.717405785344
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 30860.737385713903,
+      "unidad_correccion": "centavos_originales",
+      "cuentas_scores": 331,
+      "rango_cuantil": 266,
+      "antes": {
+        "cobertura_global": 0.7226234165976086,
+        "cobertura_macro_cuenta": 0.7290415356287376,
+        "ic95_cobertura_macro": [
+          0.7170637828816937,
+          0.7406570307393708
+        ],
+        "ancho_medio": 15391.593390701499,
+        "ancho_mediano": 8992.773914374611,
+        "ancho_macro_cuenta": 15224.477929451217,
+        "interval_score_macro": 27246.139933963474,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.7677281875221972,
+        "cobertura_macro_cuenta": 0.7725354911364948,
+        "ic95_cobertura_macro": [
+          0.7613944223558404,
+          0.7835080268086856
+        ],
+        "ancho_medio": 16008.808138415776,
+        "ancho_mediano": 9609.98866208889,
+        "ancho_macro_cuenta": 15841.692677165493,
+        "interval_score_macro": 27109.258017909375,
+        "alcanza80_macro": false,
+        "cerca80_macro": true
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\calibracion_1_hgb_absoluto.parquet",
+          "sha256": "be7e240b92d0bb89ad4df3257d46b6aee85d0208a380312536dd481cbdaf9f36"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\validacion_1_hgb_absoluto.parquet",
+          "sha256": "3550ba37c9f2dd73c36b15e4c2a55ba2bf9c88ef1962d101bfd71485c975a0d0"
+        }
+      }
+    },
+    {
+      "historia": 6,
+      "horizonte": 1,
+      "metodo": "hgb_proporcion",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 15478,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 11,
+          "escala_invalida_evaluable": 41,
+          "ejemplos": 15426,
+          "cuentas": 886
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 3291,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 2,
+          "escala_invalida_evaluable": 7,
+          "ejemplos": 3282,
+          "cuentas": 331
+        },
+        "validacion": {
+          "con_historia_en_periodo": 8470,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 5,
+          "escala_invalida_evaluable": 18,
+          "ejemplos": 8447,
+          "cuentas": 797
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 10531,
+        "ejemplos_evaluacion": 4895,
+        "parametros": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 4982.498495541244
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 4973.895970821741
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 5041.562883939301
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 5055.0868092398005
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 0.03708247267336107,
+      "unidad_correccion": "proporcion_ingreso",
+      "cuentas_scores": 331,
+      "rango_cuantil": 266,
+      "antes": {
+        "cobertura_global": 0.6969338226589321,
+        "cobertura_macro_cuenta": 0.7013689503024508,
+        "ic95_cobertura_macro": [
+          0.689961289494696,
+          0.7124252303008578
+        ],
+        "ancho_medio": 15420.06959911984,
+        "ancho_mediano": 8961.596746803469,
+        "ancho_macro_cuenta": 15305.848706874862,
+        "interval_score_macro": 29098.88850543813,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.755652894518764,
+        "cobertura_macro_cuenta": 0.7571628183610618,
+        "ic95_cobertura_macro": [
+          0.7454059550515008,
+          0.7681418267185205
+        ],
+        "ancho_medio": 16604.846025574734,
+        "ancho_mediano": 10089.186852629615,
+        "ancho_macro_cuenta": 16481.800850988497,
+        "interval_score_macro": 28725.993634831848,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\calibracion_1_hgb_proporcion.parquet",
+          "sha256": "c756c5b3a91bfc08df3f3e95d7ad206cb20155ae500af584c4f8eda7ea458c91"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\validacion_1_hgb_proporcion.parquet",
+          "sha256": "2932c4d3d25fe35ee983a6641aba015876ae98b41cd6995cd8d3d88d1e9fea06"
+        }
+      }
+    },
+    {
+      "historia": 6,
+      "horizonte": 3,
+      "metodo": "hgb_absoluto",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 15478,
+          "cruzan_fin_periodo": 1741,
+          "objetivo_ausente_dentro_periodo": 27,
+          "escala_invalida_evaluable": 36,
+          "ejemplos": 13674,
+          "cuentas": 834
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 3291,
+          "cruzan_fin_periodo": 648,
+          "objetivo_ausente_dentro_periodo": 3,
+          "escala_invalida_evaluable": 7,
+          "ejemplos": 2633,
+          "cuentas": 309
+        },
+        "validacion": {
+          "con_historia_en_periodo": 8470,
+          "cruzan_fin_periodo": 1576,
+          "objetivo_ausente_dentro_periodo": 8,
+          "escala_invalida_evaluable": 14,
+          "ejemplos": 6872,
+          "cuentas": 765
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 9070,
+        "ejemplos_evaluacion": 3157,
+        "parametros": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6651.096159006419
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6602.1907337991315
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6640.549482985496
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6685.5413104312365
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 121757.77164639637,
+      "unidad_correccion": "centavos_originales",
+      "cuentas_scores": 309,
+      "rango_cuantil": 248,
+      "antes": {
+        "cobertura_global": 0.6577415599534342,
+        "cobertura_macro_cuenta": 0.6534562713974478,
+        "ic95_cobertura_macro": [
+          0.6386360618321403,
+          0.667267325448698
+        ],
+        "ancho_medio": 18366.56562125054,
+        "ancho_mediano": 13059.037818399564,
+        "ancho_macro_cuenta": 18274.596541121795,
+        "interval_score_macro": 37278.92507589543,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.7518917345750873,
+        "cobertura_macro_cuenta": 0.7507028737420894,
+        "ic95_cobertura_macro": [
+          0.736905514057475,
+          0.7645226294221392
+        ],
+        "ancho_medio": 20801.721054178466,
+        "ancho_mediano": 15494.193251327488,
+        "ancho_macro_cuenta": 20709.75197404972,
+        "interval_score_macro": 36135.43799563137,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\calibracion_3_hgb_absoluto.parquet",
+          "sha256": "e5843d1eb5967531cee88f48d0593c8dc728ac1e5ad4df1b4fde6c51f2ba045f"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\validacion_3_hgb_absoluto.parquet",
+          "sha256": "181dab107b852d703e7ce165d8821a8c8a39e3e8c62ee554958d8755f3b97f64"
+        }
+      }
+    },
+    {
+      "historia": 6,
+      "horizonte": 3,
+      "metodo": "hgb_proporcion",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 15478,
+          "cruzan_fin_periodo": 1741,
+          "objetivo_ausente_dentro_periodo": 27,
+          "escala_invalida_evaluable": 36,
+          "ejemplos": 13674,
+          "cuentas": 834
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 3291,
+          "cruzan_fin_periodo": 648,
+          "objetivo_ausente_dentro_periodo": 3,
+          "escala_invalida_evaluable": 7,
+          "ejemplos": 2633,
+          "cuentas": 309
+        },
+        "validacion": {
+          "con_historia_en_periodo": 8470,
+          "cruzan_fin_periodo": 1576,
+          "objetivo_ausente_dentro_periodo": 8,
+          "escala_invalida_evaluable": 14,
+          "ejemplos": 6872,
+          "cuentas": 765
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 9070,
+        "ejemplos_evaluacion": 3157,
+        "parametros": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6748.8502721476425
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6677.426287066313
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6710.008219188122
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6747.177421863795
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 0.1292902916742685,
+      "unidad_correccion": "proporcion_ingreso",
+      "cuentas_scores": 309,
+      "rango_cuantil": 248,
+      "antes": {
+        "cobertura_global": 0.6574505238649593,
+        "cobertura_macro_cuenta": 0.6548132586367881,
+        "ic95_cobertura_macro": [
+          0.6396357635646851,
+          0.669072154787841
+        ],
+        "ancho_medio": 19882.617648575844,
+        "ancho_mediano": 13095.382111098099,
+        "ancho_macro_cuenta": 19790.514165967597,
+        "interval_score_macro": 39012.39543415305,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.7565483119906868,
+        "cobertura_macro_cuenta": 0.7521091399522771,
+        "ic95_cobertura_macro": [
+          0.7377201991907875,
+          0.7658541861188921
+        ],
+        "ancho_medio": 23985.78297516451,
+        "ancho_mediano": 16946.13583784616,
+        "ancho_macro_cuenta": 23868.686220869477,
+        "interval_score_macro": 37596.67483243435,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\calibracion_3_hgb_proporcion.parquet",
+          "sha256": "9140b619d8385f00b2422020f3ffe0dafff737d59cc0625176b728b34d83d70f"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\validacion_3_hgb_proporcion.parquet",
+          "sha256": "f03c4d8d4d0e539a232b1e2efcdba664a43855eee2a3c0863ed0cc495c8772dc"
+        }
+      }
+    },
+    {
+      "historia": 6,
+      "horizonte": 6,
+      "metodo": "hgb_absoluto",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 15478,
+          "cruzan_fin_periodo": 4159,
+          "objetivo_ausente_dentro_periodo": 41,
+          "escala_invalida_evaluable": 30,
+          "ejemplos": 11248,
+          "cuentas": 755
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 3291,
+          "cruzan_fin_periodo": 1531,
+          "objetivo_ausente_dentro_periodo": 3,
+          "escala_invalida_evaluable": 7,
+          "ejemplos": 1750,
+          "cuentas": 271
+        },
+        "validacion": {
+          "con_historia_en_periodo": 8470,
+          "cruzan_fin_periodo": 3842,
+          "objetivo_ausente_dentro_periodo": 10,
+          "escala_invalida_evaluable": 9,
+          "ejemplos": 4609,
+          "cuentas": 734
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 7029,
+        "ejemplos_evaluacion": 748,
+        "parametros": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8044.039118156998
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8022.793614798202
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8098.968777542959
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8024.868708841223
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 161760.70562133007,
+      "unidad_correccion": "centavos_originales",
+      "cuentas_scores": 271,
+      "rango_cuantil": 218,
+      "antes": {
+        "cobertura_global": 0.6250813625515296,
+        "cobertura_macro_cuenta": 0.6178538990528091,
+        "ic95_cobertura_macro": [
+          0.5954683242506812,
+          0.638458544180615
+        ],
+        "ancho_medio": 21170.42420800987,
+        "ancho_mediano": 16237.023855124586,
+        "ancho_macro_cuenta": 21043.617299874648,
+        "interval_score_macro": 46134.537708110336,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.7309611629420698,
+        "cobertura_macro_cuenta": 0.7231964447904503,
+        "ic95_cobertura_macro": [
+          0.7023460814843648,
+          0.7428546289087842
+        ],
+        "ancho_medio": 24405.63832043648,
+        "ancho_mediano": 19472.23796755119,
+        "ancho_macro_cuenta": 24278.83141230125,
+        "interval_score_macro": 44095.35218989843,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\calibracion_6_hgb_absoluto.parquet",
+          "sha256": "3f4aed5a014ccca9f47b61ed8eb5d636afc521c067a108d4db42f0295d0f5c4f"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\validacion_6_hgb_absoluto.parquet",
+          "sha256": "71ec025fd7cbf34be7613a783a32e287055a43fe51fda630b9ade2026e79a895"
+        }
+      }
+    },
+    {
+      "historia": 6,
+      "horizonte": 6,
+      "metodo": "hgb_proporcion",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 15478,
+          "cruzan_fin_periodo": 4159,
+          "objetivo_ausente_dentro_periodo": 41,
+          "escala_invalida_evaluable": 30,
+          "ejemplos": 11248,
+          "cuentas": 755
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 3291,
+          "cruzan_fin_periodo": 1531,
+          "objetivo_ausente_dentro_periodo": 3,
+          "escala_invalida_evaluable": 7,
+          "ejemplos": 1750,
+          "cuentas": 271
+        },
+        "validacion": {
+          "con_historia_en_periodo": 8470,
+          "cruzan_fin_periodo": 3842,
+          "objetivo_ausente_dentro_periodo": 10,
+          "escala_invalida_evaluable": 9,
+          "ejemplos": 4609,
+          "cuentas": 734
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 7029,
+        "ejemplos_evaluacion": 748,
+        "parametros": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8121.703757131644
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8107.365549728102
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8239.62674767952
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8266.207863265898
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 0.13972212672261786,
+      "unidad_correccion": "proporcion_ingreso",
+      "cuentas_scores": 271,
+      "rango_cuantil": 218,
+      "antes": {
+        "cobertura_global": 0.6387502712085051,
+        "cobertura_macro_cuenta": 0.6304787855196573,
+        "ic95_cobertura_macro": [
+          0.607025350330868,
+          0.6522106526534319
+        ],
+        "ancho_medio": 22911.499749974624,
+        "ancho_mediano": 16631.06772956862,
+        "ancho_macro_cuenta": 22833.228518877848,
+        "interval_score_macro": 47260.60600635255,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.7270557604686483,
+        "cobertura_macro_cuenta": 0.7175068119891008,
+        "ic95_cobertura_macro": [
+          0.695919050862852,
+          0.7381714674970805
+        ],
+        "ancho_medio": 27294.90231933713,
+        "ancho_mediano": 20831.331844521286,
+        "ancho_macro_cuenta": 27206.114151804646,
+        "interval_score_macro": 45253.333801703266,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\calibracion_6_hgb_proporcion.parquet",
+          "sha256": "6eceaadd1474f4bf6f613a369fc8d41017b1180171b4ea1d42137ef34eaa7a96"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia6_20261213T031917299299Z\\validacion_6_hgb_proporcion.parquet",
+          "sha256": "f72b27f255cea47e9e108f98dbb0dffc3ea3ba676533990295f47f273706737a"
+        }
+      }
+    },
+    {
+      "historia": 12,
+      "horizonte": 1,
+      "metodo": "hgb_absoluto",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 10528,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 6,
+          "escala_invalida_evaluable": 39,
+          "ejemplos": 10483,
+          "cuentas": 736
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 2756,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 1,
+          "escala_invalida_evaluable": 8,
+          "ejemplos": 2747,
+          "cuentas": 265
+        },
+        "validacion": {
+          "con_historia_en_periodo": 6947,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 2,
+          "escala_invalida_evaluable": 17,
+          "ejemplos": 6928,
+          "cuentas": 704
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 6377,
+        "ejemplos_evaluacion": 4106,
+        "parametros": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 4846.327218144963
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 4821.356050993116
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 4883.204208138175
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 4868.879260798491
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 58987.30688035878,
+      "unidad_correccion": "centavos_originales",
+      "cuentas_scores": 265,
+      "rango_cuantil": 213,
+      "antes": {
+        "cobertura_global": 0.6981812933025404,
+        "cobertura_macro_cuenta": 0.6878789416076349,
+        "ic95_cobertura_macro": [
+          0.6724613845947297,
+          0.7024360513618326
+        ],
+        "ancho_medio": 14215.798213572456,
+        "ancho_mediano": 8547.204793466102,
+        "ancho_macro_cuenta": 14249.339816517613,
+        "interval_score_macro": 29135.98246678896,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.7684757505773672,
+        "cobertura_macro_cuenta": 0.7568124426078972,
+        "ic95_cobertura_macro": [
+          0.7416775596365439,
+          0.7716578375065591
+        ],
+        "ancho_medio": 15395.54435117963,
+        "ancho_mediano": 9726.950931073277,
+        "ancho_macro_cuenta": 15429.085954124788,
+        "interval_score_macro": 28710.68492542956,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\calibracion_1_hgb_absoluto.parquet",
+          "sha256": "24c239e55482f951675dbb3565819cbf4d0922937a9d51cfe2484fb62c3e484f"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\validacion_1_hgb_absoluto.parquet",
+          "sha256": "bd5871873ce710fc2693a01c05865639915d386bd37961edcd0816c7970bc796"
+        }
+      }
+    },
+    {
+      "historia": 12,
+      "horizonte": 1,
+      "metodo": "hgb_proporcion",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 10528,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 6,
+          "escala_invalida_evaluable": 39,
+          "ejemplos": 10483,
+          "cuentas": 736
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 2756,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 1,
+          "escala_invalida_evaluable": 8,
+          "ejemplos": 2747,
+          "cuentas": 265
+        },
+        "validacion": {
+          "con_historia_en_periodo": 6947,
+          "cruzan_fin_periodo": 0,
+          "objetivo_ausente_dentro_periodo": 2,
+          "escala_invalida_evaluable": 17,
+          "ejemplos": 6928,
+          "cuentas": 704
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 6377,
+        "ejemplos_evaluacion": 4106,
+        "parametros": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 4869.855086716475
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 4913.94306073164
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 5012.461802721988
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 4967.787264757854
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 0.07476296689391362,
+      "unidad_correccion": "proporcion_ingreso",
+      "cuentas_scores": 265,
+      "rango_cuantil": 213,
+      "antes": {
+        "cobertura_global": 0.7036662817551963,
+        "cobertura_macro_cuenta": 0.6930916305916306,
+        "ic95_cobertura_macro": [
+          0.6780894899174373,
+          0.7068553713883969
+        ],
+        "ancho_medio": 15252.34564688313,
+        "ancho_mediano": 9074.23757344817,
+        "ancho_macro_cuenta": 15474.091713967808,
+        "interval_score_macro": 29777.184287052398,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.7984988452655889,
+        "cobertura_macro_cuenta": 0.7887935257608553,
+        "ic95_cobertura_macro": [
+          0.7741618267701363,
+          0.8022231023198707
+        ],
+        "ancho_medio": 17570.403154653606,
+        "ancho_mediano": 11415.188477856376,
+        "ancho_macro_cuenta": 17790.53718668639,
+        "interval_score_macro": 29264.919861689137,
+        "alcanza80_macro": false,
+        "cerca80_macro": true
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\calibracion_1_hgb_proporcion.parquet",
+          "sha256": "fa0afeed358c8d57ae17cbb0686046e25b5b00a7b9e14e3272dbb01eed1c9ff6"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\validacion_1_hgb_proporcion.parquet",
+          "sha256": "d1a9a8e16a1d4407e11a90e45a3763465c0e07049c7ed9118a724e91d76c4f9a"
+        }
+      }
+    },
+    {
+      "historia": 12,
+      "horizonte": 3,
+      "metodo": "hgb_absoluto",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 10528,
+          "cruzan_fin_periodo": 1447,
+          "objetivo_ausente_dentro_periodo": 18,
+          "escala_invalida_evaluable": 34,
+          "ejemplos": 9029,
+          "cuentas": 701
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 2756,
+          "cruzan_fin_periodo": 520,
+          "objetivo_ausente_dentro_periodo": 2,
+          "escala_invalida_evaluable": 7,
+          "ejemplos": 2227,
+          "cuentas": 251
+        },
+        "validacion": {
+          "con_historia_en_periodo": 6947,
+          "cruzan_fin_periodo": 1386,
+          "objetivo_ausente_dentro_periodo": 5,
+          "escala_invalida_evaluable": 15,
+          "ejemplos": 5541,
+          "cuentas": 662
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 5146,
+        "ejemplos_evaluacion": 2661,
+        "parametros": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6543.907844645673
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6575.61724807165
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6673.022593998133
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6668.133556381326
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 103365.20010127436,
+      "unidad_correccion": "centavos_originales",
+      "cuentas_scores": 251,
+      "rango_cuantil": 202,
+      "antes": {
+        "cobertura_global": 0.6737051073813392,
+        "cobertura_macro_cuenta": 0.6667979427420515,
+        "ic95_cobertura_macro": [
+          0.6501560327051263,
+          0.68543799153599
+        ],
+        "ancho_medio": 19096.56673980854,
+        "ancho_mediano": 13592.398918178389,
+        "ancho_macro_cuenta": 19089.611986326203,
+        "interval_score_macro": 38033.10185552421,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.7556397762136798,
+        "cobertura_macro_cuenta": 0.750915935357023,
+        "ic95_cobertura_macro": [
+          0.7348301203663742,
+          0.7676800999856136
+        ],
+        "ancho_medio": 21163.87074183402,
+        "ancho_mediano": 15659.702920203876,
+        "ancho_macro_cuenta": 21156.915988351688,
+        "interval_score_macro": 37112.62826600801,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\calibracion_3_hgb_absoluto.parquet",
+          "sha256": "146a9802a804b877931910964df2106873b0074db71e2bb265b9c13f35cab272"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\validacion_3_hgb_absoluto.parquet",
+          "sha256": "960bf1ffbb1bda232bd32e0e681ac638a10efd58160b69af19fd3ddd4b11b3b1"
+        }
+      }
+    },
+    {
+      "historia": 12,
+      "horizonte": 3,
+      "metodo": "hgb_proporcion",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 10528,
+          "cruzan_fin_periodo": 1447,
+          "objetivo_ausente_dentro_periodo": 18,
+          "escala_invalida_evaluable": 34,
+          "ejemplos": 9029,
+          "cuentas": 701
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 2756,
+          "cruzan_fin_periodo": 520,
+          "objetivo_ausente_dentro_periodo": 2,
+          "escala_invalida_evaluable": 7,
+          "ejemplos": 2227,
+          "cuentas": 251
+        },
+        "validacion": {
+          "con_historia_en_periodo": 6947,
+          "cruzan_fin_periodo": 1386,
+          "objetivo_ausente_dentro_periodo": 5,
+          "escala_invalida_evaluable": 15,
+          "ejemplos": 5541,
+          "cuentas": 662
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 5146,
+        "ejemplos_evaluacion": 2661,
+        "parametros": {
+          "learning_rate": 0.03,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6673.011164713928
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6606.728208883627
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6846.679311407243
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 6827.91141840578
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 0.1611619661890839,
+      "unidad_correccion": "proporcion_ingreso",
+      "cuentas_scores": 251,
+      "rango_cuantil": 202,
+      "antes": {
+        "cobertura_global": 0.6561992420140769,
+        "cobertura_macro_cuenta": 0.6515573298805928,
+        "ic95_cobertura_macro": [
+          0.6347414640579293,
+          0.6696478324461708
+        ],
+        "ancho_medio": 19328.2440562495,
+        "ancho_mediano": 13105.440304920643,
+        "ancho_macro_cuenta": 19385.49880352479,
+        "interval_score_macro": 39301.12959796442,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.777657462551886,
+        "cobertura_macro_cuenta": 0.7740307150050352,
+        "ic95_cobertura_macro": [
+          0.7579347845633722,
+          0.7905674393372657
+        ],
+        "ancho_medio": 24296.85743359353,
+        "ancho_mediano": 18046.170348973425,
+        "ancho_macro_cuenta": 24368.734592081524,
+        "interval_score_macro": 37878.411402580474,
+        "alcanza80_macro": false,
+        "cerca80_macro": true
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\calibracion_3_hgb_proporcion.parquet",
+          "sha256": "40e2cf6688b19bbbcaf37da96e1ff5589a2eba2baf18e530649cedb95e4366cf"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\validacion_3_hgb_proporcion.parquet",
+          "sha256": "81010427cee59bc04d2e38f7906249d060e6e488892a9336a1f32d1fe6b9699a"
+        }
+      }
+    },
+    {
+      "historia": 12,
+      "horizonte": 6,
+      "metodo": "hgb_absoluto",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 10528,
+          "cruzan_fin_periodo": 3478,
+          "objetivo_ausente_dentro_periodo": 29,
+          "escala_invalida_evaluable": 25,
+          "ejemplos": 6996,
+          "cuentas": 645
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 2756,
+          "cruzan_fin_periodo": 1253,
+          "objetivo_ausente_dentro_periodo": 2,
+          "escala_invalida_evaluable": 5,
+          "ejemplos": 1496,
+          "cuentas": 233
+        },
+        "validacion": {
+          "con_historia_en_periodo": 6947,
+          "cruzan_fin_periodo": 3296,
+          "objetivo_ausente_dentro_periodo": 8,
+          "escala_invalida_evaluable": 11,
+          "ejemplos": 3632,
+          "cuentas": 590
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 3453,
+        "ejemplos_evaluacion": 640,
+        "parametros": {
+          "learning_rate": 0.1,
+          "max_leaf_nodes": 15,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8172.212772591764
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8190.302278358403
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8160.010588199362
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8253.234365856171
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 211115.0841429194,
+      "unidad_correccion": "centavos_originales",
+      "cuentas_scores": 233,
+      "rango_cuantil": 188,
+      "antes": {
+        "cobertura_global": 0.5765418502202643,
+        "cobertura_macro_cuenta": 0.5601654560129137,
+        "ic95_cobertura_macro": [
+          0.535136803874092,
+          0.5850265334947538
+        ],
+        "ancho_medio": 18841.451967208777,
+        "ancho_mediano": 14931.419060518685,
+        "ancho_macro_cuenta": 18709.35287860791,
+        "interval_score_macro": 48866.0373271555,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.7147577092511013,
+        "cobertura_macro_cuenta": 0.6983817594834545,
+        "ic95_cobertura_macro": [
+          0.6730280468119452,
+          0.7221957223567393
+        ],
+        "ancho_medio": 23063.75365006717,
+        "ancho_mediano": 19153.720743377078,
+        "ancho_macro_cuenta": 22931.6545614663,
+        "interval_score_macro": 45327.05992559066,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\calibracion_6_hgb_absoluto.parquet",
+          "sha256": "57195bec73f8a52ee6e2c02c0683b82f66c925921ecff18d96130c0660d4a6a1"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\validacion_6_hgb_absoluto.parquet",
+          "sha256": "571f90c1c06cc14b13ab6f930ff60cb892a062962ca95e8e986bc25cdcc9b501"
+        }
+      }
+    },
+    {
+      "historia": 12,
+      "horizonte": 6,
+      "metodo": "hgb_proporcion",
+      "conteos": {
+        "ajuste": {
+          "con_historia_en_periodo": 10528,
+          "cruzan_fin_periodo": 3478,
+          "objetivo_ausente_dentro_periodo": 29,
+          "escala_invalida_evaluable": 25,
+          "ejemplos": 6996,
+          "cuentas": 645
+        },
+        "calibracion": {
+          "con_historia_en_periodo": 2756,
+          "cruzan_fin_periodo": 1253,
+          "objetivo_ausente_dentro_periodo": 2,
+          "escala_invalida_evaluable": 5,
+          "ejemplos": 1496,
+          "cuentas": 233
+        },
+        "validacion": {
+          "con_historia_en_periodo": 6947,
+          "cruzan_fin_periodo": 3296,
+          "objetivo_ausente_dentro_periodo": 8,
+          "escala_invalida_evaluable": 11,
+          "ejemplos": 3632,
+          "cuentas": 590
+        }
+      },
+      "seleccion_interna": {
+        "ejemplos_ajuste": 3453,
+        "ejemplos_evaluacion": 640,
+        "parametros": {
+          "learning_rate": 0.1,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0
+        },
+        "intentos": [
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8167.333622143999
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.03,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8152.690148172152
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 15,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8096.049479510702
+          },
+          {
+            "parametros": {
+              "learning_rate": 0.1,
+              "max_leaf_nodes": 31,
+              "l2_regularization": 1.0
+            },
+            "mae_macro_interno": 8084.428905316619
+          }
+        ]
+      },
+      "cuantiles_cruzados_ordenados": 0,
+      "correccion": 0.3472091695139712,
+      "unidad_correccion": "proporcion_ingreso",
+      "cuentas_scores": 233,
+      "rango_cuantil": 188,
+      "antes": {
+        "cobertura_global": 0.5602973568281938,
+        "cobertura_macro_cuenta": 0.5495601291364003,
+        "ic95_cobertura_macro": [
+          0.5250424737691686,
+          0.5737126715092817
+        ],
+        "ancho_medio": 21342.18524685008,
+        "ancho_mediano": 14368.991441097274,
+        "ancho_macro_cuenta": 21297.559047029405,
+        "interval_score_macro": 53872.12249337526,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "despues": {
+        "cobertura_global": 0.7610132158590308,
+        "cobertura_macro_cuenta": 0.753139628732849,
+        "ic95_cobertura_macro": [
+          0.7297573648103308,
+          0.776875
+        ],
+        "ancho_medio": 31957.80762814796,
+        "ancho_mediano": 24778.369875586843,
+        "ancho_macro_cuenta": 31875.626229839356,
+        "interval_score_macro": 48377.11374858205,
+        "alcanza80_macro": false,
+        "cerca80_macro": false
+      },
+      "artefactos": {
+        "calibracion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\calibracion_6_hgb_proporcion.parquet",
+          "sha256": "18f7d8265b245b35af15acd767c263ebae609a5dc4746fa0611444114bbf56f1"
+        },
+        "validacion": {
+          "ruta": "data\\processed\\berka\\calibracion_historia12_20261213T031917260948Z\\validacion_6_hgb_proporcion.parquet",
+          "sha256": "0bea81d46129e26c3e9fc592b9f9af4bde3f3c80dd5e56baf164b204a9512636"
+        }
+      }
+    }
+  ],
+  "conclusiones": [
+    "0 de 18 variantes alcanzan al menos 80% de cobertura macro en validación.",
+    "5 de 18 variantes quedan entre 77% y 83%.",
+    "Se informa toda variante; no se retoca la corrección después de observar validación."
+  ],
+  "limitaciones": [
+    "División establecida después de exploración previa; no es confirmación independiente.",
+    "Deriva temporal y dependencia: no se garantiza cobertura exacta ni por usuario.",
+    "Una observación por cuenta calibra cobertura marginal, no simultánea de todas las fechas.",
+    "No se ha integrado en la app ni evaluado tiempo hasta meta.",
+    "Prueba y 1998 siguen reservados."
+  ]
+}

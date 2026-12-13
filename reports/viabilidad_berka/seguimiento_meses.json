@@ -1,0 +1,116 @@
+{
+  "ejecutado_utc": "2026-12-13T00:03:16.481353+00:00",
+  "division_sha256": "13d21fd5e5828b4d0a4b44c1bc5e00ea38435e090093d91de0989eed9f0239b9",
+  "fuentes_sha256": {
+    "account.asc": "58d7f50abd72e9b1a5568346f74bb54cd71224ee1db9f09a27d7cac563f38cc6",
+    "trans.asc": "75ab2f39df9d79d79c5c900de90ddd28248b689f214598ac9fa2ff0f574a70d2"
+  },
+  "alcance": "Cuentas de desarrollo elegibles, hasta 1997-12-31. Prueba y 1998 reservados.",
+  "cuentas_elegibles": 1764,
+  "meses_observados": 79942,
+  "detalle": {
+    "solo_entrada": {
+      "meses": 5434,
+      "cuentas": 1757,
+      "meses_borde": 1774,
+      "meses_interiores": 3660,
+      "meses_solo_intereses": 2,
+      "meses_solo_cargos_multas": 0,
+      "operaciones_filas": {
+        "VKLAD": 5535,
+        "": 2587,
+        "PREVOD Z UCTU": 1805
+      },
+      "simbolos_filas": {
+        "": 6253,
+        "UROK": 2587,
+        "DUCHOD": 1087
+      },
+      "consistencia_interna": {
+        "pares": 4493,
+        "exactos": 4083,
+        "tolerancia_010": 4493,
+        "fraccion_tolerancia_010": 1.0
+      },
+      "continuidad_saldo_mes_previo": {
+        "meses_con_cierre_previo_conocido": 3592,
+        "exactos": 3572,
+        "tolerancia_010": 3592,
+        "errores_mayores_010": 0,
+        "fraccion_tolerancia_010": 1.0
+      }
+    },
+    "solo_salida": {
+      "meses": 417,
+      "cuentas": 74,
+      "meses_borde": 9,
+      "meses_interiores": 408,
+      "meses_solo_intereses": 0,
+      "meses_solo_cargos_multas": 74,
+      "operaciones_filas": {
+        "VYBER": 451,
+        "PREVOD NA UCET": 6
+      },
+      "simbolos_filas": {
+        "": 341,
+        "SLUZBY": 80,
+        "SANKC. UROK": 33,
+        "SIPO": 2,
+        "POJISTNE": 1
+      },
+      "consistencia_interna": {
+        "pares": 40,
+        "exactos": 35,
+        "tolerancia_010": 40,
+        "fraccion_tolerancia_010": 1.0
+      },
+      "continuidad_saldo_mes_previo": {
+        "meses_con_cierre_previo_conocido": 330,
+        "exactos": 329,
+        "tolerancia_010": 330,
+        "errores_mayores_010": 0,
+        "fraccion_tolerancia_010": 1.0
+      }
+    }
+  },
+  "cohorte_sensibilidad_continua_95pct_ambos_interiores": 1128,
+  "evidencia_codigo_adicional_vyber": {
+    "filas": 6951,
+    "pares_orden_conocido": 4041,
+    "concuerdan_salida_tolerancia_010": 4041,
+    "concuerdan_entrada_tolerancia_010": 0
+  },
+  "reglas_propuestas": [
+    "Mantener meses con actividad unilateral; cero registrado en un sentido no implica dato faltante.",
+    "Distinguir meses con solo intereses o cargos de actividad con depósitos, transferencias o retiros.",
+    "Conservar huecos completos como desconocidos y ventanas que los atraviesan como no utilizables hasta revisión.",
+    "Revisar discrepancias de saldo y códigos antes de establecer exclusiones.",
+    "Medir cobertura y elegibilidad con información disponible en cada origen predictivo.",
+    "La variable candidata es flujo neto bancario registrado; depósitos no prueban salario ni retiros consumo."
+  ],
+  "diccionario": {
+    "fuente": "https://github.com/jlacko/berka-dataset/blob/master/Financial%20Data%20description.pdf",
+    "PRIJEM": "abono",
+    "VYDAJ": "cargo",
+    "VYBER_tipo": "Código adicional observado, no definido como type en el diccionario; provisionalmente salida.",
+    "VYBER_operacion": "retiro de efectivo",
+    "VKLAD": "depósito de efectivo",
+    "UROK": "interés abonado",
+    "DUCHOD": "pensión",
+    "SLUZBY": "cargo por extracto"
+  },
+  "decision": "seguir_eda_con_condiciones",
+  "conclusiones": [
+    "Hay suficientes cuentas y meses para seguir con el EDA completo en desarrollo.",
+    "Los meses unilaterales presentan depósitos, transferencias y retiros, además de intereses y cargos.",
+    "Los contrastes de saldo evaluables son compatibles con actividad unilateral registrada.",
+    "El umbral de ambos sentidos es una heurística de actividad, no prueba de integridad del dato.",
+    "Conservar la cohorte amplia y mostrar la cohorte estricta solo como sensibilidad."
+  ],
+  "limitaciones": [
+    "La consistencia de saldo no demuestra ausencia de transacciones omitidas que se compensen.",
+    "La reconstrucción monótona solo aplica a meses de un único sentido positivo.",
+    "La tolerancia de 0.10 es diagnóstica; también se informa igualdad exacta.",
+    "Criterio original de 95% agregado conservado en resultado.json; una sensibilidad no lo reemplaza."
+  ]
+}

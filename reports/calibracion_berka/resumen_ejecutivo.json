@@ -1,0 +1,369 @@
+{
+  "fuente_sha256": "cfad7a006bcea90bfdc07d105019d70e2102d496140f6c60f8ee4cebd175b5f6",
+  "division_sha256": "81d6c10f4da19de1d37dd1ce1c67e2c349b288142b55c0c2ecfb24859085c476",
+  "codigo_auditoria_sha256": "944510de7532a2ae1e16ee744d3dd7442104c6c855228c782d0d011d9aed6038",
+  "decision": "No habilitar todavía intervalos del 80% en la app; definir un siguiente experimento sin reajustar con validación.",
+  "auditoria": {
+    "variantes_verificadas": 18,
+    "registros_verificados": 160308,
+    "division_disjunta": true,
+    "correcciones_reproducidas": true,
+    "validacion_solo_1997": true
+  },
+  "resultados": [
+    {
+      "historia": 3,
+      "horizonte": 1,
+      "metodo": "hgb_absoluto",
+      "cuentas_calibracion": 386,
+      "cuentas_validacion": 841,
+      "cobertura_antes": 0.7074470713590809,
+      "cobertura_despues": 0.7715849251818335,
+      "ic95_despues": [
+        0.7601771612421135,
+        0.7828717401636545
+      ],
+      "ancho_mediano_antes": 9050.44139414547,
+      "ancho_mediano_despues": 10057.406166566378,
+      "interval_score_antes": 28138.133654631547,
+      "interval_score_despues": 27864.048720480474,
+      "alcanza80": false,
+      "cerca80": true
+    },
+    {
+      "historia": 3,
+      "horizonte": 1,
+      "metodo": "hgb_proporcion",
+      "cuentas_calibracion": 386,
+      "cuentas_validacion": 841,
+      "cobertura_antes": 0.7037476857928702,
+      "cobertura_despues": 0.7974612783174019,
+      "ic95_despues": [
+        0.7864029993325475,
+        0.8080116864242904
+      ],
+      "ancho_mediano_antes": 9137.831406521842,
+      "ancho_mediano_despues": 11380.392683122334,
+      "interval_score_antes": 29756.262033646715,
+      "interval_score_despues": 29328.56698523858,
+      "alcanza80": false,
+      "cerca80": true
+    },
+    {
+      "historia": 3,
+      "horizonte": 3,
+      "metodo": "hgb_absoluto",
+      "cuentas_calibracion": 352,
+      "cuentas_validacion": 812,
+      "cobertura_antes": 0.6664213386504028,
+      "cobertura_despues": 0.7644860817890375,
+      "ic95_despues": [
+        0.7498633469192275,
+        0.7778483951051686
+      ],
+      "ancho_mediano_antes": 13485.267803299459,
+      "ancho_mediano_despues": 16322.0935078736,
+      "interval_score_antes": 37097.81026173998,
+      "interval_score_despues": 35975.16966579027,
+      "alcanza80": false,
+      "cerca80": false
+    },
+    {
+      "historia": 3,
+      "horizonte": 3,
+      "metodo": "hgb_proporcion",
+      "cuentas_calibracion": 352,
+      "cuentas_validacion": 812,
+      "cobertura_antes": 0.667481331613105,
+      "cobertura_despues": 0.7680355188052231,
+      "ic95_despues": [
+        0.7546438711979044,
+        0.7814823652162014
+      ],
+      "ancho_mediano_antes": 13411.572023540455,
+      "ancho_mediano_despues": 17551.040050374064,
+      "interval_score_antes": 38106.2104626614,
+      "interval_score_despues": 37025.34783981508,
+      "alcanza80": false,
+      "cerca80": false
+    },
+    {
+      "historia": 3,
+      "horizonte": 6,
+      "metodo": "hgb_absoluto",
+      "cuentas_calibracion": 309,
+      "cuentas_validacion": 765,
+      "cobertura_antes": 0.6412760659819483,
+      "cobertura_despues": 0.716931216931217,
+      "ic95_despues": [
+        0.6973448490507314,
+        0.7356558512293806
+      ],
+      "ancho_mediano_antes": 16975.783577748865,
+      "ancho_mediano_despues": 19437.267058998666,
+      "interval_score_antes": 45201.016518386656,
+      "interval_score_despues": 43721.11179024557,
+      "alcanza80": false,
+      "cerca80": false
+    },
+    {
+      "historia": 3,
+      "horizonte": 6,
+      "metodo": "hgb_proporcion",
+      "cuentas_calibracion": 309,
+      "cuentas_validacion": 765,
+      "cobertura_antes": 0.6727762215997509,
+      "cobertura_despues": 0.7399875505757859,
+      "ic95_despues": [
+        0.7191318860877686,
+        0.7589489573607221
+      ],
+      "ancho_mediano_antes": 17770.831845434237,
+      "ancho_mediano_despues": 20898.86757975262,
+      "interval_score_antes": 46423.67581954624,
+      "interval_score_despues": 45445.325174998405,
+      "alcanza80": false,
+      "cerca80": false
+    },
+    {
+      "historia": 6,
+      "horizonte": 1,
+      "metodo": "hgb_absoluto",
+      "cuentas_calibracion": 331,
+      "cuentas_validacion": 797,
+      "cobertura_antes": 0.7290415356287376,
+      "cobertura_despues": 0.7725354911364948,
+      "ic95_despues": [
+        0.7613944223558404,
+        0.7835080268086856
+      ],
+      "ancho_mediano_antes": 8992.773914374611,
+      "ancho_mediano_despues": 9609.98866208889,
+      "interval_score_antes": 27246.139933963474,
+      "interval_score_despues": 27109.258017909375,
+      "alcanza80": false,
+      "cerca80": true
+    },
+    {
+      "historia": 6,
+      "horizonte": 1,
+      "metodo": "hgb_proporcion",
+      "cuentas_calibracion": 331,
+      "cuentas_validacion": 797,
+      "cobertura_antes": 0.7013689503024508,
+      "cobertura_despues": 0.7571628183610618,
+      "ic95_despues": [
+        0.7454059550515008,
+        0.7681418267185205
+      ],
+      "ancho_mediano_antes": 8961.596746803469,
+      "ancho_mediano_despues": 10089.186852629615,
+      "interval_score_antes": 29098.88850543813,
+      "interval_score_despues": 28725.993634831848,
+      "alcanza80": false,
+      "cerca80": false
+    },
+    {
+      "historia": 6,
+      "horizonte": 3,
+      "metodo": "hgb_absoluto",
+      "cuentas_calibracion": 309,
+      "cuentas_validacion": 765,
+      "cobertura_antes": 0.6534562713974478,
+      "cobertura_despues": 0.7507028737420894,
+      "ic95_despues": [
+        0.736905514057475,
+        0.7645226294221392
+      ],
+      "ancho_mediano_antes": 13059.037818399564,
+      "ancho_mediano_despues": 15494.193251327488,
+      "interval_score_antes": 37278.92507589543,
+      "interval_score_despues": 36135.43799563137,
+      "alcanza80": false,
+      "cerca80": false
+    },
+    {
+      "historia": 6,
+      "horizonte": 3,
+      "metodo": "hgb_proporcion",
+      "cuentas_calibracion": 309,
+      "cuentas_validacion": 765,
+      "cobertura_antes": 0.6548132586367881,
+      "cobertura_despues": 0.7521091399522771,
+      "ic95_despues": [
+        0.7377201991907875,
+        0.7658541861188921
+      ],
+      "ancho_mediano_antes": 13095.382111098099,
+      "ancho_mediano_despues": 16946.13583784616,
+      "interval_score_antes": 39012.39543415305,
+      "interval_score_despues": 37596.67483243435,
+      "alcanza80": false,
+      "cerca80": false
+    },
+    {
+      "historia": 6,
+      "horizonte": 6,
+      "metodo": "hgb_absoluto",
+      "cuentas_calibracion": 271,
+      "cuentas_validacion": 734,
+      "cobertura_antes": 0.6178538990528091,
+      "cobertura_despues": 0.7231964447904503,
+      "ic95_despues": [
+        0.7023460814843648,
+        0.7428546289087842
+      ],
+      "ancho_mediano_antes": 16237.023855124586,
+      "ancho_mediano_despues": 19472.23796755119,
+      "interval_score_antes": 46134.537708110336,
+      "interval_score_despues": 44095.35218989843,
+      "alcanza80": false,
+      "cerca80": false
+    },
+    {
+      "historia": 6,
+      "horizonte": 6,
+      "metodo": "hgb_proporcion",
+      "cuentas_calibracion": 271,
+      "cuentas_validacion": 734,
+      "cobertura_antes": 0.6304787855196573,
+      "cobertura_despues": 0.7175068119891008,
+      "ic95_despues": [
+        0.695919050862852,
+        0.7381714674970805
+      ],
+      "ancho_mediano_antes": 16631.06772956862,
+      "ancho_mediano_despues": 20831.331844521286,
+      "interval_score_antes": 47260.60600635255,
+      "interval_score_despues": 45253.333801703266,
+      "alcanza80": false,
+      "cerca80": false
+    },
+    {
+      "historia": 12,
+      "horizonte": 1,
+      "metodo": "hgb_absoluto",
+      "cuentas_calibracion": 265,
+      "cuentas_validacion": 704,
+      "cobertura_antes": 0.6878789416076349,
+      "cobertura_despues": 0.7568124426078972,
+      "ic95_despues": [
+        0.7416775596365439,
+        0.7716578375065591
+      ],
+      "ancho_mediano_antes": 8547.204793466102,
+      "ancho_mediano_despues": 9726.950931073277,
+      "interval_score_antes": 29135.98246678896,
+      "interval_score_despues": 28710.68492542956,
+      "alcanza80": false,
+      "cerca80": false
+    },
+    {
+      "historia": 12,
+      "horizonte": 1,
+      "metodo": "hgb_proporcion",
+      "cuentas_calibracion": 265,
+      "cuentas_validacion": 704,
+      "cobertura_antes": 0.6930916305916306,
+      "cobertura_despues": 0.7887935257608553,
+      "ic95_despues": [
+        0.7741618267701363,
+        0.8022231023198707
+      ],
+      "ancho_mediano_antes": 9074.23757344817,
+      "ancho_mediano_despues": 11415.188477856376,
+      "interval_score_antes": 29777.184287052398,
+      "interval_score_despues": 29264.919861689137,
+      "alcanza80": false,
+      "cerca80": true
+    },
+    {
+      "historia": 12,
+      "horizonte": 3,
+      "metodo": "hgb_absoluto",
+      "cuentas_calibracion": 251,
+      "cuentas_validacion": 662,
+      "cobertura_antes": 0.6667979427420515,
+      "cobertura_despues": 0.750915935357023,
+      "ic95_despues": [
+        0.7348301203663742,
+        0.7676800999856136
+      ],
+      "ancho_mediano_antes": 13592.398918178389,
+      "ancho_mediano_despues": 15659.702920203876,
+      "interval_score_antes": 38033.10185552421,
+      "interval_score_despues": 37112.62826600801,
+      "alcanza80": false,
+      "cerca80": false
+    },
+    {
+      "historia": 12,
+      "horizonte": 3,
+      "metodo": "hgb_proporcion",
+      "cuentas_calibracion": 251,
+      "cuentas_validacion": 662,
+      "cobertura_antes": 0.6515573298805928,
+      "cobertura_despues": 0.7740307150050352,
+      "ic95_despues": [
+        0.7579347845633722,
+        0.7905674393372657
+      ],
+      "ancho_mediano_antes": 13105.440304920643,
+      "ancho_mediano_despues": 18046.170348973425,
+      "interval_score_antes": 39301.12959796442,
+      "interval_score_despues": 37878.411402580474,
+      "alcanza80": false,
+      "cerca80": true
+    },
+    {
+      "historia": 12,
+      "horizonte": 6,
+      "metodo": "hgb_absoluto",
+      "cuentas_calibracion": 233,
+      "cuentas_validacion": 590,
+      "cobertura_antes": 0.5601654560129137,
+      "cobertura_despues": 0.6983817594834545,
+      "ic95_despues": [
+        0.6730280468119452,
+        0.7221957223567393
+      ],
+      "ancho_mediano_antes": 14931.419060518685,
+      "ancho_mediano_despues": 19153.720743377078,
+      "interval_score_antes": 48866.0373271555,
+      "interval_score_despues": 45327.05992559066,
+      "alcanza80": false,
+      "cerca80": false
+    },
+    {
+      "historia": 12,
+      "horizonte": 6,
+      "metodo": "hgb_proporcion",
+      "cuentas_calibracion": 233,
+      "cuentas_validacion": 590,
+      "cobertura_antes": 0.5495601291364003,
+      "cobertura_despues": 0.753139628732849,
+      "ic95_despues": [
+        0.7297573648103308,
+        0.776875
+      ],
+      "ancho_mediano_antes": 14368.991441097274,
+      "ancho_mediano_despues": 24778.369875586843,
+      "interval_score_antes": 53872.12249337526,
+      "interval_score_despues": 48377.11374858205,
+      "alcanza80": false,
+      "cerca80": false
+    }
+  ],
+  "conclusiones": [
+    "0 de 18 variantes alcanzan al menos 80% de cobertura macro en validación.",
+    "5 de 18 variantes quedan entre 77% y 83%.",
+    "Se informa toda variante; no se retoca la corrección después de observar validación."
+  ],
+  "limitaciones": [
+    "División establecida después de exploración previa; no es confirmación independiente.",
+    "Deriva temporal y dependencia: no se garantiza cobertura exacta ni por usuario.",
+    "Una observación por cuenta calibra cobertura marginal, no simultánea de todas las fechas.",
+    "No se ha integrado en la app ni evaluado tiempo hasta meta.",
+    "Prueba y 1998 siguen reservados."
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "conclusiones_fuente_sha256": "08314f3b21880b299b2e072f8e4e7cd191d64ce64eea0f562fd081e82a819c1d",
+  "auditoria": {
+    "filas_de_metricas_verificadas": 264,
+    "observaciones_de_predicciones_verificadas": 109277,
+    "cuentas_solo_validacion": true,
+    "objetivos_hasta_1997": true,
+    "predicciones_12_24_comunes_identicas": true
+  },
+  "resultados_cohortes_propias": [
+    {
+      "historia_meses": 3,
+      "horizonte_meses": 1,
+      "modelo": "hgb_absoluto",
+      "mejor_referencia": "cero",
+      "mae_modelo": 5516.043871558371,
+      "mae_referencia": 6657.286865113681,
+      "mejora_pct": 17.142764262357225,
+      "cuentas": 841,
+      "ejemplos": 9073,
+      "diferencia_bootstrap": {
+        "diferencia_mae": -1141.2429935553105,
+        "ic95": [
+          -1280.2539771736733,
+          -1011.36553227523
+        ],
+        "proporcion_repeticiones_a_mejor": 1.0,
+        "cuentas": 841,
+        "metrica": "MAE macro por cuenta"
+      }
+    },
+    {
+      "historia_meses": 3,
+      "horizonte_meses": 3,
+      "modelo": "hgb_absoluto",
+      "mejor_referencia": "cero",
+      "mae_modelo": 7648.478509785529,
+      "mae_referencia": 8973.73258811283,
+      "mejora_pct": 14.768147649984764,
+      "cuentas": 812,
+      "ejemplos": 7408,
+      "diferencia_bootstrap": {
+        "diferencia_mae": -1325.2540783273025,
+        "ic95": [
+          -1504.461753382465,
+          -1157.1294282661956
+        ],
+        "proporcion_repeticiones_a_mejor": 1.0,
+        "cuentas": 812,
+        "metrica": "MAE macro por cuenta"
+      }
+    },
+    {
+      "historia_meses": 3,
+      "horizonte_meses": 6,
+      "modelo": "hgb_absoluto",
+      "mejor_referencia": "cero",
+      "mae_modelo": 9309.345797323393,
+      "mae_referencia": 10671.776853719266,
+      "mejora_pct": 12.766674894640872,
+      "cuentas": 765,
+      "ejemplos": 5028,
+      "diferencia_bootstrap": {
+        "diferencia_mae": -1362.4310563958743,
+        "ic95": [
+          -1567.8526492173319,
+          -1158.23817477697
+        ],
+        "proporcion_repeticiones_a_mejor": 1.0,
+        "cuentas": 765,
+        "metrica": "MAE macro por cuenta"
+      }
+    },
+    {
+      "historia_meses": 6,
+      "horizonte_meses": 1,
+      "modelo": "hgb_absoluto",
+      "mejor_referencia": "cero",
+      "mae_modelo": 5468.465862450879,
+      "mae_referencia": 6532.793952307626,
+      "mejora_pct": 16.292081116086422,
+      "cuentas": 797,
+      "ejemplos": 8447,
+      "diferencia_bootstrap": {
+        "diferencia_mae": -1064.3280898567468,
+        "ic95": [
+          -1177.3207252319858,
+          -950.5633646018309
+        ],
+        "proporcion_repeticiones_a_mejor": 1.0,
+        "cuentas": 797,
+        "metrica": "MAE macro por cuenta"
+      }
+    },
+    {
+      "historia_meses": 6,
+      "horizonte_meses": 3,
+      "modelo": "hgb_absoluto",
+      "mejor_referencia": "cero",
+      "mae_modelo": 7598.066457273676,
+      "mae_referencia": 8992.40642701525,
+      "mejora_pct": 15.505749001209034,
+      "cuentas": 765,
+      "ejemplos": 6872,
+      "diferencia_bootstrap": {
+        "diferencia_mae": -1394.3399697415746,
+        "ic95": [
+          -1586.8666042699726,
+          -1206.5369957524867
+        ],
+        "proporcion_repeticiones_a_mejor": 1.0,
+        "cuentas": 765,
+        "metrica": "MAE macro por cuenta"
+      }
+    },
+    {
+      "historia_meses": 6,
+      "horizonte_meses": 6,
+      "modelo": "hgb_absoluto",
+      "mejor_referencia": "cero",
+      "mae_modelo": 9359.18126740389,
+      "mae_referencia": 10739.628497794214,
+      "mejora_pct": 12.853770786148244,
+      "cuentas": 734,
+      "ejemplos": 4609,
+      "diferencia_bootstrap": {
+        "diferencia_mae": -1380.447230390324,
+        "ic95": [
+          -1640.680439970491,
+          -1126.446516379605
+        ],
+        "proporcion_repeticiones_a_mejor": 1.0,
+        "cuentas": 734,
+        "metrica": "MAE macro por cuenta"
+      }
+    },
+    {
+      "historia_meses": 12,
+      "horizonte_meses": 1,
+      "modelo": "hgb_absoluto",
+      "mejor_referencia": "cero",
+      "mae_modelo": 5682.103404215458,
+      "mae_referencia": 6686.798962417396,
+      "mejora_pct": 15.025060030199011,
+      "cuentas": 704,
+      "ejemplos": 6928,
+      "diferencia_bootstrap": {
+        "diferencia_mae": -1004.6955582019389,
+        "ic95": [
+          -1139.7174365595454,
+          -869.581791370653
+        ],
+        "proporcion_repeticiones_a_mejor": 1.0,
+        "cuentas": 704,
+        "metrica": "MAE macro por cuenta"
+      }
+    },
+    {
+      "historia_meses": 12,
+      "horizonte_meses": 3,
+      "modelo": "hgb_absoluto",
+      "mejor_referencia": "cero",
+      "mae_modelo": 7707.139464657703,
+      "mae_referencia": 9043.71561675778,
+      "mejora_pct": 14.779059943276351,
+      "cuentas": 662,
+      "ejemplos": 5541,
+      "diferencia_bootstrap": {
+        "diferencia_mae": -1336.5761521000784,
+        "ic95": [
+          -1569.295012630571,
+          -1112.64206893324
+        ],
+        "proporcion_repeticiones_a_mejor": 1.0,
+        "cuentas": 662,
+        "metrica": "MAE macro por cuenta"
+      }
+    },
+    {
+      "historia_meses": 12,
+      "horizonte_meses": 6,
+      "modelo": "hgb_absoluto",
+      "mejor_referencia": "cero",
+      "mae_modelo": 9409.870308180423,
+      "mae_referencia": 10818.239668684422,
+      "mejora_pct": 13.018470690576478,
+      "cuentas": 590,
+      "ejemplos": 3632,
+      "diferencia_bootstrap": {
+        "diferencia_mae": -1408.369360503997,
+        "ic95": [
+          -1692.6561391029356,
+          -1098.725262980548
+        ],
+        "proporcion_repeticiones_a_mejor": 1.0,
+        "cuentas": 590,
+        "metrica": "MAE macro por cuenta"
+      }
+    }
+  ],
+  "minimos_exploratorios": [
+    {
+      "cohorte": "propia",
+      "horizonte": 1,
+      "metodo": "ridge_absoluto",
+      "minima_historia_favorable_exploratoria": 6
+    },
+    {
+      "cohorte": "propia",
+      "horizonte": 1,
+      "metodo": "ridge_proporcion",
+      "minima_historia_favorable_exploratoria": null
+    },
+    {
+      "cohorte": "propia",
+      "horizonte": 1,
+      "metodo": "hgb_absoluto",
+      "minima_historia_favorable_exploratoria": 3
+    },
+    {
+      "cohorte": "propia",
+      "horizonte": 1,
+      "metodo": "hgb_proporcion",
+      "minima_historia_favorable_exploratoria": 3
+    },
+    {
+      "cohorte": "propia",
+      "horizonte": 3,
+      "metodo": "ridge_absoluto",
+      "minima_historia_favorable_exploratoria": 3
+    },
+    {
+      "cohorte": "propia",
+      "horizonte": 3,
+      "metodo": "ridge_proporcion",
+      "minima_historia_favorable_exploratoria": null
+    },
+    {
+      "cohorte": "propia",
+      "horizonte": 3,
+      "metodo": "hgb_absoluto",
+      "minima_historia_favorable_exploratoria": 3
+    },
+    {
+      "cohorte": "propia",
+      "horizonte": 3,
+      "metodo": "hgb_proporcion",
+      "minima_historia_favorable_exploratoria": 3
+    },
+    {
+      "cohorte": "propia",
+      "horizonte": 6,
+      "metodo": "ridge_absoluto",
+      "minima_historia_favorable_exploratoria": 3
+    },
+    {
+      "cohorte": "propia",
+      "horizonte": 6,
+      "metodo": "ridge_proporcion",
+      "minima_historia_favorable_exploratoria": null
+    },
+    {
+      "cohorte": "propia",
+      "horizonte": 6,
+      "metodo": "hgb_absoluto",
+      "minima_historia_favorable_exploratoria": 3
+    },
+    {
+      "cohorte": "propia",
+      "horizonte": 6,
+      "metodo": "hgb_proporcion",
+      "minima_historia_favorable_exploratoria": 3
+    },
+    {
+      "cohorte": "comun",
+      "horizonte": 1,
+      "metodo": "ridge_absoluto",
+      "minima_historia_favorable_exploratoria": 3
+    },
+    {
+      "cohorte": "comun",
+      "horizonte": 1,
+      "metodo": "ridge_proporcion",
+      "minima_historia_favorable_exploratoria": null
+    },
+    {
+      "cohorte": "comun",
+      "horizonte": 1,
+      "metodo": "hgb_absoluto",
+      "minima_historia_favorable_exploratoria": 3
+    },
+    {
+      "cohorte": "comun",
+      "horizonte": 1,
+      "metodo": "hgb_proporcion",
+      "minima_historia_favorable_exploratoria": 3
+    },
+    {
+      "cohorte": "comun",
+      "horizonte": 3,
+      "metodo": "ridge_absoluto",
+      "minima_historia_favorable_exploratoria": 3
+    },
+    {
+      "cohorte": "comun",
+      "horizonte": 3,
+      "metodo": "ridge_proporcion",
+      "minima_historia_favorable_exploratoria": null
+    },
+    {
+      "cohorte": "comun",
+      "horizonte": 3,
+      "metodo": "hgb_absoluto",
+      "minima_historia_favorable_exploratoria": 3
+    },
+    {
+      "cohorte": "comun",
+      "horizonte": 3,
+      "metodo": "hgb_proporcion",
+      "minima_historia_favorable_exploratoria": 3
+    },
+    {
+      "cohorte": "comun",
+      "horizonte": 6,
+      "metodo": "ridge_absoluto",
+      "minima_historia_favorable_exploratoria": 3
+    },
+    {
+      "cohorte": "comun",
+      "horizonte": 6,
+      "metodo": "ridge_proporcion",
+      "minima_historia_favorable_exploratoria": null
+    },
+    {
+      "cohorte": "comun",
+      "horizonte": 6,
+      "metodo": "hgb_absoluto",
+      "minima_historia_favorable_exploratoria": 3
+    },
+    {
+      "cohorte": "comun",
+      "horizonte": 6,
+      "metodo": "hgb_proporcion",
+      "minima_historia_favorable_exploratoria": 3
+    }
+  ],
+  "conclusiones": [
+    "Gradient boosting muestra mejora exploratoria desde 3 meses en los tres horizontes y ambas representaciones.",
+    "Las predicciones de 12 y 24 meses coinciden en cohortes comunes y parámetros fijos.",
+    "Con más historial no hay mejora monótona garantizada; las cohortes propias cambian de población.",
+    "No trasladar estos resultados a Colombia ni interpretar flujo bancario como ahorro real completo."
+  ],
+  "decision": "Conservar candidatos de 3,6,12 meses para evaluación posterior; todavía no integrar ni fijar un modelo de producción.",
+  "pendiente": "Calibración separada, ficha de aplicación y protocolo final antes de abrir prueba o 1998.",
+  "limitaciones": [
+    "Validación reutilizada; selección y múltiples comparaciones, sin confirmación independiente.",
+    "Historia disponible no equivale a antigüedad de usuario; cohorte común contiene cuentas maduras.",
+    "Cohortes propias cambian población y entrenamiento; usar análisis común para comparación controlada.",
+    "No se demuestra transferencia a Colombia, cobertura calibrada ni tiempo hasta meta.",
+    "Prueba y 1998 siguen excluidos."
+  ]
+}

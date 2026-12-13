@@ -107,7 +107,7 @@ def test_migracion_v1_preserva_importes_y_perfiles(tmp_path):
     r=Repositorio(path)
     m=r.listar_movimientos(1)[0]
     assert (m.monto,m.monto_original,m.moneda_original)==(1234,1234,"INR")
-    assert r.version_esquema==2
+    assert r.version_esquema==5
     r.cerrar()
     r=Repositorio(path)
     assert len(r.listar_movimientos(1))==1

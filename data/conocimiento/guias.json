@@ -1,0 +1,165 @@
+[
+  {
+    "id": "presupuesto",
+    "titulo": "Empezar un presupuesto con tus registros",
+    "entidad": "Federal Trade Commission (FTC)",
+    "url": "https://consumidor.gov/su-dinero/como-hacer-un-presupuesto",
+    "consultado": "2026-12-13",
+    "etiquetas": [
+      "presupuesto",
+      "ingresos",
+      "gastos",
+      "organizar",
+      "dinero",
+      "finanzas",
+      "ahorrar"
+    ],
+    "explicacion": "Anota ingresos y gastos, revisa lo que puedes pagar y reserva una parte para ahorro. Compara el presupuesto con lo ocurrido para corregirlo. Un registro parcial puede omitir obligaciones.",
+    "limites": "Orientación educativa general; adapta el plan a tus obligaciones y capacidad real."
+  },
+  {
+    "id": "503020",
+    "titulo": "Distribución 50/30/20 como ejemplo de presupuesto",
+    "entidad": "Consumer Financial Protection Bureau (CFPB)",
+    "url": "https://files.consumerfinance.gov/f/documents/cfpb_building_block_activities_analyzing-budgets_guide.pdf",
+    "consultado": "2026-12-13",
+    "etiquetas": [
+      "50",
+      "30",
+      "20",
+      "distribuir",
+      "dividir",
+      "repartir",
+      "sueldo",
+      "salario",
+      "ingreso",
+      "porcentaje"
+    ],
+    "explicacion": "Una referencia educativa distribuye 50% del ingreso neto para necesidades, 30% para deseos y 20% para metas de ahorro. Los porcentajes son un punto de partida para revisar prioridades, no una obligación ni una garantía.",
+    "limites": "Clasificar necesidades y deseos depende del contexto. No recortes alimentación, salud o vivienda para encajar a la fuerza."
+  },
+  {
+    "id": "emergencias",
+    "titulo": "Preparar un fondo para imprevistos",
+    "entidad": "CONDUSEF, Gobierno de México",
+    "url": "https://www.gob.mx/condusef/es/articulos/fondo-de-emergencia-tu-mejor-aliado-en-los-momentos-dificiles",
+    "consultado": "2026-12-13",
+    "etiquetas": [
+      "emergencia",
+      "imprevisto",
+      "fondo",
+      "ahorro",
+      "seguridad"
+    ],
+    "explicacion": "Un fondo de emergencia permite afrontar imprevistos. Es importante poder disponer del dinero cuando se necesite y considerar seguridad y liquidez. El objetivo debe ajustarse a tus gastos, estabilidad de ingresos y responsabilidades.",
+    "limites": "Referencia de educación financiera de México, no recomendación de un producto colombiano ni rendimiento prometido."
+  },
+  {
+    "id": "credito",
+    "titulo": "Capital, intereses y amortización de un préstamo",
+    "entidad": "CFPB",
+    "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-could-it-affect-my-auto-loan-en-771/",
+    "consultado": "2026-12-13",
+    "etiquetas": [
+      "prestamo",
+      "credito",
+      "hipoteca",
+      "vivienda",
+      "cuota",
+      "amortizacion",
+      "interes",
+      "tasa",
+      "efectiva",
+      "plazo"
+    ],
+    "explicacion": "Amortizar significa devolver capital mediante pagos. Una cuota puede incluir capital e intereses; el interés se calcula sobre el saldo pendiente según las condiciones del contrato. El simulador muestra un préstamo de cuota fija, sin seguros ni comisiones.",
+    "limites": "La ficha explica un concepto general a partir de una fuente sobre préstamos de vehículo; no fija condiciones de vivienda colombiana. Pide tasa efectiva y verifica costos adicionales con la entidad."
+  },
+  {
+    "id": "uvr",
+    "titulo": "Por qué UVR y pesos no son la misma simulación",
+    "entidad": "Banco de la República, Colombia",
+    "url": "https://www.banrep.gov.co/sites/default/files/SCE_GT_UVR_Ficha_metodologica_V3.pdf",
+    "consultado": "2026-12-13",
+    "etiquetas": [
+      "uvr",
+      "inflacion",
+      "vivienda",
+      "pesos",
+      "hipotecario"
+    ],
+    "explicacion": "La UVR es una unidad de cuenta que se actualiza con el IPC. El valor equivalente en pesos puede variar; por eso una simulación de cuota fija en pesos no representa un crédito en UVR.",
+    "limites": "Este simulador no proyecta IPC ni UVR y no usa tasas comerciales actuales."
+  },
+  {
+    "id": "tasas",
+    "titulo": "Tasa efectiva anual y mensual",
+    "entidad": "Superintendencia Financiera de Colombia",
+    "url": "https://www.superfinanciera.gov.co/preguntas-frecuentes/12/12-tasas-de-interes/",
+    "consultado": "2026-12-13",
+    "etiquetas": [
+      "tasa",
+      "tasas",
+      "efectiva",
+      "anual",
+      "mensual",
+      "convertir",
+      "interes"
+    ],
+    "explicacion": "Una tasa efectiva debe indicar el periodo al que corresponde. Para comparar una tasa anual y una mensual se requiere convertirlas a periodos equivalentes. En el simulador: tasa mensual = (1 + tasa efectiva anual) elevada a 1/12, menos 1; no se divide la EA simplemente entre doce.",
+    "limites": "No confundas una tasa nominal con una efectiva. Esta ficha no ofrece tasas actuales ni incluye seguros o comisiones."
+  },
+  {
+    "id": "seguimiento_chase",
+    "titulo": "Revisar el presupuesto y detectar límites cercanos",
+    "entidad": "Chase · JPMorgan Chase",
+    "url": "https://www.chase.com/personal/banking/education/budgeting-saving/how-to-stick-to-a-budget",
+    "consultado": "2026-12-13",
+    "etiquetas": [
+      "presupuesto",
+      "limite",
+      "alerta",
+      "gastos",
+      "seguimiento",
+      "chase",
+      "jpmorgan"
+    ],
+    "explicacion": "Definir metas alcanzables y revisar el gasto ayuda a sostener un presupuesto. Las herramientas de seguimiento y avisos pueden ayudar a detectar que se acerca un límite antes de sobrepasarlo. Ajusta el plan cuando cambian tus ingresos u obligaciones.",
+    "limites": "Fuente bancaria estadounidense; no es aval de esta app. El umbral del 80% lo configura la aplicación, no lo prescribe esta fuente."
+  },
+  {
+    "id": "estudiantes_duke",
+    "titulo": "Presupuesto de estudiante e ingresos irregulares",
+    "entidad": "Duke University · Office of Student Loans & Personal Finance",
+    "url": "https://personalfinance.duke.edu/finances-school/budgeting-school/",
+    "consultado": "2026-12-13",
+    "etiquetas": [
+      "duke",
+      "estudiante",
+      "beca",
+      "irregular",
+      "presupuesto",
+      "universidad"
+    ],
+    "explicacion": "Identifica de dónde viene el dinero y cuándo estará disponible. Si recibes una suma para varios meses, planifica cuánto puedes usar cada mes. Incluye gastos esenciales, ahorro e imprevistos, y compara el plan con tus gastos reales periódicamente.",
+    "limites": "Contexto estudiantil estadounidense. Una beca o un préstamo no equivale automáticamente a salario; no trasladar impuestos o reglas de ayudas a Colombia."
+  },
+  {
+    "id": "atencion_stanford",
+    "titulo": "Prestar atención al flujo de dinero",
+    "entidad": "Stanford University · Student Affairs / Mind Over Money",
+    "url": "https://studentaffairs.stanford.edu/tip-month-take-care-financial-health",
+    "consultado": "2026-12-13",
+    "etiquetas": [
+      "stanford",
+      "habito",
+      "finanzas",
+      "salud",
+      "gastos",
+      "dinero",
+      "plan"
+    ],
+    "explicacion": "Empezar por observar cómo gastas permite construir un plan de gasto consciente. Conocer tu flujo de dinero ayuda a conectar decisiones cotidianas con objetivos personales y a buscar apoyo cuando lo necesitas.",
+    "limites": "Educación general de bienestar financiero; no predice resultados ni valida un modelo personal de IA."
+  }
+]

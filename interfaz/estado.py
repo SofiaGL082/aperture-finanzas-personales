@@ -1,121 +1,123 @@
-"""Estado compartido de la interfaz: conexión a la base y usuario activo.
-
-Las páginas piden aquí el repositorio y el usuario; nunca abren la base
-por su cuenta.
-"""
-
+"""Sesión autenticada y ejemplo aislado; ninguna página elige un usuario global."""
 from __future__ import annotations
-
 import os
 from datetime import date
-
 import streamlit as st
-
 from core.config import ruta_base_datos
-from core.dominio import Usuario
-from core.monedas import MONEDAS_INICIALES
-from core.importadores import demo
 from core.repositorio import Repositorio
-
-CLAVE_USUARIO = "usuario_id"
-
+from core.autenticacion import Autenticacion,RepositorioPersonal
+from core.monedas import MONEDAS_INICIALES
+from core.dominio import Meta
 
 @st.cache_resource
-def repo() -> Repositorio:
-    return Repositorio(ruta_base_datos())
+def _base():
+    return Repositorio(ruta_base_datos()) # esquema v5: identidad y sesiones
 
-
-def hoy() -> date:
-    """Fecha de referencia. FINTWIN_HOY=AAAA-MM-DD la fija para ensayar la demo."""
-    valor = os.environ.get("FINTWIN_HOY")
+def hoy():
+    valor=os.environ.get('FINTWIN_HOY')
     return date.fromisoformat(valor) if valor else date.today()
 
+def usuario_actual():
+    if st.session_state.get('_modo_demo'):
+        r=st.session_state.get('_demo_repo')
+        return r.obtener_usuario(st.session_state['_demo_uid']) if r else None
+    return Autenticacion(_base()).usuario(st.session_state.get('_sesion_token'))
 
-def usuario_actual() -> Usuario | None:
-    usuarios = repo().listar_usuarios()
-    if not usuarios:
-        return None
-    ids = [u.id for u in usuarios]
-    if st.session_state.get(CLAVE_USUARIO) not in ids:
-        st.session_state[CLAVE_USUARIO] = ids[0]
-    return next(u for u in usuarios if u.id == st.session_state[CLAVE_USUARIO])
+def repo():
+    if usuario_actual() is None:raise PermissionError('Inicia sesión para acceder a tus datos.')
+    base=st.session_state['_demo_repo'] if st.session_state.get('_modo_demo') else _base()
+    return RepositorioPersonal(base,usuario_actual)
 
+def _limpiar():
+    demo=st.session_state.get('_demo_repo')
+    if demo:demo.cerrar()
+    for clave in list(st.session_state):del st.session_state[clave]
 
-def _crear_usuario() -> None:
-    nombre = st.session_state.get("nuevo_usuario_nombre", "").strip()
-    if not nombre:
-        st.session_state["_aviso_usuario"] = "Escribe un nombre para crear el usuario."
+def _salir():
+    Autenticacion(_base()).salir(st.session_state.get('_sesion_token'))
+    _limpiar()
+
+def _ejemplo(tipo="cop"):
+    _salir()
+    from core.asistente import preparar_movimientos,confirmar
+    r=Repositorio(':memory:')
+    if tipo=='estudiante':
+        from core.importadores import demo
+        demo.cargar(r,hoy())
+        u=next((u for u in r.listar_usuarios() if u.nombre=='Demo · Estudiante'),None)
+        if u is None:
+            r.cerrar();st.error('No se encontró el archivo del ejemplo de estudiante.');return
+        r.guardar_meta(Meta(None,u.id,'Portátil (meta ficticia de ejemplo)',2000000,100000))
+        st.session_state['_modo_demo']=True;st.session_state['_demo_repo']=r;st.session_state['_demo_uid']=u.id
+        st.session_state['_ejemplo_elegido']='estudiante'
         return
-    u = repo().crear_usuario(nombre, st.session_state.get("nuevo_usuario_moneda", "COP"))
-    st.session_state[CLAVE_USUARIO] = u.id
-    st.session_state["nuevo_usuario_nombre"] = ""
-    st.session_state.pop("_aviso_usuario", None)
+    u=r.crear_usuario('Ejemplo ficticio','COP',es_demo=True)
+    b=preparar_movimientos([{'descripcion':'Salario de ejemplo','tipo':'ingreso','monto':'3000000'},
+        {'descripcion':'Netflix','monto':'85000'},{'descripcion':'Mercado','monto':'300000'}],u,hoy())
+    confirmar(r,u,b,b.filas,hoy())
+    r.guardar_meta(Meta(None,u.id,'Portátil',120000000,10000000))
+    r.crear_obligacion(u.id,'Arriendo',90000000,'vivienda',hoy(),'mensual')
+    r.guardar_presupuesto(u.id,'entretenimiento',hoy().strftime('%Y-%m'),10000000,80)
+    st.session_state['_modo_demo']=True;st.session_state['_demo_repo']=r;st.session_state['_demo_uid']=u.id
+    st.session_state['_ejemplo_elegido']='cop'
 
+def _cambiar_ejemplo():
+    _ejemplo(st.session_state['_ejemplo_elegido'])
 
-def formulario_nuevo_usuario() -> None:
-    st.text_input("Nombre", key="nuevo_usuario_nombre", placeholder="Ej.: Sofía")
-    st.selectbox("Moneda", MONEDAS_INICIALES, key="nuevo_usuario_moneda",
-                 help="Los usuarios de demostración usan la moneda de su dataset.")
-    st.button("Crear usuario", type="primary", on_click=_crear_usuario, use_container_width=True)
-    if aviso := st.session_state.get("_aviso_usuario"):
-        st.caption(f":red[{aviso}]")
+def acceso():
+    st.title('FinTwin')
+    st.write('Accede a tu cuenta o explora un ejemplo.')
+    entrar,crear=st.tabs(['Iniciar sesión','Crear cuenta'])
+    with entrar:
+        with st.form('acceso'):
+            alias=st.text_input('Usuario',key='login_alias')
+            clave=st.text_input('Contraseña',type='password',key='login_clave')
+            enviar=st.form_submit_button('Entrar',type='primary')
+        if enviar:
+            try:
+                token=Autenticacion(_base()).entrar(alias,clave)
+                _limpiar();st.session_state['_sesion_token']=token;st.rerun()
+            except ValueError as exc:st.error(str(exc))
+    with crear:
+        with st.form('alta'):
+            nombre=st.text_input('Tu nombre',key='alta_nombre',max_chars=80)
+            alias_nuevo=st.text_input('Elige tu nombre de usuario',help='De 3 a 64 letras sin tildes, números, punto, guion o guion bajo.',key='alta_alias')
+            moneda=st.selectbox('Tu moneda principal',MONEDAS_INICIALES,key='alta_moneda')
+            clave_nueva=st.text_input('Crea una contraseña',type='password',help='Entre 12 y 128 caracteres.',key='alta_clave')
+            confirmar=st.text_input('Repite la contraseña',type='password',key='alta_confirmar')
+            with st.expander('Ya tenía datos en esta instalación'):
+                st.caption('Si ya registrabas gastos aquí, usa el código que te entregaron para recuperar ese perfil. Elige la misma moneda que usabas antes.')
+                codigo=st.text_input('Código para recuperar tus registros (opcional)',type='password',key='alta_codigo')
+            enviar_alta=st.form_submit_button('Crear mi cuenta',type='primary')
+        if enviar_alta:
+            try:
+                if clave_nueva!=confirmar:raise ValueError('Las contraseñas no coinciden.')
+                auth=Autenticacion(_base());auth.registrar(alias_nuevo,clave_nueva,nombre,moneda,codigo)
+                token=auth.entrar(alias_nuevo,clave_nueva)
+                _limpiar();st.session_state['_sesion_token']=token;st.rerun()
+            except ValueError as exc:st.error(str(exc))
+    st.divider()
+    st.write('¿Quieres conocer la app antes de crear una cuenta?')
+    if st.button('Explorar un ejemplo',on_click=_ejemplo):st.rerun()
+    st.caption('El ejemplo usa datos ficticios y no modifica tu cuenta.')
 
+def requerir_usuario():
+    u=usuario_actual()
+    if u is None:
+        acceso();st.stop()
+    return u
 
-def cargar_demo() -> None:
-    resumenes = demo.cargar(repo(), hoy())
-    if resumenes:
-        st.session_state[CLAVE_USUARIO] = repo().listar_usuarios()[0].id
-        total = sum(r.resultado.total for r in resumenes)
-        st.toast(f"Datos de demostración cargados: {total} movimientos.", icon=":material/check_circle:")
-
-
-def selector_usuario() -> None:
-    """Barra lateral: elegir usuario o crear uno nuevo."""
-    usuarios = repo().listar_usuarios()
-    if not usuarios:  # la bienvenida de requerir_usuario() ya ofrece crear o cargar
-        return
+def selector_usuario():
+    u=requerir_usuario()
     with st.sidebar:
         st.html('<div class="ft-brand">FinTwin<span> AI</span></div>')
-        st.caption("TU ESPACIO FINANCIERO")
-        if usuarios:
-            usuario_actual()  # asegura que la sesión tenga un usuario válido
-            st.selectbox(
-                "Usuario",
-                options=[u.id for u in usuarios],
-                format_func=lambda i: next(
-                    f"{u.nombre} · {u.moneda}" for u in usuarios if u.id == i
-                ),
-                key=CLAVE_USUARIO,
-            )
-        with st.popover("Nuevo usuario", use_container_width=True):
-            formulario_nuevo_usuario()
-        if demo.archivos_disponibles() and not any(u.es_demo for u in usuarios):
-            st.button("Cargar datos de demostración", icon=":material/dataset:",
-                      on_click=cargar_demo, use_container_width=True)
-        if demo.archivos_disponibles():
-            st.caption("El Excel de Personal Finance espera moneda verificada y se conserva para EDA; no se carga como USD.")
-        st.caption("Datos guardados en la base local configurada. Los perfiles no son cuentas autenticadas.")
-
-
-def requerir_usuario() -> Usuario:
-    """Devuelve el usuario activo o muestra la bienvenida y detiene la página."""
-    u = usuario_actual()
-    if u is not None:
-        return u
-    st.title("Bienvenida a FinTwin")
-    st.write(
-        "Registra tus ingresos y gastos, mira cómo cambian mes a mes y descubre "
-        "en cuánto tiempo llegas a tus metas de ahorro."
-    )
-    col_nuevo, col_demo = st.columns(2, gap="large")
-    with col_nuevo, st.container(border=True):
-        st.subheader("Empezar con mis datos")
-        formulario_nuevo_usuario()
-    with col_demo, st.container(border=True):
-        st.subheader("Explorar con datos de ejemplo")
-        if demo.archivos_disponibles():
-            st.write("Carga los datasets de Kaggle como usuarios de demostración.")
-            st.button("Cargar datos de demostración", on_click=cargar_demo, use_container_width=True)
+        st.caption('TU ESPACIO FINANCIERO')
+        st.text(u.nombre)
+        st.caption('Moneda principal: '+u.moneda)
+        if st.session_state.get('_modo_demo'):
+            st.selectbox('Ejemplo',['cop','estudiante'],format_func=lambda x:{'cop':'Finanzas personales · COP','estudiante':'Estudiante · INR (rupias indias)'}[x],key='_ejemplo_elegido',on_change=_cambiar_ejemplo)
+            st.info('Modo de prueba. Los cambios se pierden al salir y no afectan tu cuenta.')
+            if st.button('Salir del ejemplo',on_click=_salir):st.rerun()
         else:
-            st.write("Pon los archivos de Kaggle en `data/demo/` para activar esta opción.")
-    st.stop()
+            if st.button('Cerrar sesión',on_click=_salir):st.rerun()
+            if st.button('Explorar un ejemplo',on_click=_ejemplo):st.rerun()

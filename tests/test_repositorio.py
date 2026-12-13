@@ -13,7 +13,7 @@ def test_migraciones_se_aplican_una_sola_vez(tmp_path):
     r1.crear_usuario("Ana")
     r1.cerrar()
     r2 = Repositorio(ruta)  # abrir de nuevo no debe recrear ni borrar nada
-    assert r2.version_esquema == 2
+    assert r2.version_esquema == 5
     assert [u.nombre for u in r2.listar_usuarios()] == ["Ana"]
 
 

@@ -1,0 +1,21 @@
+{
+  "navegador_real": true,
+  "url": "http://127.0.0.1:8514/asistente",
+  "perfil": "Prueba COP Netflix y arriendo · COP",
+  "gastos_cop": 85000,
+  "arriendo_cop": 900000,
+  "arriendo_vencimiento": "2026-12-13",
+  "meta_ficticia": {
+    "objetivo_cop": 1200000,
+    "ahorrado_cop": 100000,
+    "faltante_cop": 1100000
+  },
+  "herramientas": [
+    "consultar_gastos OK",
+    "consultar_pagos_pendientes OK",
+    "consultar_metas OK"
+  ],
+  "base_qa_sin_cambios_durante_consulta": true,
+  "base_demo_original_sin_cambios": true,
+  "datos_personales": "No se abrió la base personal; app ejecutada contra copia QA."
+}
